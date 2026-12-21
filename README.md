@@ -1,5 +1,7 @@
 # Structure of the known counterexamples to the Dixmier conjecture for A₂
 
+Archived on Zenodo: [doi:10.5281/zenodo.25481374](https://doi.org/10.5281/zenodo.25481374) (all versions).
+
 Paper and verification scripts: *Structure of the known counterexamples to the Dixmier conjecture
 for A₂: shadows, graph lifts and moduli* (47 pages, `paper/dc2-shadows-lifts-moduli.pdf`; LaTeX
 source `paper/main.tex` with the section files).
