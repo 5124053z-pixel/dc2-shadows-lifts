@@ -1,0 +1,140 @@
+\section{North elements: classical and quantum}\label{sec:G2}
+
+\subsection{Setting}
+We use the notation of Section~\ref{sec:northdef}. In this section $P,Q,\Gamma$ denote the
+elements $\rho(\widetilde P),\rho(\widetilde Q),\rho(\widetilde\Gamma)$ of $C[f^{-1}]$, so that
+$a=(P-p_0-k_1(Q-q_0))/f^2$ and $b=(Q-q_0)/f$.
+
+The \emph{classical data} are the same formulas with $P,Q,\Gamma$ replaced by
+$p_c=p(Z,\vartheta_1(Z)-\lambda_0^{-1}fx_1\nu)$ (and likewise $q_c$, $\Gamma_c$), $\nu$ the symbol of
+$V$, and commutators replaced by Poisson brackets; we write $a_c$, $b_c$, $N_c$, $\sigma_c$.
+
+\subsection{Classical $\Leftrightarrow$ quantum}
+\begin{theorem}\label{thm:G2}
+Let $g\in K[s]$, $g(0)=0$, $(\widetilde P,\widetilde Q,\widetilde\Gamma)$ the quantized Airy pair, and fix the data
+$(z_0,\lambda_0,\vartheta,p_0,q_0,k_1)$. The following are equivalent.
+\begin{enumerate}
+\item \emph{(classical)} $a_c,b_c\in K[x,\eta]$ and there is $D\in K[x,\eta]$ with
+$\{D,f\}=1$, $\{D,a_c\}=\{D,b_c\}=0$; i.e.\ $(f,\lambda_0b_c,D,a_c)$ is a polynomial map
+$\A^4\to\A^4$ with constant Poisson brackets;
+\item \emph{(quantum)} $a,b\in A_2$ and there is $\widehat D\in A_2$ with $[\widehat D,f]=1$,
+$[\widehat D,a]=[\widehat D,b]=0$; i.e.\ the assignment above extends to an endomorphism of $A_2$;
+\item conditions (i)--(iii).
+\end{enumerate}
+Moreover the classical map in (1) is the classical limit of the endomorphism in (2).
+\end{theorem}
+
+We need two lemmas. Let $\ell=x_1^2\eta_1-(z_0+2x_1x_2)\eta_2$ be the symbol of $V$.
+
+\begin{lemma}\label{lem:A}
+Inside $A_2[f^{-1}]$ one has $A_2\cap C[f^{-1}]=C$. Classically,
+$K[x,\eta]\cap K[x,f^{-1}][\ell]=K[x][\ell]$.
+\end{lemma}
+\begin{proof}
+($\{f^k\}$ is an Ore set of $A_2$ since $\operatorname{ad}_f$ is locally nilpotent.) The
+coefficients $x_1^2$ and $z_0+2x_1x_2$ of $\ell$ are coprime ($z_0\ne0$), so $\ell$ and every
+power $\ell^J$ are primitive polynomials over the UFD $K[x]$ (Gauss's lemma); in particular
+the prime factors $x_1$, $Z$ of $f$ do not divide any coefficient-content of $\ell^J$.
+Let $c\in A_2$ with $f^mc=h\in C$, $h=\sum_{j\le J}h_jV^j$, $h_j\in K[x]$, and $J$ the order of
+$c$ in $\partial$. Comparing principal symbols, $f^m\sigma(c)=h_J\ell^J$ in $K[x][\eta]$, so
+$f^m\mid h_J$. Then $c'=c-(h_J/f^m)V^J\in A_2$ has order $<J$ and $f^mc'=h-h_JV^J\in C$.
+By induction on $J$ (order $0$: $c\in K[x]\subset C$) we get $c\in C$. The classical statement is
+the same argument with the $\eta$-homogeneous components.
+\end{proof}
+
+\begin{lemma}\label{lem:B}
+The centralizer of $f$ in $A_2[f^{-1}]$ is $C[f^{-1}]=K[x,f^{-1}]\langle V\rangle$.
+\end{lemma}
+\begin{proof}
+$V$ and $K[x]$ commute with $f$, so $C[f^{-1}]$ is contained in the centralizer. Conversely let
+$h$ commute with $f$, of order $J$. The symbol of $[h,f]$ in order $J-1$ is $\delta\sigma(h)$
+with $\delta=f_{x_1}\partial_{\eta_1}+f_{x_2}\partial_{\eta_2}$, $f_{x_1}=z_0+2x_1x_2$,
+$f_{x_2}=x_1^2$; so $\delta\sigma(h)=0$. Over $K[x,f^{-1}]$ the element $x_1$ is a unit, so
+$(\ell,\eta_2)$ are coordinates of the $\eta$-plane, and in them $\delta=x_1^2\partial_{\eta_2}$
+(note $\delta\ell=0$). Hence $\sigma(h)=c_J\ell^J$ with $c_J\in K[x,f^{-1}]$, and $h-c_JV^J$
+commutes with $f$ and has smaller order. Induction.
+\end{proof}
+
+\begin{lemma}\label{lem:Gammahat}
+Let $p,q\in K[z,y]$ with $\{p,q\}=1$ for the bracket with $\{\xi,z\}=1$, $\xi=zy$, and let
+$\widehat\Gamma$ satisfy the classical limit of (c): $Ep=p+\{\widehat\Gamma,p\}$,
+$Eq=\{\widehat\Gamma,q\}$, $E=\xi\partial_\xi$. Then $d\widehat\Gamma=p\,dq-\xi\,dz$.
+\end{lemma}
+\begin{proof}
+Since $\{p,q\}=1=\{\xi,z\}$, $(p,q)$ and $(\xi,z)$ are both Darboux, $\partial(p,q)/\partial(\xi,z)=1$.
+The Hamiltonian vector field of $\widehat\Gamma$ is $E-p\partial_p|_q$. Applying it to $z$ and $\xi$
+gives $\widehat\Gamma_\xi=-pz_p$ and $-\widehat\Gamma_z=\xi-p\xi_p$, so
+$d\widehat\Gamma=-\xi\,dz+p\beta$ with $\beta=\xi_p\,dz-z_p\,d\xi$; and $\beta(\partial_p)=0$,
+$\beta(\partial_q)=\xi_pz_q-z_p\xi_q=1$, so $\beta=dq$.
+\end{proof}
+So the classical $\widehat\Gamma$ in (iii) (a primitive of $p\,dq-\xi\,dz$) and the classical limit
+of the quantum $\Gamma$ differ by a constant, which does not affect (iii). (For
+$\widehat\Gamma=2\int_0^w\gamma(p-x^2)dx$ the identity was also checked by computer algebra for
+$g=s+3s^2$, $s+s^2+\frac5{48}s^3$, $s-5s^3+2s^4$.)
+
+\begin{proof}[Proof of Theorem~\ref{thm:G2}]
+\emph{(3)$\Rightarrow$(2)} is \cite[Theorem~7.6]{M1}. \emph{(3)$\Rightarrow$(1).} The proof of
+\cite[Theorem~7.6]{M1} works in the graded algebra $\mathbb A$ over $K[\hbar_0]$
+($[\partial_i,x_i]=\hbar_0$); all elements constructed there lie in $\mathbb A$ (after inverting
+nothing), and setting $\hbar_0=0$, with $\hbar_0^{-1}[\ ,\ ]\to\{\ ,\ \}$, gives polynomials
+$f,a_c,b_c,D$ with the brackets of (1). This also proves the last sentence.
+
+\emph{Necessity.} Assume (1) or (2). We treat (2); the classical case is identical with
+brackets, using the classical halves of Lemmas~\ref{lem:A} and \ref{lem:B} (for
+Lemma~\ref{lem:B}: the Poisson centralizer of $f$ in $K[x,f^{-1},\eta]$ is $K[x,f^{-1}][\ell]$ by
+the same coordinate change).
+
+\emph{Step 1: (i) and (ii).} By construction $a\in f^{-2}C$, $b\in f^{-1}C$; since $a,b\in A_2$,
+Lemma~\ref{lem:A} gives $a,b\in C$. By Step~1 of the proof of \cite[Theorem~7.6]{M1},
+$a,b\in C$ is equivalent to (i) and (ii).
+
+\emph{Step 2: the form of $\widehat D$.} Put $D_0=\sigma+\lambda_0N/f^4\in C[f^{-1}]+\sigma$ with
+$N$ as in \cite[Theorem~7.6]{M1} and $n=0$. Step~2 of that proof shows
+$\lambda_0[N,a]+f^4[\sigma,a]=0=\lambda_0[N,b]+f^4[\sigma,b]$ without using (i)--(iii); so
+$[D_0,f]=1$, $[D_0,a]=[D_0,b]=0$. Hence $\Delta=\widehat D-D_0$ commutes with $f$, $a$, $b$, and
+therefore with $P$ and $Q$. By Lemma~\ref{lem:B}, $\Delta\in C[f^{-1}]\subset
+C\otimes_{K[f]}K(f)$. As in Step~4 of \cite[Theorem~7.6]{M1}, $\rho$ extends to an isomorphism of
+$A_\hbar\otimes_{K[\hbar]}K(f)$ onto $C\otimes_{K[f]}K(f)$ ($K(f)\supseteq K(\hbar)$ because
+$\hbar=f^3/\lambda_0$), and by (d), $\Delta\in K(f)$. (Classically: $\Delta$ Poisson-commutes
+with the four components of an \'etale map, so $d\Delta\wedge df=0$; as $f-t$ is irreducible over
+$\overline{K(t)}$, $K(f)$ is algebraically closed in $K(x,\eta)$, and $\Delta\in K(f)$.)
+Thus $\widehat D=\sigma+\lambda_0(N+n)/f^4$ with $n:=f^4\Delta/\lambda_0\in K(f)$.
+
+\emph{Step 3: $n\in K[f]$.} $n=f^4(\widehat D-\sigma)/\lambda_0-N$ lies in $A_2$, and in $K(f)$.
+An element of $A_2$ that is a rational function of $x$ is a polynomial, and
+$K[x]\cap K(f)=K[f]$ (if $r(f)/s(f)$ is reduced and a polynomial, then from $ur+vs=1$ in $K[f]$
+the denominator $s$ divides $1$). Then $(N+n)/f^4=(\widehat D-\sigma)/\lambda_0\in A_2\cap
+C[f^{-1}]=C$ by Lemma~\ref{lem:A}; in particular $N+n\in fC$.
+
+\emph{Step 4: (iii).} $C/fC=R_1\times R_2$ with $R_1=C/x_1C$ (where $Z=z_0$) and $R_2=C/ZC$
+\cite[proof of Theorem~7.6, Step~3]{M1}. Since $a,b\in C$, the terms
+$A'=f^2a$, $B'=fb$ and $\lambda_0^{-1}\zeta f^2V$ of $N$ lie in $fC$, and modulo $fC$
+\[
+  N\equiv-3\Gamma-3\Theta(Z)\equiv-3\widehat\Gamma(Z,\vartheta_1(Z))-3\Theta(Z),\qquad
+  \Theta=\textstyle\int_0^Z\vartheta,
+\]
+because $\Gamma\equiv\widehat\Gamma(Z,\vartheta_1(Z))$ modulo $fC$ (the expansion of Step~1 of
+\cite[Theorem~7.6]{M1}; the correction term is a multiple of $E=\vartheta_1(Z)-\xi_1\in fC$). The
+images of $N+n$ in $R_1$ and $R_2$ are
+$-3\widehat\Gamma(z_0,\vartheta_1(z_0))-3\Theta(z_0)+n(0)$ and $-3\widehat\Gamma(0,s_1)+n(0)$. Both
+vanish, and subtracting gives (iii). In the classical case, $\widehat\Gamma$ is the primitive of
+Lemma~\ref{lem:Gammahat}.
+\end{proof}
+
+\begin{remark}\label{rem:G2}
+(1) Lemmas~\ref{lem:A} and \ref{lem:B} are not in \cite{M1}. The classical Step~2 identity
+$\lambda_0\{N_c,a_c\}+f^4\{\sigma_c,a_c\}=0$ is obtained from the quantum identity in $\mathbb A$
+by the limit $\hbar_0\to0$; the quantum identity itself is proved in \cite{M1} by hand (and
+checked by computer for $d=2,3$).
+
+(2) In Step~4 of \cite[Theorem~7.6]{M1} a further quantum obstruction appears in weight $-3$
+(constants $(\mu_1',\mu_2')\hbar_0$); it vanishes automatically by (b) and (d). So the only
+condition is the classical area condition (iii).
+
+(3) Theorem~\ref{thm:G2} is an equivalence for \emph{fixed} data. By \cite[remark after
+Theorem~7.6]{M1}, replacing $\vartheta$ by $\vartheta+tZ^2(Z-z_0)^2$ changes only the left side of
+(iii), by $tz_0^5/30$; so whenever (i), (ii) are solvable there are data for which all three hold.
+
+(4) Theorem~\ref{thm:G2} concerns only maps of this shape. Maps with one leaf obtained by
+composing with automorphisms are not covered.
+\end{remark}

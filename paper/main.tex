@@ -1,0 +1,233 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\newtheorem*{theoremE}{Theorem E}
+\newtheorem*{theoremF}{Theorem F}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Nrd}{\operatorname{Nrd}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Res}{\operatorname{Res}}
+% coefficientwise Frobenius twist
+\newcommand{\tw}[1]{#1^{(p)}}
+% base change along iota'
+\newcommand{\ip}[1]{#1^{\iota'}}
+\newcommand{\TODO}[1]{\textbf{[TODO: #1]}}
+
+\title[Structure of the known counterexamples to $DC_2$]{Structure of the known counterexamples
+to the Dixmier conjecture for $A_2$:\\ shadows, graph lifts and moduli}
+\author{Akihiro Maeda}
+\date{21 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Two families of non-surjective endomorphisms of the second Weyl algebra $A_2$ over a field of
+characteristic zero are known in explicit form: the ``North'' family built from pairs of
+differential operators of Airy type (containing Kiselev's endomorphism) and the ``South'' family
+built from rational Legendrian curves. We study them through their shadows, the maps induced on
+the centre after reduction modulo primes. (1) We compute the $p$-th powers of the generating
+operators: for North elements all four components of the shadow are the Frobenius twists of the
+classical components, in a fixed normalization; for South elements the same holds for data over a
+number field, and in general after an ultraproduct up to a translation of the momenta. (2) For a
+Keller map $h$ of the plane that is not an automorphism, the associated endomorphism of $A_2$ is
+not a composition of automorphisms and North and South elements; the proof uses the non-proper
+value set of the shadow. (3) Within the North family, a classical map with constant Poisson
+brackets exists if and only if the endomorphism exists, with the same data. (4) In the sense of
+Kanel-Belov and Fedorov, the graphs of the classical North maps and of the classical South maps
+with data over a number field have multiplicity-one lifts. (5) North elements of degree $d$ with
+$g'(0)\ne0$ and non-degenerate data are, up to composition with automorphisms on both sides, parametrized by a rational
+variety of dimension $d-1$; for $d\ge3$ and $g$ with simple roots the parametrization is
+finite-to-one on a dense open set, and for $d=2$ we give an invariant that separates the three
+known examples of degree $2$ (the case $d=2$ uses one hypothesis, checked for one of the three). (6) If the
+reduced fibre pair of a map with a position-only component (and the bracket conditions stated in
+the text) has coprime orders $n,m\ge2$, the graph
+has no multiplicity-one lift, extending the $(2,3)$ case of Kanel-Belov--Fedorov; this assumes
+standard results on isomonodromic deformations and the analogue of one identity of
+Kanel-Belov--Fedorov, which we have not written out. We conjecture that, within a family of fold
+maps containing the classical North maps and built on the same fold pairs as Long's map, a lift
+exists exactly when the map is built on one leaf, and outline an argument for the case $(3,2)$
+under explicitly stated premises. The proofs are written by hand except where stated; the
+conditional points are listed in the introduction. Nothing is formalized.
+\end{abstract}
+
+\maketitle
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\input{s_intro}
+\input{b_prelim}
+\input{b_northshadow}
+\input{b_southshadow}
+\input{b_keller}
+\input{b_outer}
+\input{b_proofs}
+\input{l_g2}
+\input{s_lifts}
+\input{l_moduli}
+\input{l_coprime}
+\input{l_conj}
+
+\appendix
+\input{b_app}
+
+\begin{thebibliography}{99}
+
+\bibitem{AEH} S.~S.~Abhyankar, P.~Eakin, W.~Heinzer, \emph{On the uniqueness of the coefficient
+ring in a polynomial ring}, J. Algebra \textbf{23} (1972), 310--342.
+
+\bibitem{AM} S.~S.~Abhyankar, T.~T.~Moh, \emph{Embeddings of the line in the plane}, J. Reine
+Angew. Math. \textbf{276} (1975), 148--166.
+
+\bibitem{BCM} E.~Artal Bartolo, Ph.~Cassou-Nogu\`es, H.~Maugendre, \emph{Quotients jacobiens
+d'applications polynomiales}, Ann. Inst. Fourier \textbf{53} (2003), no.~2, 399--428.
+
+\bibitem{Bal} W.~Balser, \emph{Formal power series and linear systems of meromorphic ordinary
+differential equations}, Universitext, Springer, 2000.
+
+\bibitem{BeSa} R.~Beals, D.~H.~Sattinger, \emph{Integrable systems and isomonodromy
+deformations}, Physica D \textbf{65} (1993), 17--47; arXiv:solv-int/9801010.
+
+\bibitem{BKK05} A.~Belov-Kanel, M.~Kontsevich, \emph{Automorphisms of the Weyl algebra}, Lett.
+Math. Phys. \textbf{74} (2005), 181--199.
+
+\bibitem{BKK07} A.~Belov-Kanel, M.~Kontsevich, \emph{The Jacobian conjecture is stably equivalent
+to the Dixmier conjecture}, Mosc. Math. J. \textbf{7} (2007), 209--218.
+
+\bibitem{BMR} R.~Bezrukavnikov, I.~Mirkovi\'c, D.~Rumynin, \emph{Localization of modules for a
+semisimple Lie algebra in prime characteristic}, Ann. of Math. (2) \textbf{167} (2008), no.~3,
+945--991; arXiv:math/0205144.
+
+\bibitem{Boa} P.~Boalch, \emph{Topology of the Stokes phenomenon}, arXiv:1903.12612.
+
+\bibitem{BY} P.~Boalch, D.~Yamakawa, \emph{Twisted wild character varieties},
+arXiv:1512.08091.
+
+\bibitem{BrSa} C.~Bremer, D.~S.~Sage, \emph{Isomonodromic deformation of connections with
+singularities of parahoric formal type}, arXiv:1010.2292.
+
+\bibitem{CGM} G.~Cotti, D.~Guzzetti, D.~Masoero, \emph{Asymptotic solutions for linear ODEs with
+not-necessarily meromorphic coefficients: a Levinson type theorem on complex domains, and
+applications}, J. Differential Equations \textbf{428} (2025), 1--58; arXiv:2310.19739.
+
+\bibitem{Ch99} Nguyen Van Chau, \emph{Non-zero constant Jacobian polynomial maps of
+$\mathbb C^2$}, Ann. Polon. Math. \textbf{71} (1999), 287--310.
+
+\bibitem{Ch07} Nguyen Van Chau, \emph{A note on singularity and non-proper value set of
+polynomial maps of $\mathbb C^2$}, Acta Math. Vietnam. \textbf{32} (2007), no.~2--3;
+arXiv:0710.5212.
+
+\bibitem{Ch08} Nguyen Van Chau, \emph{Plane Jacobian conjecture for simple polynomials}, Ann.
+Polon. Math. \textbf{93} (2008), 247--251; arXiv:0711.3894.
+
+\bibitem{Hay2} N.~Hayford, \emph{Asymptotic properties of a special solution to the $(3,4)$
+string equation}, J. Phys. A: Math. Theor. \textbf{58} (2025), 435201; arXiv:2507.22646.
+
+\bibitem{JMU} M.~Jimbo, T.~Miwa, K.~Ueno, \emph{Monodromy preserving deformation of linear
+ordinary differential equations with rational coefficients I}, Physica D \textbf{2} (1981),
+306--352.
+
+\bibitem{KBF} A.~Kanel-Belov, T.~Fedorov, \emph{The generalized Dixmier conjecture and the
+two-dimensional Jacobian conjecture}, preprint, arXiv:2610.33919 (version 2, 20 November 2026).
+
+\bibitem{Katz} N.~M.~Katz, \emph{Nilpotent connections and the monodromy theorem: applications
+of a result of Turrittin}, Publ. Math. IH\'ES \textbf{39} (1970), 175--232.
+
+\bibitem{DZ} B.~Dubrovin, Y.~Zhang, \emph{Bihamiltonian hierarchies in 2D topological field theory at
+one-loop approximation}, Comm. Math. Phys. \textbf{198} (1998), 311--361.
+
+\bibitem{Ki1} D.~Kiselev, \emph{A proper self-embedding of the second Weyl algebra}, preprint,
+6 December 2026, \href{https://doi.org/10.5281/zenodo.24897505}{doi:10.5281/zenodo.24897505}.
+
+\bibitem{Ki3} D.~Kiselev, \emph{Stable equivalence of degree-four Weyl division inclusions},
+working manuscript, December 2026, \url{https://github.com/DaniilKi/mathematics-research-notes},
+\texttt{papers/15}.
+
+\bibitem{Kon} M.~Kontsevich, \emph{Holonomic $\mathcal D$-modules and positive characteristic},
+Jpn. J. Math. \textbf{4} (2009), 1--25.
+
+\bibitem{LT} N.~Lauritzen, J.~F.~Thomsen, \emph{Lifts of endomorphisms of Weyl algebras modulo
+$p^2$}, preprint, 2026, arXiv:2601.23110v1.
+
+\bibitem{Lo} C.~D.~Long, \emph{An explicit counterexample to the rank-two Poisson conjecture},
+preprint, \href{https://arxiv.org/abs/2608.23777}{arXiv:2608.23777}.
+
+\bibitem{M1} A.~Maeda, \emph{Counterexamples to the Dixmier conjecture for the second Weyl
+algebra of arbitrarily large index}, preprint, 2026, Hexagon 2612.04191,
+\href{https://doi.org/10.5281/zenodo.25389946}{doi:10.5281/zenodo.25389946} (all versions;
+numbering as in version 2.1.0).
+
+\bibitem{M2} A.~Maeda, \emph{Polynomial maps of the plane whose Jacobian determinant is a
+coordinate function}, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.25402961}{doi:10.5281/zenodo.25402961}.
+
+\bibitem{M3} A.~Maeda, \emph{Non-surjective endomorphisms of the second Weyl algebra from
+rational Legendrian curves: quantization and existence}, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.25408765}{doi:10.5281/zenodo.25408765} (numbering as in
+version 1.1).
+
+\bibitem{M4} A.~Maeda, \emph{Index and classical degree for endomorphisms of the second Weyl
+algebra}, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.25416465}{doi:10.5281/zenodo.25416465}.
+
+\bibitem{Pe} S.~Petkov, \emph{Minimal quadratic-momentum counterexamples to the two-dimensional
+Dixmier conjecture, four-variable Jacobian conjecture, and Poisson conjecture with full Lean~4
+kernel verification}, preprint, December 2026, Hexagon 2612.01605v1.
+
+\bibitem{Sab} C.~Sabbah, \emph{Introduction to Stokes structures}, Lecture Notes in Math.
+\textbf{2060}, Springer, 2013.
+
+\bibitem{Sch01} R.~Sch\"afke, \emph{Formal fundamental solutions of irregular singular
+differential equations depending upon parameters}, J. Dynam. Control Systems \textbf{7} (2001),
+501--533.
+
+\bibitem{Sh1} S.~Shimomura, \emph{On the Painlev\'e I hierarchy}, RIMS K\^oky\^uroku
+\textbf{1203} (2001), 46--50.
+
+\bibitem{Sh2} S.~Shimomura, \emph{Poles and $\alpha$-points of meromorphic solutions of the first
+Painlev\'e hierarchy}, Publ. RIMS \textbf{40} (2004), 471--485.
+
+\bibitem{Sib} Y.~Sibuya, \emph{Linear differential equations in the complex domain: problems of
+analytic continuation}, Transl. Math. Monographs \textbf{82}, AMS, 1990.
+
+\bibitem{Su} M.~Suzuki, \emph{Propri\'et\'es topologiques des polyn\^omes de deux variables
+complexes, et automorphismes alg\'ebriques de l'espace $\mathbb C^2$}, J. Math. Soc. Japan
+\textbf{26} (1974), 241--257.
+
+\bibitem{Ts1} Y.~Tsuchimoto, \emph{Endomorphisms of Weyl algebra and $p$-curvatures}, Osaka J.
+Math. \textbf{42} (2005), 435--452.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,315 @@
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The non-proper value set}\label{sec:J}
+Let $k$ be an algebraically closed field of characteristic zero and $F\colon X\to Y$ a dominant
+quasi-finite morphism of irreducible affine varieties over $k$. $J(F)$ denotes the set of
+$y\in Y$ such that $F^{-1}(U)\to U$ is not finite for every open neighbourhood $U$ of $y$; it is
+enough to consider principal open sets $U=\{u\ne0\}$, $u\in\mathcal O(Y)$. The set $J(F)$ is
+closed, and $J(F)\ne Y$ because a dominant quasi-finite morphism is finite over a non-empty open
+set. For a plane map $h$ we write $S_h=J(h)$. We use:
+\begin{itemize}
+\item[(J1)] If $\alpha$, $\beta$ are automorphisms of $Y$, $X$, then
+$J(\alpha\circ F\circ\beta)=\alpha(J(F))$.
+\item[(J2)] $J(F\times\mathrm{id}_Z)=J(F)\times Z$ for an affine variety $Z$.
+\item[(J3)] Let $X$, $Y$ be normal and $F$ \'etale, of degree $e=[k(X):k(Y)]$. Then every fibre
+of $F$ has at most $e$ points, and the fibre over $y$ has exactly $e$ points if and only if
+$y\notin J(F)$.
+\item[(J4)] If $G\colon W\to X$ is a dominant quasi-finite morphism of irreducible affine
+varieties, then $J(F)\subset J(F\circ G)$.
+\item[(J5)] Let $O\supset k$ be a valuation ring with field of fractions $L$ and residue field
+$k$. Let $P\in X(L)$ be a point with $F(P)\in Y(O)$, and let $y_0\in Y(k)$ be the reduction of
+$F(P)$. If $P\notin X(O)$, that is, if some regular function on $X$ takes at $P$ a value outside
+$O$, then $y_0\in J(F)$.
+\end{itemize}
+\begin{proof}
+(J1) is clear. (J2): if $F$ is finite over $U$, then $F\times\mathrm{id}$ is finite over
+$U\times Z$; conversely, if $F\times\mathrm{id}$ is finite over a neighbourhood of $(y,z)$, its
+restriction to $X\times\{z\}$ is finite over a neighbourhood of $y$.
+
+(J3) By Zariski's main theorem $F$ is the composition of an open immersion $X\to\overline X$ and
+a finite morphism $\overline F\colon\overline X\to Y$, where $\overline X$ is the normalization
+of $Y$ in $k(X)$. We claim $J(F)=\overline F(\overline X\setminus X)$. The set
+$\overline F(\overline X\setminus X)$ is closed, because $\overline X\setminus X$ is closed and
+$\overline F$ is finite. If $y\notin\overline F(\overline X\setminus X)$, let $U$ be a principal
+open neighbourhood of $y$ which does not meet this set; then
+$F^{-1}(U)=\overline F^{-1}(U)$ is finite over $U$, so $y\notin J(F)$. Conversely, if $F$ is
+finite over an open set $U\ni y$, then $F^{-1}(U)$ is open in $\overline F^{-1}(U)$, and it is
+closed in it, being finite, hence proper, over $U$; it is non-empty because $F$ is dominant,
+and $\overline F^{-1}(U)$ is irreducible, being open in $\overline X$. So
+$F^{-1}(U)=\overline F^{-1}(U)$, that is, $\overline F^{-1}(U)\subset X$, and
+$y\notin\overline F(\overline X\setminus X)$. This proves the claim. Let $y\in Y$ and let $O^h$ be the henselization of
+the local ring of $Y$ at $y$, a normal domain. Then $\overline X\times_Y\operatorname{Spec}O^h$
+is the disjoint union of the spectra of local rings $B_x$, one for each point $x$ of
+$\overline F^{-1}(y)$; each $B_x$ is a normal local domain, finite and torsion-free over $O^h$,
+of some rank $r_x\ge1$, and $\sum_xr_x=e$. If $x\in X$, then $F$ is \'etale at $x$ and the
+residue field is $k$, so $B_x=O^h$ and $r_x=1$. Hence $\#F^{-1}(y)\le e$, with equality if and
+only if $\overline F^{-1}(y)\subset X$.
+
+(J4) Suppose $F\circ G$ is finite over $U=\{u\ne0\}$. As $G$ is dominant,
+$\mathcal O(X)_u\subset\mathcal O(W)_u$, and $\mathcal O(W)_u$ is a finite module over the
+noetherian ring $\mathcal O(Y)_u$; hence so is $\mathcal O(X)_u$, and $F$ is finite over $U$.
+
+(J5) Suppose $F$ is finite over $U=\{u\ne0\}$ with $u(y_0)\ne0$. Then $u(F(P))$ is a unit of
+$O$, so evaluation at $P$ is a homomorphism $\mathcal O(X)_u\to L$ which maps
+$\mathcal O(Y)_u$ into $O$. Every element of $\mathcal O(X)_u$ is integral over
+$\mathcal O(Y)_u$, so its value at $P$ is integral over $O$, hence lies in $O$.
+\end{proof}
+
+\subsection{Reduction modulo $p$ and the centre}\label{sec:L1}
+Let $B$ be a commutative ring in which $p=0$. In $A_n(B)$ the elements $X_i=x_i^p$,
+$\Xi_i=\partial_i^p$ are central, $A_n(B)$ is a free module over $B[X,\Xi]$ with basis the
+monomials $x^a\partial^b$, $0\le a_i,b_i<p$, and the centre is $B[X,\Xi]$. Let $\widetilde B$ be
+a ring which is flat over $\mathbb Z/p^2$, with $\widetilde B/p\widetilde B=B$. For central
+elements $a,b$ of $A_n(B)$ choose lifts $\tilde a,\tilde b\in A_n(\widetilde B)$; then
+$[\tilde a,\tilde b]\in pA_n(\widetilde B)$, and by flatness multiplication by $p$ is a bijection
+$A_n(B)\to pA_n(\widetilde B)$. Define $\{a,b\}\in A_n(B)$ by $p\cdot\{a,b\}=[\tilde a,\tilde b]$.
+It does not depend on the lifts, it is central, and it is a Poisson bracket on $B[X,\Xi]$
+\cite{BKK07}. If $a,b\in A_n(\widetilde B)$ have a commutator $[a,b]=c\in\widetilde B$,
+\emph{and if the $p$-th powers $\bar a^{\,p}$, $\bar b^{\,p}$ of their reductions are central in
+$A_n(B)$}, then
+\begin{equation}\label{eq:pbracket}
+  \{\bar a^{\,p},\bar b^{\,p}\}=-\bar c^{\,p},
+\end{equation}
+because $a^p$, $b^p$ are lifts of $\bar a^{\,p}$, $\bar b^{\,p}$, and
+$[a^p,b^p]=\sum_{k=1}^{p}k!\binom pk^2c^k\,b^{p-k}a^{p-k}$ in the ring generated by $a,b$
+over $\mathbb Z[c]$, and modulo $p^2$ only the term $k=p$ remains, with $p!\equiv-p$. The
+hypothesis of centrality is needed for the left side of \eqref{eq:pbracket} to be defined, and
+it does not follow from $[a,b]=c$: for $a=\partial_1+x_2\partial_2$ and $b=x_1$ in
+$A_2(\widetilde B)$ we have $[a,b]=1$, but
+$\bar a^{\,p}=\partial_1^p+(x_2\partial_2)^p=\Xi_1+X_2\Xi_2+x_2\partial_2$ is not central
+(in characteristic $p$, $x^p\partial^p=\prod_{i=0}^{p-1}(x\partial-i)=(x\partial)^p-x\partial$).
+In Sections~\ref{sec:prelim}--\ref{sec:proofs} \eqref{eq:pbracket} is applied in three
+situations, in each of which the centrality is known: to the generators $x_j$, $\partial_i$; to
+the images of the generators under an endomorphism (Lemma~\ref{lem:L1ring} below); and to the
+pair $P$, $Q$ of Section~\ref{sec:northshadow} (Lemma~\ref{lem:central}). (The per-prime
+arguments of Sections~\ref{sec:southexact} and \ref{sec:fourth} use the same bracket for further
+elements whose $p$-th powers are shown to be central there.) In
+particular $\{\Xi_i,X_j\}=-\delta_{ij}$, and the other brackets of the coordinates vanish: up to
+the sign, $(X,\Xi)$ are Darboux coordinates. \textbf{We write $\{\ ,\ \}'=-\{\ ,\ \}$}, so that
+$\{\bar a^{\,p},\bar b^{\,p}\}'=\overline{[a,b]}^{\,p}$ in the situation of
+\eqref{eq:pbracket}; this is the bracket for which a commutator in the Weyl algebra corresponds
+to the bracket of the symbols.
+
+The following statement is called (L1) below. For a field $B$ it is due to Tsuchimoto \cite{Ts1}
+and Belov-Kanel and Kontsevich \cite{BKK07}. We need it for the rings $B=R_0/pR_0$ of
+Section~\ref{sec:shadow}, which need not be reduced, and therefore include a proof over an
+arbitrary commutative ring. For a perfect field $k$ of characteristic $p$, Lauritzen and Thomsen
+\cite{LT} show that the map induced on the centre by an endomorphism of $A_n(k)$ preserves the
+bracket if and only if the endomorphism lifts to the Witt vectors of length two, and that this
+can fail; in Lemma~\ref{lem:L1} below a lift modulo $p^2$ is part of the hypothesis.
+
+\begin{lemma}[(L1)]\label{lem:L1ring}
+Let $B$ be a commutative ring in which $p=0$, and $\psi$ an endomorphism of the $B$-algebra
+$A_n(B)$. Then $\psi$ maps the centre $B[X,\Xi]$ of $A_n(B)$ into itself.
+\end{lemma}
+\begin{proof}
+\emph{(a) Fibres.} Let $\kappa$ be an algebraically closed field of characteristic $p$ and
+$a,b\in\kappa^n$. The algebra $M_{a,b}=A_n(\kappa)/(X_i-a_i,\ \Xi_i-b_i)_{i\le n}$ is isomorphic
+to the algebra of $p^n\times p^n$ matrices over $\kappa$. Indeed, it has dimension $p^{2n}$,
+because $A_n(\kappa)$ is free over $\kappa[X,\Xi]$ on the $p^{2n}$ monomials $x^\alpha\partial^\beta$
+with $\alpha_i,\beta_i<p$. The automorphism $x_i\mapsto x_i-a_i^{1/p}$,
+$\partial_i\mapsto\partial_i-b_i^{1/p}$ of $A_n(\kappa)$ maps $X_i$ to $X_i-a_i$ and $\Xi_i$ to
+$\Xi_i-b_i$, so $M_{a,b}\cong M_{0,0}$. The algebra $M_{0,0}$ acts on
+$V_0=\kappa[x_1,\dots,x_n]/(x_1^p,\dots,x_n^p)$, of dimension $p^n$, with $x_i$ acting by
+multiplication and $\partial_i$ by $\partial/\partial x_i$ (which preserves the ideal
+$(x_1^p,\dots,x_n^p)$, and whose $p$-th power is zero). This module is simple: if $v\ne0$ and
+$c\,x^\alpha$ is a term of $v$ of maximal total degree, then $\partial^\alpha v=c\,\alpha!\ne0$
+is a constant, and $1$ generates $V_0$. By Burnside's theorem $M_{0,0}\to\operatorname{End}_\kappa(V_0)$
+is surjective, hence bijective, the dimensions being equal.
+
+\emph{(b) Modules of dimension $p^n$.} Let $\kappa$ be as in (a) and let $V$ be an
+$A_n(\kappa)$-module with $\dim_\kappa V=p^n$. Then the image of $A_n(\kappa)$ in
+$\operatorname{End}_\kappa(V)$ is $\operatorname{End}_\kappa(V)$. Indeed, let $V'\ne0$ be a
+simple submodule. By Schur's lemma the central elements $X_i$, $\Xi_i$ act on $V'$ as scalars
+$a_i$, $b_i$, so $V'$ is a non-zero module over $M_{a,b}$, a matrix algebra of size $p^n$;
+hence $\dim V'\ge p^n$, $V'=V$, and the homomorphism $M_{a,b}\to\operatorname{End}_\kappa(V)$,
+which is injective because $M_{a,b}$ is simple, is bijective by dimensions.
+
+\emph{(c) The subring generated by the centre and the image.} Let $A=A_n(B)$, $C=B[X,\Xi]$,
+and let $S\subset A$ be the $C$-submodule generated by $\psi(A)$; it is a subring, and it is
+the $C$-subalgebra generated by the elements $\psi(x_i)$, $\psi(\partial_i)$. We show $S=A$.
+Let $\mathfrak n$ be a maximal ideal of $C$, and $\kappa$ an algebraic closure of
+$C/\mathfrak n$. Let $a_i,b_i\in\kappa$ be the images of $X_i,\Xi_i$. Then
+$A\otimes_C\kappa=A_n(\kappa)\otimes_{\kappa[X,\Xi]}\kappa=M_{a,b}$, which by (a) we identify
+with $\operatorname{End}_\kappa(V)$, $\dim V=p^n$. The images $u_i$, $v_i$ of $\psi(x_i)$,
+$\psi(\partial_i)$ in $\operatorname{End}_\kappa(V)$ satisfy the relations of the generators of
+$A_n$, because $\psi$ is a homomorphism; so they make $V$ into an $A_n(\kappa)$-module (in
+general not the one given by the identification), and by (b) the $\kappa$-algebra generated by
+the $u_i,v_i$ is $\operatorname{End}_\kappa(V)$. This $\kappa$-algebra is contained in the image
+of $S\otimes_C\kappa\to A\otimes_C\kappa$. Hence this map is surjective, and
+$(A/S)\otimes_C\kappa=0$; as $\kappa$ is a field extension of $C/\mathfrak n$, also
+$(A/S)\otimes_CC/\mathfrak n=0$. The $C$-module $A/S$ is finitely generated ($A$ is), so by
+Nakayama's lemma its localization at $\mathfrak n$ is zero. This holds for every maximal ideal
+$\mathfrak n$; so $A/S=0$.
+
+\emph{(d) Conclusion.} The element $\psi(X_j)=\psi(x_j)^p$ commutes with $\psi(A)$, because
+$X_j$ is central in $A$, and it commutes with $C$. So it commutes with $S=A$, and lies in the
+centre $C$. The same holds for $\psi(\Xi_j)$, and $\psi$ is a ring homomorphism which is the
+identity on $B$; so $\psi(C)\subset C$.
+\end{proof}
+
+\begin{lemma}\label{lem:L1}
+Let $B$ be a commutative ring in which $p=0$, $\widetilde B$ as above, and $\psi$ an
+endomorphism of the
+$\widetilde B$-algebra $A_n(\widetilde B)$, with reduction $\bar\psi$. Then $\bar\psi$ maps
+$B[X,\Xi]$ into itself and preserves the bracket. The polynomials $\bar\psi(x_i)^p$,
+$\bar\psi(\partial_i)^p\in B[X,\Xi]$ have degree at most $\deg\psi(x_i)$, $\deg\psi(\partial_i)$
+(total degrees in $x,\partial$, resp. in $X,\Xi$). These statements are compatible with every
+homomorphism $B\to\F$ to a field.
+\end{lemma}
+\begin{proof}
+The first statement is Lemma~\ref{lem:L1ring} for $\bar\psi$; no hypothesis on $B$ (such as
+reducedness) is needed. For central $a,b$ with lifts $\tilde a,\tilde b$, the
+elements $\psi(\tilde a)$, $\psi(\tilde b)$ are lifts of the central elements $\bar\psi(a)$,
+$\bar\psi(b)$, and $[\psi(\tilde a),\psi(\tilde b)]=\psi([\tilde a,\tilde b])
+=p\cdot\psi(\widetilde{\{a,b\}})$; hence $\{\bar\psi(a),\bar\psi(b)\}=\bar\psi(\{a,b\})$. For
+the degrees: a polynomial of degree $D$ in $(X,\Xi)$ has degree $pD$ as an element of $A_n(B)$,
+because the monomials $x^a\partial^b$ are a basis.
+\end{proof}
+
+For a polynomial (or a tuple of polynomials, or a matrix) $u$ with coefficients in a commutative
+ring $B$ with $p=0$ we write $\tw u$ for the polynomial obtained by applying the Frobenius
+endomorphism $b\mapsto b^p$ of $B$ to the coefficients; thus $u(t)^p=\tw u(t^p)$ in a commutative
+$B$-algebra.
+
+\subsection{Shadows}\label{sec:shadow}
+Let $\varphi$ be an endomorphism of $A_2(K)$. Let $R_0\subset K$ be a finitely generated subring
+(a finitely generated torsion-free $\mathbb Z$-algebra) which contains the coefficients of
+$\varphi(x_i)$, $\varphi(\partial_i)$, all other data under consideration, and the inverses that
+occur (for an automorphism: also the coefficients of the inverse). For every prime $p$ the ring
+$\widetilde B=R_0/p^2R_0$ is flat over $\mathbb Z/p^2$, because $R_0$ is torsion-free, hence
+flat over $\mathbb Z$. So Lemma~\ref{lem:L1} applies to $B=R_0/pR_0$ and the reduction of
+$\varphi$. The ring $R_0/pR_0$ need not be reduced; this is not needed, because
+Lemma~\ref{lem:L1ring} holds over every commutative ring of characteristic $p$.
+
+For a maximal ideal $\fm$ of $R_0$ the residue field $\F_\fm=R_0/\fm$ is finite, of
+characteristic $p=p(\fm)$. Let $\varphi_\fm$ be the reduction of $\varphi$, an endomorphism of
+$A_2(\F_\fm)$, and
+\[
+  \Phi_\fm\colon\A^4\to\A^4\quad\text{over }\F_\fm,\qquad
+  \Phi_\fm^*(X_i)=\varphi_\fm(x_i)^p,\quad\Phi_\fm^*(\Xi_i)=\varphi_\fm(\partial_i)^p .
+\]
+By Lemma~\ref{lem:L1} this is a Poisson map for the bracket $\{\ ,\ \}'$ (the base change of
+the bracket defined through $R_0/p^2R_0$, for which $\{\Xi_i,X_j\}'=\delta_{ij}$), and the
+degrees of its components are bounded independently of $\fm$. Moreover
+$\Phi_{\varphi\circ\varphi'}=\Phi_{\varphi'}\circ\Phi_{\varphi}$ at each $\fm$, because
+$(\varphi\varphi')(x_i)^p=\varphi\bigl(\varphi'(x_i)^p\bigr)$; and if $\varphi$ is an
+automorphism (with inverse over $R_0$), then $\Phi_\fm$ is an automorphism, with inverse
+$\Phi_{\varphi^{-1},\fm}$.
+
+The ring $R_0$ is a Jacobson ring, so for $0\ne r\in R_0$ the set of maximal ideals not
+containing $r$ is a dense open subset of the maximal spectrum $\operatorname{Max}(R_0)$. The
+dense open subsets of $\operatorname{Max}(R_0)$ are closed under finite intersections; let $\cU$
+be an ultrafilter on $\operatorname{Max}(R_0)$ which contains all of them. Let
+\[
+  K^*=\prod_{\fm}\overline{\F}_\fm\Big/\cU
+\]
+be the ultraproduct of the \emph{algebraic closures} of the residue fields. Then $K^*$ is an
+algebraically closed field; it has characteristic zero, because for every prime $p$ the set of
+$\fm$ with $p\notin\fm$ belongs to $\cU$. The map $r\mapsto(r\bmod\fm)_\fm$ is an injective
+homomorphism $R_0\to K^*$ and extends to an embedding
+\[
+  \iota\colon\Frac(R_0)\to K^* .
+\]
+Let $\Sigma\colon K^*\to K^*$ be the ultraproduct of the maps $a\mapsto a^{p(\fm)}$ of
+$\overline\F_\fm$; it is a field endomorphism of $K^*$ (we shall not need that it is
+surjective). Put
+\[
+  \iota'=\Sigma\circ\iota\colon\Frac(R_0)\to K^* ,
+\]
+and for a polynomial, a tuple of polynomials or a polynomial map $u$ over $\Frac(R_0)$ write
+$\ip u$ for the object over $K^*$ obtained by applying $\iota'$ to the coefficients. Polynomial
+identities of bounded degree which hold for $\cU$-almost all $\fm$ hold over $K^*$. A condition
+on $\fm$ of the form ``$p(\fm)$ does not divide a fixed non-zero integer $M$'' holds for
+$\cU$-almost all $\fm$; all conditions on the residue characteristic below are of this form.
+
+\begin{definition}\label{def:shadow}
+A \emph{shadow} of $\varphi$ is the polynomial map $\Phi\colon\A^4\to\A^4$ over $K^*$ whose
+components are the ultraproducts of the components of $\Phi_\fm$, for a choice of
+$(R_0,\cU)$ as above. We equip $\A^4$ over $K^*$ with the bracket $\{\ ,\ \}'$, for which
+$\{\Xi_i,X_j\}'=\delta_{ij}$.
+\end{definition}
+
+A shadow is a Poisson map; its Jacobian determinant is therefore a non-zero constant, and it is
+\'etale, quasi-finite and dominant. Shadows are compatible with composition (for a common choice
+of $(R_0,\cU)$, with the order reversed as above), and a shadow of an automorphism is an
+automorphism.
+
+\begin{lemma}[Twist lemma]\label{lem:twist}
+\textup{(a)} Let $u$ be a polynomial with coefficients in $R_0$, and $u_\fm$ its reduction
+modulo $\fm$. The ultraproduct of the polynomials $\tw{(u_\fm)}$ is $\ip u$. Consequently, if
+the components of $\Phi_\fm$ are, for $\cU$-almost all $\fm$, the twists $\tw{(u_\fm)}$ of the
+reductions of fixed polynomials $u$ over $R_0$, then the shadow is the base change $\ip u$ of
+$u$ along $\iota'$.
+
+\textup{(b)} Let $k\subset k'$ be an extension of fields of characteristic zero (for instance
+$\iota'\colon\Frac(R_0)\to K^*$, or $\Frac(R_0)\subset K$). A system of polynomial equations and
+inequations with rational coefficients which is satisfied by a tuple of elements of $k$ is
+satisfied by the same tuple in $k'$. A polynomial map $h$ of $\A^2$ over $k$ with $\det dh=1$ is
+an automorphism over $k$ if and only if it is an automorphism over $k'$.
+\end{lemma}
+\begin{proof}
+(a) The coefficients of $\tw{(u_\fm)}$ are the $p(\fm)$-th powers of the residues of the
+coefficients of $u$, and their classes in $K^*$ are the images of these coefficients under
+$\Sigma\circ\iota$.
+
+(b) The first statement is clear. For the second, $h$ is an automorphism over $k'$ if and only
+if $x_1,x_2\in k'[h_1,h_2]$. If so, $x_i$ is a $k'$-linear combination of the finitely many
+monomials $h_1^ah_2^b$ with $a+b\le D$, for some $D$. This is a system of linear equations with
+coefficients in $k$; if it has a solution in $k'$, it has a solution in $k$. So
+$x_1,x_2\in k[h_1,h_2]$, and $h$ is an automorphism over $k$. The converse is clear.
+\end{proof}
+
+\begin{remark}
+A shadow depends on the choice of $(R_0,\cU)$. Theorem~\ref{thm:K} and
+Proposition~\ref{prop:intro4} hold for every choice.
+\end{remark}
+
+\subsection{Two results on curves}\label{sec:curves}
+\begin{itemize}
+\item[(L3)] (Lemma~\ref{lem:L3} below) If $\Gamma$ is an irreducible affine curve over an
+algebraically closed field $k$ and $\Gamma\times\A^2\cong\A^3$, then $\Gamma\cong\A^1$.
+\item[(L4$'$)] (Corollary~\ref{cor:L4}) Let $k$ be an algebraically closed field of
+characteristic zero and $f\colon\A^2\to\A^2$ a polynomial map over $k$ whose Jacobian
+determinant is a non-zero constant. Then no irreducible component of the non-proper value set
+of $f$ is isomorphic to $\A^1$.
+\end{itemize}
+Over $\C$, a stronger result was published earlier by Nguyen Van Chau
+\cite{Ch99} (we have not checked the numbering of the statement there): every irreducible component of the non-proper value set of a
+polynomial map of $\C^2$ with non-zero constant Jacobian is a singular curve. We include in
+Appendix~\ref{app:L4} a self-contained proof of the weaker statement (L4$'$), which is all we
+need, because we could not follow some steps of the published argument; the proof in the
+appendix is algebraic and works over every algebraically closed field of characteristic zero,
+so that no identification of $K^*$ with $\C$ is needed. Related statements are
+\cite[Theorem~4]{Ch08}, \cite[Remarque~4.8]{BCM} and \cite{Ch07}.
+
+\begin{lemma}[(L3)]\label{lem:L3}
+Let $k$ be an algebraically closed field and $\Gamma$ an irreducible affine curve over $k$ such
+that $\Gamma\times\A^2$ is isomorphic to $\A^3$ as a variety over $k$. Then $\Gamma\cong\A^1$.
+\end{lemma}
+This is a special case of the cancellation theorem for curves; see Abhyankar, Eakin and Heinzer
+\cite{AEH}; we do not use that paper, and give a direct proof of exactly this case.
+\begin{proof}
+Let $A=\mathcal O(\Gamma)$, a domain of dimension one, finitely generated over $k$. By
+hypothesis there is an isomorphism of $k$-algebras $A[s,t]\cong k[x,y,z]$; we identify the two
+rings, so that $A\subset k[x,y,z]=A[s,t]$.
+
+\emph{$A$ is normal.} Let $c\in\Frac(A)$ be integral over $A$. The ring $A[s,t]=k[x,y,z]$ is
+normal, so $c\in A[s,t]$. Write $c=a/b$ with $a,b\in A$ and $c=\sum c_{ij}s^it^j$ with
+$c_{ij}\in A$; comparing the coefficients of $s^0t^0$ in $a=b\,c$ gives $a=b\,c_{00}$, so
+$c=c_{00}\in A$. Hence $\Gamma$ is a normal, that is, non-singular, curve.
+
+\emph{The units of $A$ are the constants:} $A^\times\subset k[x,y,z]^\times=k^\times$.
+
+\emph{$\Gamma$ is rational.} The projection $\pi\colon\A^3\cong\Gamma\times\A^2\to\Gamma$ is
+surjective. Choose two points of $\A^3(k)$ with different images in $\Gamma$, and let
+$\lambda\colon\A^1\to\A^3$ be a parametrization of the line through them. Then
+$\pi\circ\lambda\colon\A^1\to\Gamma$ is not constant, hence dominant, and gives an embedding of
+$k(\Gamma)$ into $k(t)$ over $k$. By L\"uroth's theorem $k(\Gamma)=k(u)$ for some $u$.
+
+\emph{Conclusion.} A non-singular irreducible curve with function field $k(u)$ is isomorphic
+to an open subset of $\mathbb P^1$; so $\Gamma\cong\mathbb P^1\setminus\{c_1,\dots,c_r\}$, and
+$r\ge1$ because $\Gamma$ is affine. If $r\ge2$, choose the coordinate $u$ of $\mathbb P^1$ with
+$u(c_1)=\infty$ and $u(c_2)=0$; then $u$ is a non-constant unit of $\mathcal O(\Gamma)$, which
+is impossible. So $r=1$ and $\Gamma\cong\A^1$.
+\end{proof}

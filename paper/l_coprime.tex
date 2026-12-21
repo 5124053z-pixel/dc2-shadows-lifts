@@ -1,0 +1,210 @@
+\section{Coprime orders: no lift}\label{sec:coprime}
+
+\subsection{The fold family and the reduction}
+For $k\ge2$ and $g\in K[s]$ of degree $d$ with $g(0)=0$, $g'(0)=1$, let $\xi=zy$,
+$w=g(\xi)/z$ and
+\[
+  p_k=\xi+w^k,\qquad q_k=z+\int_0^wk\tau^{k-2}g'(p_k-\tau^k)\,d\tau .
+\]
+These are polynomials in $(z,y)$ with $\{p_k,q_k\}=1$ for $\{\xi,z\}=1$, i.e.\ with Jacobian
+determinant $\pm z$ in the coordinates $(z,y)$ (for $k=2$ this is the Airy fold pair of \cite{M1};
+see also \cite{M2}). Proof: with $G(p,w)=\int_0^wk\tau^{k-2}g'(p-\tau^k)\,d\tau$ one has
+$\{p_k,z\}=1+kw^{k-1}g'(\xi)/z$, $\{p_k,w\}=-g(\xi)/z^2=-w/z$, and $\partial_wG(p_k,w)=kw^{k-2}g'(\xi)$,
+so $\{p_k,q_k\}=\{p_k,z\}+\partial_wG\,\{p_k,w\}=1$. Let $\cC_{k,d}$ be the set of maps
+$\Phi=(f,\lambda_0b_c,D,a_c)\colon\A^4\to\A^4$ with constant Poisson brackets obtained from
+$(p_k,q_k)$ by the classical construction of Section~\ref{sec:G2} ($f=x_1(z_0+x_1x_2)$,
+$a_c,b_c$ as there, $D$ with $\{D,f\}=1$, $\{D,a_c\}=\{D,b_c\}=0$). For $k=2$ these are the
+classical North maps. Long's map is built on the pair $(zy+y^3,\,z+\frac32y^2)=(p_3,q_3)$ for
+$g=s$ (checked by computer algebra); we do not claim that it lies in $\cC_{3,1}$ as defined
+here, and for it the conclusion of Corollary~\ref{cor:nolift} is \cite[Theorem~1.4(i)]{KBF}.
+
+\begin{remark}[Existence]
+For $k=2$ and $d\ge2$, $\cC_{2,d}\ne\emptyset$ by \cite[Theorem~7.8]{M1} and Theorem~\ref{thm:G2}.
+For $k\ge3$ the classical construction requires the analogue of conditions (i)--(iii). We do not
+give an element of $\cC_{k,d}$ with $k\ge3$ in this paper (the author's notes contain candidates
+for $(k,d)=(3,2)$, not reproduced here), so the statements below about $\cC_{k,d}$ with $k\ge3$
+may be vacuous.
+\end{remark}
+
+\begin{lemma}\label{lem:fibre}
+Let $\Phi\in\cC_{k,d}$. In the source coordinates $r=f$, $v=x_1$ and the dual momenta, the
+symbol $\ell$ of $V$ is $v^2\eta_v$, $Z=r/v$, and on the fibre $f=r$ the pair $(a_c,b_c)$ is
+\[
+  \Psi_r(v,\eta)=\Bigl(\frac{p_k(z,y)-p_0-k_1(q_k(z,y)-q_0)}{r^2},\frac{q_k(z,y)-q_0}{r}\Bigr),\qquad
+  z=\frac rv,\ \ y=\vartheta_1(z)-\lambda_0^{-1}rv^3\eta,
+\]
+with $da\wedge db=\pm\lambda_0^{-1}dv\wedge d\eta$. After the symplectic shear
+$(a,b)\mapsto(a+\frac{k_1}rb,\,b)$ of the fibre, i.e.\ for the pair
+$\bigl((p_k-p_0)/r^2,(q_k-q_0)/r\bigr)$, the degrees in $\eta$ are $(kd,\,d(kd-1))$; their gcd is
+$d$. (Without the shear, for $d\ge2$ and $k_1\ne0$ the degrees are $(d(kd-1),d(kd-1))$.)
+\end{lemma}
+\begin{proof}
+$y_1=\eta_r(2x_1x_2+z_0)+\eta_v$, $y_2=\eta_rx_1^2$, so $\ell=x_1^2y_1-(z_0+2x_1x_2)y_2=v^2\eta_v$,
+and the $y$-coordinate of the fold pair is $\vartheta_1(Z)-\lambda_0^{-1}fx_1\ell
+=\vartheta_1(r/v)-\lambda_0^{-1}rv^3\eta_v$. The Jacobian $z$ of $(p,q)$ and
+$dz\wedge dy=r^2v\,dv\wedge d\eta$ give the symplectic form. Degrees: $\deg_yp_k=kd$ (from $w^k$).
+The top term of $q_k$ in $y$ comes from $w^{k-1+k(d-1)}$ with coefficient a nonzero multiple of
+$d\cdot\mathrm{lc}(g)\int_0^1s^{k-2}(1-s^k)^{d-1}ds$ if $d\ge2$, and from $\frac{k}{k-1}w^{k-1}$ if
+$d=1$; so $\deg_yq_k=d(k-1)+kd(d-1)=d(kd-1)$. Since $z=r/v$ is generic, the leading coefficients
+do not vanish on the fibre.
+\end{proof}
+
+\begin{remark}\label{rem:orders}
+Computer algebra confirms the $y$-degrees of $(p_k,q_k)$ for $(k,d)=(3,1)$: $(3,2)$;
+$(3,2)$: $(6,10)$; $(4,1)$: $(4,3)$; $(2,2)$: $(4,6)$; $(4,2)$: $(8,14)$. The shear in
+Lemma~\ref{lem:fibre} does not affect the use in Proposition~\ref{prop:reduction}: on the quantum
+side $\widehat S'=\widehat S+\frac{k_1}r\widehat T$ has the same commutator with $\widehat T$, and
+since $[\widehat S,\widehat T]$ is a scalar, $\widehat S'^{\,\ell}=\widehat S^\ell+(k_1/r)^\ell\widehat T^\ell$
+by Jacobson's formula, so the comparison of centres is preserved.
+\end{remark}
+
+\begin{proposition}[Reduction, after {\cite[Proposition~6.5]{KBF}}]\label{prop:reduction}
+Let $\Phi=(f,b',D,a)\colon\A^4\to\A^4$ be a polynomial map with $\{D,f\}=1$, $\{a,b'\}$ a
+non-zero constant and all other brackets of components zero, whose first component $f$ depends
+only on the position variables, such that in rational coordinates $(r,v)=(f,v)$ of the position
+plane the components $a,b'$ (which Poisson-commute with $f$) restricted to the fibres of $f$ give a
+symplectic pair $(a,b)$ on $T^*\A^1_v$, polynomial in $\eta$ of degrees $(n,m)$, after a symplectic
+shear of the fibre as in Lemma~\ref{lem:fibre}. If $\Gamma_\Phi$ has
+a lift of multiplicity one, or if there is an endomorphism of $\operatorname{Mat}_r(A_2)$
+satisfying condition (2) of \cite{KBF}, then there are a field $K_0\supseteq K(r)$ of
+characteristic zero and $\widehat S,\widehat T\in K_0(v)[\partial_v]$ with
+$[\widehat S,\widehat T]\in K_0^\times$ and $\ord\widehat S=n$, $\ord\widehat T=m$.
+\end{proposition}
+\begin{proof}[Proof (outline; status below)]
+We follow \cite[\S6.2--6.3]{KBF} for Long's map, where $R=x(2-3xq)$ plays the role of $f$. In a
+hypothetical lift $M$ (an $A_2$-bimodule) the operator $G=R_{x_1}-L_f$ (right multiplication by
+$x_1$'s image minus left multiplication by $f$) satisfies $G^\ell=0$ in characteristic $\ell$ by the
+support condition, hence is locally nilpotent in characteristic zero \cite[Lemma~3.4]{KBF}. With
+$[G,\partial_r]=1$ one has the finite Taylor expansion \cite[Lemma~6.6]{KBF}; this gives
+$\widetilde M=\cD e$ and $\ker G=\mathcal Be$ with $\mathcal B=K(r,v)\langle\partial_v\rangle$
+\cite[Lemmas~6.7, 6.8]{KBF}. The right actions of the components $a,b$ become scalar operators
+$\widehat S,\widehat T\in\mathcal B$ with constant commutator, and the comparison of centres
+(\cite[(40), (49)--(51)]{KBF}) shows that $\widehat S^\ell,\widehat T^\ell$ are the twists of the
+classical $a,b$ restricted to the fibre, so that the orders are the $\eta$-degrees
+\cite[Lemma~6.3]{KBF}. These arguments use only that $f$ is a function of positions, that
+$(r,v)$ are rational coordinates, and the central condition.
+\end{proof}
+\emph{Status.} We have checked that \cite[Lemmas~6.6--6.8]{KBF} use only these properties. The
+identity \cite[(49)]{KBF} (central identities for rational coordinate vector fields) is stated in
+\cite{KBF} for Long's coordinates; we expect its analogue for $(r,v)$ to follow from the same
+generic argument, but we have not written it out. Proposition~\ref{prop:reduction}, and everything
+that depends on it, is therefore conditional on this analogue.
+
+\subsection{The theorem on coprime orders}
+\begin{theorem}\label{thm:T}
+Let $K_0$ be a field of characteristic zero, $F$ the function field of a curve over $K_0$, $D$ a
+nonzero $K_0$-derivation of $F$ with field of constants $K_0$, and $n,m\ge2$ coprime. Then there
+are no $P,Q\in F[D]$ of orders $n,m$ with $[P,Q]=\kappa\in K_0^\times$.
+\end{theorem}
+\emph{Status.} Steps (N) and (b) below are complete. Step (a) uses the standard theory of
+canonical solutions in sectors at an irregular singular point and their holomorphic dependence on
+parameters for isomonodromic families \cite{JMU,Sib,Bal}; for the twisted (ramified) formal type
+see \cite{BrSa,BY}; the case $n=2$ is treated in this way by Shimomura \cite{Sh1}. We cite this and
+do not reprove it; we have not matched it to precise theorem numbers in these references.
+
+\begin{proof}
+\emph{(N) Normalization.} Let $a,b$ be the leading coefficients of $P,Q$. The coefficient of
+order $n+m-1\ge1$ of $[P,Q]$ is $naD(b)-mbD(a)=0$, so $b^n=c\,a^m$ with $c\in K_0^\times$. Choose
+integers $x,y$ with $xn+ym=1$ and put $h=a^xb^y$; then $h^n\in K_0^\times a$ and $h^m\in
+K_0^\times b$, so with $\delta=hD$ the leading coefficients of $P$, $Q$ in $\delta$ are constants;
+rescale them to $1$ (changing $\kappa$ by a constant). Write $P=\delta^n+u_{n-1}\delta^{n-1}+\dots$
+and $\Delta=\delta+u_{n-1}/n$. Since $[\Delta,\phi]=\delta(\phi)$ for $\phi\in F$, the map
+$\Delta\mapsto\delta$ is an automorphism of $F[\delta]$; applying it we may assume
+$u_{n-1}=0$. Let $R=P^{1/n}=\delta+O(\delta^{-1})$ in the ring of pseudodifferential operators over
+$F$, and write $Q=\sum_{j\le m}c_jR^j$, $c_j\in F$. Since $[R^n,c]=n\,\delta(c)R^{n-1}+\dots$,
+comparing $[P,Q]=\kappa$ from the top shows $\delta(c_j)=0$ for $j>1-n$ and
+$n\,\delta(c_{1-n})=\kappa$. So $t:=nc_{1-n}/\kappa\in F$ satisfies $\delta(t)=1$; $t\notin K_0$,
+$F$ is finite over $K_0(t)$, and $\delta=d/dt$. Also $c_{-n}$ is constant (compare the
+coefficient of $R^{-1}$, using $[R,t]=1+O(\delta^{-2})$).
+
+\emph{(a) Rationality in $t$.} $F$ is finitely generated, so we may assume $K_0\subset\C$. Near a
+point $t_0$ where all coefficients are holomorphic, $P=W\partial^nW^{-1}$ with a dressing operator
+$W=1+O(\partial^{-1})$ ($\partial=d/dt$), unique up to right multiplication by constant
+coefficient series. Then $Q_0=W^{-1}QW$ satisfies $[\partial^n,Q_0]=\kappa$; as
+$[\partial^n,\frac\kappa nt\partial^{1-n}]=\kappa$, the difference commutes with $\partial^n$ and
+has constant coefficients:
+\[
+  W^{-1}QW=C(\partial)+\tfrac\kappa n\,t\,\partial^{1-n},\qquad C(\partial)=\sum_{j\le m}C_j\partial^j,
+  \ C_j\in\C,\ C_m=1 .
+\]
+Put $\lambda=z^n$ and $\hat\psi=W\,e^{tz+\theta_0(z)}$ with $\kappa\,\partial_\lambda\theta_0=C(z)$. Then
+$(P-\lambda)\hat\psi=0$ and $\kappa\partial_\lambda\hat\psi=Q\hat\psi$, so $\hat\psi$ is a formal
+solution of the compatible system $(P-\lambda)\psi=0$, $\kappa\partial_\lambda\psi=Q\psi$; written as
+a first-order system in $t$ and $\lambda$ the $\lambda$-equation has polynomial coefficients in
+$\lambda$ and an irregular singularity at $\lambda=\infty$. After the pull-back $z^n=\lambda$ the
+exponents along the branches $z\mapsto\omega^az$ ($\omega=e^{2\pi i/n}$) differ at top order by
+a nonzero multiple of $z^{n+m}(\omega^{a(n+m)}-\omega^{b(n+m)})$, which is $\ne0$ for $a\ne b$
+because $\gcd(n,n+m)=1$. So the formal type is of one level, with pairwise distinct leading
+exponents, and it does not depend on $t$ (it is determined by the constants $C_j$).
+
+\emph{[Cited input.]} For such a family, the canonical solutions $\Psi_k(t,\lambda)$ in the
+sectors at $\lambda=\infty$ (asymptotic to $\hat\psi$) exist, are unique, are entire in $\lambda$
+after multiplication by an entire fundamental matrix, depend holomorphically on $t$ along paths
+avoiding the singularities of the coefficients, and the Stokes matrices are independent of $t$
+\cite{JMU,Sib,Bal,BrSa}.
+
+Let $\gamma$ be a loop in the $t$-plane based at $t_0$ avoiding the singular points, and $u^\gamma$
+the analytic continuation of the coefficients, giving $P^\gamma,Q^\gamma$ with the same $C_j$ and the
+same Stokes data. Then $\mathcal C=\Psi_k^\gamma\Psi_k^{-1}$ is independent of $k$, entire in
+$\lambda$, and by the asymptotics $\Psi_k=D(z)(V+O(z^{-1}))e^{\Theta}$ ($D=\operatorname{diag}(z^i)$,
+$V$ Vandermonde) its entries are $O(|\lambda|^{(n-2)/n})$; hence $\mathcal C$ is independent of
+$\lambda$. Its first row gives a differential operator $\widetilde A=\sum_j\mathcal C_{0j}(t)\partial^j$
+with $\widetilde A\psi=\psi^\gamma$ for all solutions and all $\lambda$, so $\widetilde AP=P^\gamma\widetilde A$
+and $\widetilde AQ=Q^\gamma\widetilde A$ (an operator of finite order killing $\ker(P-\lambda)$ for all
+$\lambda$ is zero; $\kappa\partial_\lambda$ commutes with $\widetilde A$). Then $\ker\widetilde A$ is a
+finite-dimensional space stable under $P$ and $Q$ with $[P,Q]=\kappa\ne0$; taking traces,
+$\ker\widetilde A=0$, so $\ord\widetilde A=0$, $\widetilde A=c(t)$. From $cPc^{-1}=P^\gamma$ and the
+absence of $\partial^{n-1}$-terms, $c'=0$; so $P^\gamma=P$, $Q^\gamma=Q$. Thus the coefficients have
+trivial monodromy around every point; being algebraic functions of $t$, they lie in $\C(t)$.
+
+\emph{(b) No pair with coefficients in $\C((1/t))$.} Give $t^i\xi^j$ the weight $i+\sigma j$,
+$\sigma>0$. Since $[\xi,t^i]$ lowers the weight by $\sigma+1$, the associated graded is commutative
+and the leading part of $[P,Q]$ has weight $f(\sigma)=w_P(\sigma)+w_Q(\sigma)-\sigma-1$ unless the
+leading forms Poisson-commute. As $[P,Q]=\kappa$ has weight $0$, $f(\sigma)\ge0$ for all $\sigma>0$,
+and $f(\sigma)>0$ forces $\{p_\sigma,q_\sigma\}=0$. For large $\sigma$, $p_\sigma=\xi^n$,
+$q_\sigma=\xi^m$, $f=\sigma N-1$, $N=n+m-1$. Let $\sigma_b$ be the first value (going down) at which
+a vertex changes. If $\sigma_b>1/N$, then $f(\sigma_b)>0$, so $p_{\sigma_b},q_{\sigma_b}$ are
+quasi-homogeneous, Poisson-commuting, hence $p_{\sigma_b}^m\propto q_{\sigma_b}^n$; by unique
+factorization and $\gcd(n,m)=1$, $p_{\sigma_b}=\alpha(\xi+\beta t^{\sigma_b})^n$, and $u_{n-1}=0$
+gives $\beta=0$, so no vertex changes, a contradiction. Hence the vertices stay $(0,n)$, $(0,m)$
+down to $\sigma=1/N$; if no edge appeared at $\sigma=1/N$, then $f<0$ for $\sigma<1/N$, impossible.
+So there is a term $t^i\xi^j$ on the edge, $i=(n-j)/N$ (or $(m-j)/N$ for $Q$) with $0<n-j\le
+n<N$ (resp.\ $0<m-j\le m<N$, using $n,m\ge2$); so $i\notin\Z$, contradicting
+coefficients in $\C((1/t))$. With (a) this proves the theorem.
+\end{proof}
+
+\begin{remark}
+(1) For $(n,m)=(2,3)$ the theorem is \cite[Lemma~6.1]{KBF}; there the proof is by the residue
+theorem for $\omega=tW\,dt$. For $n=2$ and general $m$ (Painlev\'e~I hierarchy) the conclusion
+follows from the meromorphy of all solutions \cite{Sh1} and the non-existence of rational
+solutions \cite[Corollary~1.2]{Sh2} (for the hierarchy with lower times as in \cite{Sh2}). Hayford
+states the Painlev\'e property for the $(3,4)$ string equation \cite{Hay2}; Beals--Sattinger
+sketch it in general \cite{BeSa}. We did not find the non-existence of algebraic solutions for
+$n\ge3$ stated in the literature.
+
+(2) Coprimality is used three times: in (N) (the leading coefficients), in (a) (distinct leading
+exponents) and in (b). For $\gcd(n,m)=d\ge2$ the statement is false: the Airy pairs of
+\cite{M1} lie in $K(z)[\partial_z]$ and have orders $(2d,d(2d-1))$. After the normalization (N)
+their coefficients branch at $t=0$ (for $d=2$, $t\propto z^{3/2}$), and there the formal type of
+(a) degenerates, since branches $a$ and $a+n/\gcd$ have equal leading exponents.
+
+(3) A second argument, independent of (a), reaches the same conclusion via the residue of
+$t\,u_{n-2}\,dt$ (generalizing \cite[Lemma~6.1]{KBF}) assuming the value
+$[t^{-2}]u_{n-2}=n(n-1)(m-1)/(24(n+m-1))$ at infinity; this value was checked in six cases and
+follows from the genus-one formula of Dubrovin--Zhang \cite{DZ} if that formula applies here. We do not use
+it.
+\end{remark}
+
+\begin{corollary}\label{cor:nolift}
+Let $\Phi$ be as in Proposition~\ref{prop:reduction} with $\gcd(n,m)=1$ and $n,m\ge2$. Then
+$\Gamma_\Phi$ has no lift of multiplicity one, and there is no endomorphism of
+$\operatorname{Mat}_r(A_2)$ satisfying \cite[(2)]{KBF} for $\Phi$. In particular this holds for
+every $\Phi\in\cC_{k,1}$, $k\ge3$ (orders $(k,k-1)$; we have not shown that $\cC_{k,1}\ne\emptyset$).
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:reduction}, Lemma~\ref{lem:fibre} and Theorem~\ref{thm:T} (applied with
+$F=K_0(v)$, $D=\partial_v$).
+\end{proof}
+The status of Corollary~\ref{cor:nolift} is that of its ingredients: Theorem~\ref{thm:T} with the
+cited analytic input, and Proposition~\ref{prop:reduction}, which is conditional on the analogue
+of \cite[(49)]{KBF}.

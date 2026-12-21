@@ -1,0 +1,192 @@
+\section{Introduction}\label{sec:intro}
+
+Let $K$ be a field of characteristic zero and
+$A_2=A_2(K)=K\langle x_1,x_2,\partial_1,\partial_2\rangle$ the second Weyl algebra. The Dixmier
+conjecture for $A_2$ ($DC_2$) said that every endomorphism of $A_2$ is an automorphism; the plane
+Jacobian conjecture ($JC_2$) says that every polynomial map $h=(h_1,h_2)$ of $\A^2$ with
+$\det dh=1$ (a \emph{Keller map}) is an automorphism. $DC_2$ is false: the first counterexample
+was given by Kiselev \cite{Ki1}, and a counterexample of a different kind by Petkov \cite{Pe}.
+This paper is about the structure of the non-surjective endomorphisms of $A_2$ that are known in
+explicit form, and of their classical maps $\A^4\to\A^4$. We consider two families.
+
+\begin{itemize}
+\item[(N)] \emph{North elements} \cite{M1}: the endomorphisms given by the lifting theorem
+\cite[Theorem~7.6]{M1} for the pair of differential operators attached to a polynomial $g$ of
+degree $d\ge2$ with $g(0)=0$ \cite[Proposition~7.5]{M1} (Section~\ref{sec:northdef}). They exist
+for every $d\ge2$ \cite[Theorem~7.8]{M1} and have index $2d$ \cite{M4}. Kiselev's endomorphism
+is of this type with $d=2$ \cite[Remark~7.10]{M1}; its classical map is of the kind of the
+Poisson map of Long \cite{Lo}.
+\item[(S)] \emph{South elements} \cite{M3}: the endomorphisms of \cite[Theorem~3.2]{M3} attached
+to a polynomial Legendrian curve $\gamma\colon\A^1\to K^4$, a polynomial $m$ and integers $n$,
+$j$, under the conditions \textup{(C1)} of the existence theorem \cite[Theorem~4.2]{M3}; in
+particular $n\ge3$ (Section~\ref{sec:southshadow}). They have index $n(n+2)$ \cite{M4}. The
+classical part of Petkov's example agrees with a South classical map for $n=4$, $j=0$ \cite{M4};
+we have not shown that Petkov's endomorphism itself is a South element.
+\end{itemize}
+Kiselev has also constructed families of endomorphisms of index $4$ in which a constant of his
+construction is replaced by a polynomial $\lambda(r)$ \cite{Ki3}; we do not know whether they are
+compositions of North elements with automorphisms. Apart from these, we do not know of an
+endomorphism of $A_2$ that is not an automorphism. The names North and South are ours and have
+no meaning beyond distinguishing the two types. The numbers of the statements cited from
+\cite{M1}, \cite{M3}, \cite{M4} refer to the versions in the public repositories (for \cite{M1}:
+version 2.1.0).
+
+The tool used throughout is the \emph{shadow}: for an endomorphism $\varphi$ defined over a
+finitely generated ring, the reduction $\varphi_s$ modulo a prime maps the centre
+$\F_s[X,\Xi]$, $X_i=x_i^p$, $\Xi_i=\partial_i^p$, into itself (Tsuchimoto, Belov-Kanel--Kontsevich
+\cite{Ts1,BKK07}); the induced polynomial map of $\A^4$ preserves a Poisson bracket, and an
+ultraproduct over the primes gives a polynomial map in characteristic zero
+(Section~\ref{sec:shadow}).
+
+\subsection{Results}
+
+\begin{theoremA}[Shadows; Sections~\ref{sec:northshadow}, \ref{sec:southshadow},
+\ref{sec:fourth}]
+\textup{(a)} For the operators $P,Q$ of \cite{M1} with universal coefficients, $P^p=\tw p$ for
+$p>2d+1$ and $Q^p=\tw q$ for $p>p_0(d)=8d^3+4d^2-2d$, where $\tw{(\ )}$ raises the coefficients
+to the $p$-th power (Theorems~\ref{thm:P}, \ref{thm:Q}).
+
+\textup{(b)} Let $N$ be a North element with classical map
+$\Phi_N=(f,\lambda_0b_c,D_c,a_c)$. For primes $p>\max(p_0(d),\deg\vartheta+1,\deg c_++1)$ and
+good reduction, the $p$-th powers of the images of
+$x_1,x_2,\partial_2$ are the twists of $f,\lambda_0b_c,a_c$ (Proposition~\ref{prop:lift}), and
+\[N(\partial_1)^p=\tw{D_c}+\tw{c_+}(\tw f),\]
+where $c_+\in K[f]$ is the polynomial part of a Laurent polynomial attached to the normalization of $N(\partial_1)$; it vanishes in the
+normalization of \cite[Theorem~7.6]{M1} (Theorem~\ref{thm:north4}). Every shadow of $N$ is the
+base change of $\Phi_N$ followed by a shear (Proposition~\ref{prop:shadowN}); here and in the abstract,
+``shadow'' means the map obtained after the ultraproduct (Section~\ref{sec:shadow}), while (b)
+concerns the reduction at single primes.
+
+\textup{(c)} Let $S$ be a South element under \textup{(C1)}. Every shadow of $S$ is the base
+change of $\Phi_S$ composed with a translation of the momenta by a closed $1$-form
+(Proposition~\ref{prop:shadowS}). If the data are defined over a number field, then for $p\gg0$ the
+$p$-th powers of the quantized frame are exactly the twisted classical frame map on $\{x\ne0\}$
+(Theorem~\ref{thm:southexact}), and the $p$-th powers of the images of the generators are the
+twists of the components of $\Phi_S$ (Corollary~\ref{cor:southlift} and
+Lemma~\ref{lem:noresidue}).
+\end{theoremA}
+
+\begin{theoremB}[Non-decomposition; Theorem~\ref{thm:U}]
+Let $h$ be a Keller map of the plane over $K$ that is not an automorphism, and $\varphi_h$ the
+endomorphism $x_i\mapsto h_i$, $\partial_i\mapsto\partial/\partial h_i$ of $A_2$. Then $\varphi_h$
+is not a composition of automorphisms of $A_2$ and North and South elements (South elements under
+\textup{(C1)}).
+\end{theoremB}
+So a counterexample to $JC_2$ would give an endomorphism of $A_2$ of a kind not known at present;
+a classification of the endomorphisms of $A_2$ by the two families would be at least as strong as
+$JC_2$ (Remark~\ref{rem:classification}). The proof uses one invariant of the shadow in
+characteristic zero, the set of values over which it is not proper: for the two families it has
+a component isomorphic to $\A^3$ (Lemmas~\ref{lem:Dprime}, \ref{lem:southcount}), for $\varphi_h$
+such a component would give a component of the non-proper value set of a Keller map isomorphic to
+a line (Theorem~\ref{thm:K}), which is excluded by a theorem of Nguyen Van Chau \cite{Ch99}; we
+include a self-contained proof of the part we use (Appendix~\ref{app:L4}).
+
+\begin{theoremC}[One leaf: classical $\Leftrightarrow$ quantum; Theorem~\ref{thm:G2}]
+Let $g\in K[s]$, $g(0)=0$, and fix data $(z_0,\lambda_0,\vartheta,p_0,q_0,k_1)$. The following are
+equivalent: (1) the classical formulas extend to a polynomial map $\A^4\to\A^4$ with constant
+Poisson brackets; (2) the quantum formulas extend to an endomorphism of $A_2$; (3) conditions
+(i)--(iii) of \cite[Theorem~7.6]{M1} hold.
+\end{theoremC}
+The implication (3)$\Rightarrow$(2) is \cite[Theorem~7.6]{M1}; what is new is the necessity of
+(i)--(iii) on both sides. Within the North family there is no quantum condition beyond the
+existence of the classical map.
+
+\begin{theoremD}[Graph lifts; Corollaries~\ref{cor:northlift}, \ref{cor:southlift}]
+In the sense of Kanel-Belov--Fedorov \cite{KBF}: \textup{(a)} for a North element $N$ in the
+normalization of \cite[Theorem~7.6]{M1}, the bimodule $A_2^N$ is a left-free multiplicity-one lift
+of the graph $\Gamma_{\Phi_N}\subset T^*\A^4$; \textup{(b)} for a South element under \textup{(C1)} with data over
+a number field, $A_2^{\widehat\Phi}$ is a left-free multiplicity-one lift of $\Gamma_{\Phi_S}$.
+\end{theoremD}
+Kanel-Belov and Fedorov disproved Kontsevich's conjecture \cite{Kon} on lifts of Lagrangian
+subvarieties: the graph of Long's map has no multiplicity-one lift \cite[Theorem~1.4(i)]{KBF}. At
+the end of \cite[\S1.3]{KBF} they ask which additional conditions on a Lagrangian embedding ensure
+that a lift exists. Theorem~D gives graphs $\Gamma_\Phi\cong\A^4$ of non-injective maps (non-injective because their degrees $2d$ and $n(n+2)$ are $>1$ \cite[Theorem~1.3]{M4}) that do
+lift. For these graphs, the lifting question is equivalent to the shadow question
+(Proposition~\ref{prop:shadowlift}).
+
+\begin{theoremE}[Moduli of North elements; Theorem~\ref{thm:moduli},
+Corollary~\ref{cor:d2moduli}]
+Over $\overline K$, every North element of degree $d$ with $g'(0)\ne0$ and non-degenerate data
+(Definition~\ref{def:nondeg}) is equivalent, under composition with automorphisms of $A_2$ on both
+sides, to one with data in a rational variety $M_d^\circ/\mathbb G_m$ of dimension $d-1$. For
+$d\ge3$ and $g$ with simple roots, two such North elements are equivalent only if their
+data are related by explicit affine substitutions, and the map from $M_d^\circ/\mathbb G_m$ to
+equivalence classes is finite-to-one over the locus where $g$ has simple roots. For $d=2$ the same
+holds for classes containing an element satisfying Hypothesis~\ref{hyp:Dprime2} (the map $D'\to H$
+has degree $2$), which we checked for the class $t=0$; on such classes $I(t)$ is an invariant, and of
+the three examples of degree $2$ in \cite[\S7.4]{M1} the one with $t=0$ is inequivalent to the other
+two.
+\end{theoremE}
+
+\begin{theoremF}[Coprime orders; Theorem~\ref{thm:T}, Corollary~\ref{cor:nolift}]
+Let $F$ be the function field of a curve over a field $K_0$ of characteristic zero, $D$ a
+nonzero $K_0$-derivation of $F$, and $n,m\ge2$ coprime. There are no $P,Q\in F[D]$ of orders
+$n,m$ with $[P,Q]\in K_0^\times$. Consequently, assuming the analogue of \cite[(49)]{KBF} in Proposition~\ref{prop:reduction}
+(not written out here), if $\Phi$ has a component depending on positions only, with the bracket conditions of
+Proposition~\ref{prop:reduction}, and the reduced fibre pair has coprime orders $(n,m)$, $n,m\ge2$, then $\Gamma_\Phi$ has no multiplicity-one lift.
+\end{theoremF}
+For $(n,m)=(2,3)$ this is \cite[Lemma~6.1]{KBF}. Our proof is different (isomonodromy and a Newton
+polygon at $t=\infty$) and uses standard results on canonical solutions in sectors, which we cite
+and do not reprove. For $n=2$ the statement essentially follows from results of Shimomura
+\cite{Sh1,Sh2}; for $n\ge3$ we did not find it stated in the literature.
+
+\subsection{The leaf criterion}
+The classical North maps belong to a family $\cC_{k,d}$ of maps built from a fold pair whose
+generating phase has $k-1$ leaves (Section~\ref{sec:coprime}); North is $k=2$, and Long's map is
+built on the pair with $(k,d)=(3,1)$ (we do not claim that it lies in $\cC_{3,1}$). Theorems~C, D
+and F give: $k=2$ (one leaf) lifts, for every admissible datum; $d=1$ with $k\ge3$ does not lift
+(with the status of Theorem~F). We have not shown in this paper that $\cC_{k,d}$ is non-empty for
+$k\ge3$. We conjecture that $\Gamma_\Phi$ lifts if and only if $k=2$
+(Conjecture~\ref{conj:leaf}). For $(k,d)=(3,2)$ we outline an argument for the non-existence of a
+lift under five explicitly stated premises (Conjecture~\ref{thm:32}); it is not a complete proof.
+The general case $k\ge3$, $d\ge2$ is open.
+
+\subsection{What is new and what is not}
+Not new: the endomorphism $\varphi_h$ and $DC_2\Rightarrow JC_2$ (\cite[\S1.2]{KBF}, \cite{Ts1,BKK07});
+the restriction to the centre in characteristic $p$, its Poisson property and the use of
+ultraproducts \cite{Ts1,BKK07}; the theorem on the non-proper value set of a Keller map
+\cite{Ch99} (the proof in Appendix~\ref{app:L4} is included for completeness); the definition of
+lifts and the case $(n,m)=(2,3)$ of Theorem~F \cite{KBF}; the sufficiency of (i)--(iii) in
+Theorem~C \cite{M1}. Kiselev \cite{Ki3} has a one-parameter family of pairwise inequivalent
+endomorphisms of index $4$, so a one-dimensional family of inequivalent examples for $d=2$ is not
+new; his family is not of North type with constant data, and the relation to Theorem~E is open. As
+far as we know, new: Theorems~A--F in the generality stated (with the status described below), and
+Lemma~\ref{lem:Dprime}. A web
+search including arXiv, Zenodo and Hexagon found none of the statements of Theorems~B and D;
+such a search cannot be complete.
+
+\subsection{Status}
+The proofs in this paper are written by hand except for the points listed below; nothing is
+formalized. The arguments were developed with the assistance of an AI system (Claude, Anthropic)
+and were checked by independent AI readers; no human expert has read them. A full reading of the
+present version, section by section, by four independent AI readers found errors that are
+corrected in this version (among them: the surjectivity statement of Theorem~E without the
+condition $g'(0)\ne0$, the accounting of a logarithmic term in the South shadow, and the degrees in
+Lemma~\ref{lem:fibre} for $d\ge2$). Sections~\ref{sec:prelim}--\ref{sec:proofs} and
+Appendix~\ref{app:L4} come from an earlier draft that had several single-pass readings of this
+kind, which found no fatal error; the corrections they required are incorporated. Each of the
+following was read once, independently: Theorem~\ref{thm:G2}; Theorem~\ref{thm:north4};
+Theorem~\ref{thm:southexact} and Corollary~\ref{cor:southlift}; Theorem~\ref{thm:moduli} and
+Corollary~\ref{cor:d2moduli}; Theorem~\ref{thm:T}; the argument for Conjecture~\ref{thm:32}. The
+following are not proved here and are stated as such where they are used: the analytic input of
+Theorem~\ref{thm:T}, step (a) (cited); the analogue of \cite[(49)]{KBF} in
+Proposition~\ref{prop:reduction}; Hypothesis~\ref{hyp:Dprime2} for $d=2$ (checked for the class
+$t=0$); the description of the non-properness set in the proof of Theorem~\ref{thm:moduli} is
+proved, but its use for $d=2$ needs Hypothesis~\ref{hyp:Dprime2}; for Conjecture~\ref{thm:32},
+the premises (P1)--(P5) and the computations of its outline, which are not reproduced here. In
+Step~2 of the proof of Theorem~\ref{thm:north4} the case of a general negative part of $c$ is only
+sketched. Two
+scalar identities in Steps 3 and 4 of the proof of Theorem~\ref{thm:southexact} are verified by a
+direct expansion, which we checked by symbolic computation with all functions arbitrary. The results
+depend on \cite{M1,M3,M4}, whose proofs are also written proofs.
+
+\subsection*{Conventions}
+$A_2$ is generated by $x_1,x_2,\partial_1,\partial_2$ with $[\partial_i,x_j]=\delta_{ij}$. For
+symbols we use the Poisson bracket with $\{\eta_i,x_j\}=\delta_{ij}$ ($\eta_i$ the symbol of
+$\partial_i$), so that commutators correspond to brackets; on the centre in characteristic $p$
+the corresponding bracket is $\{\ ,\ \}'$ of Section~\ref{sec:L1}, with $\{\Xi_i,X_j\}'=\delta_{ij}$.
+For a polynomial $u$ with coefficients in a ring of characteristic $p$, $\tw u$ is $u$ with its
+coefficients raised to the $p$-th power, written in the central variables (the coefficientwise
+Frobenius twist, denoted $f^{[\ell]}$ in \cite{KBF}); for a map $\Phi$ over a finitely generated
+ring and a closed point $s$, $\Phi_s^{(1)}$ denotes the Frobenius twist of its reduction in this
+sense. For a derivation $D$ in characteristic $p$, $D^{[p]}$ is its restricted $p$-th power.

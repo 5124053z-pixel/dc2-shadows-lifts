@@ -1,0 +1,167 @@
+\appendix
+\section{A proof of \texorpdfstring{(L4$'$)}{(L4')}}\label{app:L4}
+
+Throughout, $k$ is an algebraically closed field of characteristic zero. For a polynomial map
+$f\colon\A^2\to\A^2$ with non-zero constant Jacobian determinant (such a map is \'etale, hence
+dominant and quasi-finite) we write $A_f=J(f)$ for the non-proper value set, defined as in
+Section~\ref{sec:J} as the set of points over which $f$ is not finite.
+
+\begin{proposition}\label{prop:L4prime}
+Let $f=(P,Q)\colon\A^2\to\A^2$ be a polynomial map over $k$ whose Jacobian determinant $J$ is a
+non-zero constant. Then the line $\{v=0\}$ is not contained in $A_f$, where $(u,v)$ are the
+coordinates of the target. In particular no irreducible component of $A_f$ is the line
+$\{v=0\}$.
+\end{proposition}
+
+\begin{corollary}\label{cor:L4}
+Let $f$ be as in Proposition~\ref{prop:L4prime}. Then no irreducible component of $A_f$ is
+isomorphic to $\A^1$.
+\end{corollary}
+\begin{proof}
+Let $\Gamma$ be an irreducible component of $A_f$ with $\Gamma\cong\A^1$. Then $\Gamma$ is the
+image of a closed embedding $\A^1\to\A^2$, and by the theorem of Abhyankar--Moh and Suzuki
+\cite{AM,Su} (valid over every field of characteristic zero \cite{AM}) there is a polynomial
+automorphism $\sigma$ of the \emph{target} plane with $\sigma(\Gamma)=\{v=0\}$. The Jacobian
+determinant of $\sigma$ is a non-zero constant, so $\sigma\circ f$ again has a non-zero constant
+Jacobian determinant, and $A_{\sigma\circ f}=\sigma(A_f)$ by (J1). So $\{v=0\}$ is a component
+of $A_{\sigma\circ f}$, contradicting Proposition~\ref{prop:L4prime} for $\sigma\circ f$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:L4prime}]
+\emph{Notation.} A linear change of the coordinates $(x,y)$ of the source changes neither $A_f$
+nor the hypothesis. After a general such change, $P$ and $Q$ have the form $a\,y^{D}+{}$(terms of
+lower degree in $y$) with $a\in k^\times$ and $D$ the total degree; we call this \emph{monic in
+$y$}. ($\deg P,\deg Q\ge1$ because $J\ne0$.) Let $\mathcal K=\bigcup_Nk((x^{-1/N}))$ be the
+field of Puiseux series in $x^{-1}$; for $0\ne\phi\in\mathcal K$ let $\ord_x\phi\in\Q$ be the
+exponent of its leading term, and $\ord_x0=-\infty$. By monicity, the roots $u_1,\dots,u_D$ of
+$P(x,Y)$ and the roots $v_1,\dots,v_{D'}$ of $Q(x,Y)$ in $\mathcal K$ have $\ord_x\le1$. Let
+$\xi$ be an indeterminate. For
+\[
+  \varphi=\varphi_0+\xi x^{\theta},\qquad\varphi_0\in\mathcal K\ \text{a finite sum of terms of
+  exponents in }(\theta,1],\quad\theta\in\Q,\ \theta\le1,
+\]
+write
+\[
+  P(x,\varphi)=p_\varphi(\xi)\,x^{\alpha_\varphi}+\text{lower},\qquad
+  Q(x,\varphi)=q_\varphi(\xi)\,x^{\beta_\varphi}+\text{lower},\qquad
+  p_\varphi,q_\varphi\in k[\xi]\setminus\{0\},
+\]
+where ``lower'' denotes terms with smaller exponents of $x$ (and coefficients in $k[\xi]$).
+
+\emph{Step 1 (leading terms).} Let $\varphi=\varphi_0+\xi x^\theta$ be as above and
+$\kappa_i=\ord_x(u_i-\varphi_0)$, $d_i$ the coefficient of $x^\theta$ in $u_i-\varphi_0$. If
+$\kappa_i>\theta$, the leading term of $\varphi-u_i$ is that of $\varphi_0-u_i$, of exponent
+$\kappa_i$, with coefficient in $k^\times$. If $\kappa_i\le\theta$, the leading term of
+$\varphi-u_i$ is $(\xi-d_i)x^\theta$. As $P(x,Y)=a\prod_i(Y-u_i)$,
+\begin{equation}\label{eq:lead}
+  \alpha_\varphi=\sum_i\max(\kappa_i,\theta),\qquad
+  p_\varphi(\xi)=a'\prod_{\kappa_i\le\theta}(\xi-d_i),\quad a'\in k^\times .
+\end{equation}
+Moreover, if $\delta$ is an element of a Puiseux series field $\mathcal K'\supset\mathcal K$
+over an extension field $k'\supset k$, with $\ord_x\delta<\theta$, and $\xi_0\in k'$ is
+transcendental over $k$, then the leading term of $P(x,\varphi_0+\xi_0x^\theta+\delta)$ is
+$p_\varphi(\xi_0)\,x^{\alpha_\varphi}$: the leading terms of the factors are not affected by
+$\delta$, and $\xi_0-d_i\ne0$. The same holds for $Q$, with the roots $v_j$.
+
+\emph{Step 2 (a dicritical series).} Suppose $\{v=0\}\subset A_f$. Let $X\supset\A^2$ be a smooth
+projective surface on which $f$ extends to a morphism $F\colon X\to\mathbb P^1\times\mathbb P^1$
+(resolution of the indeterminacies of $f$ on a compactification). Since $F$ is proper and $f$ is
+quasi-finite, $f$ is finite over an open set $U\subset\A^2$ if and only if
+$F^{-1}(U)\subset\A^2$; so $A_f=F(X\setminus\A^2)\cap\A^2$. The set $X\setminus\A^2$ is a finite
+union of irreducible curves, so there is one of them, $E$, such that $F(E)$ is the closure of
+$\{v=0\}$. Let $\nu=\ord_E$, a discrete valuation of $k(x,y)$, trivial on $k$. Then $\nu(Q)>0$,
+and $\nu(P)=0$ with the residue of $P$ transcendental over $k$ ($P$ restricts on $E$ to a
+non-constant function). Not both $\nu(x)\ge0$ and $\nu(y)\ge0$, because the centre $E$ of $\nu$
+on $X$ does not meet $\A^2$. In fact $\nu(x)<0$: otherwise $\nu(y)<0$, and by monicity
+$\nu(P)=D\,\nu(y)<0$.
+
+Put $u:=P$. The valuation $\nu$ is trivial on $k(u)$, and $\nu(x)<0$; so its restriction to
+$k(u)(x)$ is the $x^{-1}$-adic valuation (up to a positive factor). The polynomial
+$P(x,Y)-u$ is irreducible over $k(u)(x)$ (it is of degree one in $u$), and
+$k(x,y)=k(u)(x)[Y]/(P(x,Y)-u)$. The extensions of the $x^{-1}$-adic valuation to this field are
+given by the roots of $P(x,Y)-u$ in the field $\mathcal K'$ of Puiseux series in $x^{-1}$ over
+the algebraic closure $k'$ of $k(u)$. So there is a root
+\[
+  \mathcal U=\sum_{i\ge0}\gamma_i\,x^{1-i/N}\in\mathcal K',\qquad P(x,\mathcal U)=u,
+\]
+such that $\nu(R)=-e\cdot\ord_xR(x,\mathcal U)$ for all $R\in k(x,y)$, with a constant $e>0$
+($\ord_x\mathcal U\le1$ again by monicity). Not all $\gamma_i$ lie in $k$, since otherwise
+$u=P(x,\mathcal U)$ would have coefficients in $k$. Let $\gamma_n$ be the first coefficient
+which is not in $k$; it is transcendental over $k$, as $k$ is algebraically closed. Put
+\[
+  \theta_{\rm end}=1-n/N,\qquad\varphi_0=\sum_{i<n}\gamma_ix^{1-i/N},\qquad
+  \varphi=\varphi_0+\xi x^{\theta_{\rm end}} .
+\]
+By the last statement of Step~1, with $\xi_0=\gamma_n$ and
+$\delta=\sum_{i>n}\gamma_ix^{1-i/N}$, the leading term of $P(x,\mathcal U)=u$ is
+$p_\varphi(\gamma_n)x^{\alpha_\varphi}$, and the leading exponent of $Q(x,\mathcal U)$ is
+$\beta_\varphi$. Hence $\alpha_\varphi=0$ and $p_\varphi(\gamma_n)=u\notin k$, so that
+$\deg p_\varphi>0$; and $\beta_\varphi=-\nu(Q)/e<0$.
+
+\emph{Step 3 (the family of truncations).} For rational $\theta\in[\theta_{\rm end},1]$ let
+\[
+  \varphi_\theta=(\text{the terms of }\varphi_0\text{ of exponent}>\theta)+\xi x^\theta,
+  \qquad\alpha(\theta)=\alpha_{\varphi_\theta},\quad\beta(\theta)=\beta_{\varphi_\theta},
+\]
+and let $c_\theta\in k$ be the coefficient of $x^\theta$ in $\varphi_0$ (zero if there is no
+such term); thus $\varphi_{\theta_{\rm end}}=\varphi$. Let $\kappa_i=\ord_x(u_i-\varphi_0)$.
+The series $u_i-\varphi_0$ and $u_i-(\text{terms of }\varphi_0\text{ of exponent}>\theta)$
+differ by terms of exponent at most $\theta$; so by \eqref{eq:lead}
+\[
+  \alpha(\theta)=\sum_i\max(\kappa_i,\theta),\qquad
+  p_{\varphi_\theta}(\xi)=a'\prod_{\kappa_i\le\theta}(\xi-d_{i,\theta}),
+\]
+where $d_{i,\theta}$ is the coefficient of $x^\theta$ in $u_i$; and for $\kappa_i\le\theta$ we
+have $d_{i,\theta}=c_\theta$ if and only if $\kappa_i<\theta$. Consequently:
+\begin{itemize}
+\item[(a)] the function $\alpha$ (defined by the formula for all real
+$\theta\in[\theta_{\rm end},1]$) is continuous, non-decreasing and piecewise linear, with
+rational breakpoints, rational values at rational points, and with slope
+$\#\{i:\kappa_i<\theta\}$ on the left of $\theta$;
+\item[(b)] $\alpha$ is strictly increasing on a left neighbourhood of $\theta$ if and only if
+some $\kappa_i<\theta$, if and only if $p_{\varphi_\theta}(c_\theta)=0$.
+\end{itemize}
+The same holds for $\beta$, $q$ and the roots $v_j$ of $Q$.
+
+\emph{Step 4 (the level $\beta=0$).} We have $\beta(1)=\deg Q>0$ (all $\ord_x(v_j-\varphi_0)$
+are at most $1$) and $\beta(\theta_{\rm end})=\beta_\varphi<0$. In particular
+$\theta_{\rm end}<1$, that is, $n\ge1$: the case $\theta_{\rm end}=1$ ($n=0$, the leading
+coefficient $\gamma_0$ of $\mathcal U$ already transcendental over $k$) does not occur. Indeed,
+in that case $\varphi_0=0$ and $\varphi=\xi x$, and by \eqref{eq:lead}, as all roots $v_j$ of
+$Q(x,Y)$ have $\ord_x\le1$, $\beta_\varphi=\sum_j\max(\ord_xv_j,1)=\deg Q>0$ (directly:
+$Q(x,\xi x)=Q_{\rm top}(1,\xi)\,x^{\deg Q}+\text{lower}$, where the leading form $Q_{\rm top}$ of
+$Q$ satisfies $Q_{\rm top}(1,\xi)\ne0$ by monicity), which contradicts $\beta_\varphi<0$ from
+Step~2. So the interval $[\theta_{\rm end},1]$ is not reduced to a point, and the functions
+$\alpha$, $\beta$ of Step~3 are considered on a proper interval. Let
+$\theta^*=\min\{\theta\in[\theta_{\rm end},1]:\beta(\theta)=0\}$. Then $\theta^*>\theta_{\rm end}$,
+and $\beta<0$ on $[\theta_{\rm end},\theta^*)$, so $\beta$ is strictly increasing on a left
+neighbourhood of $\theta^*$; by (a), $\theta^*$ is rational. Put $\psi=\varphi_{\theta^*}$ and
+$c=c_{\theta^*}$. By (b) for $Q$: $q_\psi(c)=0$. So $q_\psi$ is not constant, and
+$q_\psi'\ne0$.
+
+\emph{Step 5 ($p_\psi$ has a root).} Since $\deg p_\varphi>0$, by \eqref{eq:lead} there is a root
+$u_i$ of $P$ with $\kappa_i\le\theta_{\rm end}<\theta^*$. By (b), $p_\psi(c)=0$. By (a), $\alpha$
+has slope at least $1$ on $(\theta_{\rm end},\theta^*]$, so
+$\alpha_\psi=\alpha(\theta^*)>\alpha(\theta_{\rm end})=\alpha_\varphi=0$.
+
+\emph{Step 6 (the Jacobian).} Write $\psi=\psi_0(x)+\xi x^{\theta^*}$ and consider
+$\widetilde P=P(x,\psi)$, $\widetilde Q=Q(x,\psi)$, finite sums of terms $b(\xi)x^r$ with
+$b\in k[\xi]$, $r\in\Q$. By the chain rule for the formal derivatives,
+\[
+  \partial_x\widetilde P\,\partial_\xi\widetilde Q-\partial_\xi\widetilde P\,\partial_x\widetilde Q
+  =J\cdot\partial_\xi\psi=J\,x^{\theta^*}.
+\]
+On the other hand $\widetilde P=p_\psi(\xi)x^{\alpha_\psi}+\text{lower}$ with $\alpha_\psi>0$, and
+$\widetilde Q=q_\psi(\xi)x^{0}+\text{lower}$. So
+$\partial_x\widetilde P\,\partial_\xi\widetilde Q=\alpha_\psi\,p_\psi q_\psi'\,x^{\alpha_\psi-1}+\text{lower}$,
+with $\alpha_\psi\,p_\psi q_\psi'\ne0$, while $\partial_x\widetilde Q$ has only terms of exponent
+less than $-1$ (the term of exponent $0$ is killed by $\partial_x$), so that
+$\partial_\xi\widetilde P\,\partial_x\widetilde Q$ has only terms of exponent less than
+$\alpha_\psi-1$. Comparing leading terms,
+\[
+  \alpha_\psi\,p_\psi(\xi)\,q_\psi'(\xi)=J\in k^\times .
+\]
+Hence $p_\psi$ is a non-zero constant, contradicting $p_\psi(c)=0$.
+\end{proof}
+The constant Jacobian is used only in the last step. The argument uses only Puiseux series,
+valuations and formal derivatives.

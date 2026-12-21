@@ -1,0 +1,123 @@
+\section{Non-decomposition}\label{sec:proofs}
+
+For a dominant quasi-finite map $F$ of affine varieties, $J(F)$ is the non-proper value set
+(Section~\ref{sec:J}).
+
+\begin{theorem}\label{thm:K}
+Let $h$ be a Keller map of the plane over $K$ and $\Phi$ a shadow of $\varphi_h$. Then no
+irreducible component of $J(\Phi)$ is isomorphic to $\A^3$.
+\end{theorem}
+
+\begin{proposition}\label{prop:intro4}
+Let $\varphi$ be a composition of automorphisms and North and South elements, with at least one
+factor that is not an automorphism. Then for every shadow $\Phi$ of $\varphi$ formed with a ring
+$R_0$ containing the data of all factors (as in the proof below), $J(\Phi)$ has an
+irreducible component which is the image of a hyperplane under a polynomial automorphism of
+$\A^4$; in particular it is isomorphic to $\A^3$.
+\end{proposition}
+
+\begin{theorem}\label{thm:U}
+Let $h$ be a Keller map of the plane over $K$ that is not an automorphism. Then $\varphi_h$ is
+not a composition of automorphisms of $A_2$ and North and South elements \textup{(}the latter
+under \textup{(C1)}\textup{)}.
+\end{theorem}
+
+Theorem~\ref{thm:U} follows from Theorem~\ref{thm:K} and Proposition~\ref{prop:intro4}.
+
+\begin{remark}\label{rem:classification}
+Theorem~\ref{thm:U} can be read in two ways. A Keller map that is not an automorphism would give
+an endomorphism of $A_2$ that is not an automorphism and is not a composition of automorphisms
+and North and South elements. And if every endomorphism of $A_2$ that is not an automorphism were
+such a composition, every Keller map of the plane over $K$ would be an automorphism. The second
+statement is not a reduction of $JC_2$ to an easier one: applied to the endomorphisms $\varphi_h$,
+its hypothesis says precisely that there is no Keller map which is not an automorphism, so it is
+at least as strong as $JC_2$. We have no evidence for this hypothesis beyond the absence of other
+examples.
+\end{remark}
+
+The order of the steps matters: we first pass to the ultraproduct and then argue entirely in
+characteristic zero, over the algebraically closed field $K^*$. (Lemma~\ref{lem:Dprime} is a
+statement in characteristic zero, and the property ``a component of the non-proper value set is
+isomorphic to $\A^1$'' is not a first-order property that could be transferred through an
+ultraproduct.)
+
+\begin{proof}[Proof of Theorem~\ref{thm:K}]
+If $h$ is an automorphism, so is $\varphi_h$, a shadow of $\varphi_h$ is an automorphism, and its
+non-proper value set is empty. Let $h$ be a Keller map over $K$ which is not an automorphism. By
+Lemma~\ref{lem:keller}, every shadow of $\varphi_h$ is $T^*(\ip h)$, where $\ip h$ is a
+polynomial map of $\A^2$ over $K^*$ with Jacobian determinant $1$, and by \eqref{eq:Jlift} its
+non-proper value set is $S_{\ip h}\times\A^2$. The irreducible components of
+$S_{\ip h}\times\A^2$ are the sets $\Gamma\times\A^2$ with $\Gamma$ an irreducible component of
+$S_{\ip h}$. Suppose that one of them is isomorphic to $\A^3$. Then $\Gamma$ is a curve
+($\Gamma\ne\A^2$ because $S_{\ip h}$ is a proper closed subset, and $\Gamma$ is not a point
+because $\dim(\Gamma\times\A^2)=3$), and by (L3), $\Gamma\cong\A^1$. This contradicts (L4$'$)
+(Corollary~\ref{cor:L4}), applied to $\ip h$ over $K^*$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:intro4}]
+Let $\varphi=\epsilon_1\circ\dots\circ\epsilon_r$ with each $\epsilon_i$ an automorphism or a
+North or South element, not all automorphisms. Choose $(R_0,\cU)$ for all factors together
+($R_0$ contains the data of the North and South factors, including $\eta$, and the coefficients
+of the automorphisms and of their inverses). A shadow of $\varphi$ is the composition
+$\Phi_r\circ\dots\circ\Phi_1$ of the shadows $\Phi_i$ of the $\epsilon_i$. These are maps over
+$K^*$, all \'etale: automorphisms; maps $T\circ\ip{\Phi_N}$ (Proposition~\ref{prop:shadowN});
+and maps which, after a linear automorphism of the target, equal $\ip{\Phi_S}\circ t_\beta$ on
+$\{x\ne0\}$ (Proposition~\ref{prop:shadowS}), where $\ip{\Phi_N}$, $\ip{\Phi_S}$ are the
+classical maps of North and South elements over $K^*$. Let $i_0$ be the largest index such that
+$\epsilon_{i_0}$ is not an automorphism. Then the shadow is $\alpha_0\circ F_1\circ G$ as in
+Proposition~\ref{prop:outer} over $k=K^*$, with $\alpha_0$ the composition of
+$\Phi_r\circ\dots\circ\Phi_{i_0+1}$ and, in the South case, the linear automorphism, and
+$G=\Phi_{i_0-1}\circ\dots\circ\Phi_1$. Proposition~\ref{prop:outer} gives the component
+$\alpha_0(H_1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:U}]
+Let $h$ be a Keller map which is not an automorphism, and suppose that $\varphi_h$ is a
+composition of automorphisms and North and South elements. If all factors are automorphisms,
+$\varphi_h$ is an automorphism, contradicting Lemma~\ref{lem:keller}. Otherwise, by
+Proposition~\ref{prop:intro4}, $J$ of a shadow of $\varphi_h$ has a component isomorphic to
+$\A^3$, contradicting Theorem~\ref{thm:K}.
+\end{proof}
+
+\begin{corollary}[Classical version]
+Over an algebraically closed field of characteristic zero, the maps $\Phi_N$ and $\Phi_S$ (under
+\textup{(C1)}), and their compositions with polynomial automorphisms of $\A^4$, are not of the
+form $\alpha\circ T^*h\circ\beta$ with $h$ a Keller map and $\alpha,\beta$ polynomial
+automorphisms of $\A^4$, also when $T^*h$ is replaced by a twisted cotangent lift.
+\end{corollary}
+\begin{proof}
+By Lemmas \ref{lem:Dprime} and \ref{lem:southcount}(a) and (J1), $J$ of such a map has a
+component isomorphic to $\A^3$; by \eqref{eq:Jlift}, (J1), (L3) and (L4$'$) this is impossible
+for $\alpha\circ T^*h\circ\beta$ (if $h$ is an automorphism, $J$ is empty).
+\end{proof}
+This corollary uses neither reduction modulo $p$ nor the results of Sections \ref{sec:northshadow} and
+\ref{sec:southshadow}.
+
+\begin{remark}[General ground field]\label{rem:generalK}
+Nothing above assumes that the North and South data, or the coefficients of the Keller map, are
+rational. We collect the places where a general field $K$ enters.
+\begin{itemize}
+\item \emph{Twists.} Over a residue field $\F_\fm$ the $p$-th powers are expressed through the
+\emph{$p$-th powers} of the data: Theorem~\ref{thm:P}, Theorem~\ref{thm:Q} and
+Corollary~\ref{cor:special} (universal coefficients $g_j$, reduced norm without roots of $g$),
+Proposition~\ref{prop:lift}, Lemma~\ref{lem:keller}, Lemmas \ref{lem:S1}, \ref{lem:S2},
+\ref{lem:S4}. By the twist lemma (Lemma~\ref{lem:twist}), in the ultraproduct these become the
+base change of the original objects along $\iota'=\Sigma\circ\iota$, and the hypotheses (North
+conditions; Legendrian condition, \textup{(C1)}, \textup{(C2)}, \textup{(H)}; ``Keller and not
+an automorphism'') are invariant under field embeddings.
+\item \emph{Characteristic zero.} Lemma~\ref{lem:Dprime}, Lemma~\ref{lem:southcount},
+Proposition~\ref{prop:outer}, (L3) and (L4$'$) are statements over an arbitrary algebraically
+closed field of characteristic zero, and are applied over $K^*$.
+\item \emph{Conditions on the residue characteristic.} North: $p>2d+1$ (that is,
+$p\nmid N_d$), $p>p_0(d)=8d^3+4d^2-2d$, $p>\deg\vartheta+1$. South: $p\nmid2n$ and $p$ prime to
+the denominators of the formulas for $\widehat Y$ and $\widehat\Phi$. General: none; in
+particular $R_0/pR_0$ need not be reduced (Lemma~\ref{lem:L1ring}). Each condition excludes the
+prime divisors of a fixed non-zero integer, so it holds for $\cU$-almost all $\fm$
+(Section~\ref{sec:shadow}).
+\item \emph{Numerical evidence.} With coefficients of $g$ in $\F_{p^2}\setminus\F_p$, the
+formulas for $W^p$, $P^p$, $Q^p$ were confirmed for $(p,d)=(7,2)$, $(11,2)$, $(11,3)$, $(13,3)$
+(Remark~\ref{rem:Pchecks}(2)); the untwisted formulas fail there. Not checked numerically: a
+complete North element with non-rational data, and a South example in which the coefficient
+$\kappa$ of $dx/x$ in $\eta_1$ is not in $\F_p$ (Remark~\ref{rem:beta}).
+\end{itemize}
+\end{remark}

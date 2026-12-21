@@ -1,0 +1,304 @@
+\section{Lifts of graphs and shadows of endomorphisms}\label{sec:lifts}
+
+\subsection{The definition of Kanel-Belov--Fedorov}
+We recall \cite[\S1]{KBF} in the case $X=\A^{2n}$. Let $M$ be a finitely generated
+$\cD_X$-module and $(R_0,M_{R_0})$ an arithmetic model, $R_0\subset K$ finitely generated over
+$\Z$. For a closed point $s$ of $\operatorname{Spec}R_0$ of residue characteristic $p$, the
+centre of $\cD_{X_s}$ is the ring of functions on the Frobenius twist $T^*X_s^{(1)}$, and the
+\emph{$p$-support} $\Supp_p(M_s)$ is the closed subscheme defined by the annihilator of $M_s$ in
+the centre. The normalized multiplicity of $M_s$ along a component of its support is $p^{-\dim X}$
+times the generic length \cite[(11)]{KBF}.
+
+\begin{definition}[\cite{KBF}]\label{def:lift}
+A holonomic $\cD_X$-module $M$ is a \emph{lift} of a Lagrangian subvariety $L\subset T^*X$ if
+there are a finitely generated $R'\supseteq R_0$ over which $L$ and $M$ are defined and a dense
+open subset of $\operatorname{Spec}R'$ such that $\Supp_p(M_s)=L_s^{(1)}$ as closed subschemes
+for all closed points $s$ in it. Its multiplicity is the (constant) normalized multiplicity.
+\end{definition}
+
+For a map $f\colon\A^4\to\A^4$ (we write $\A^4=T^*\A^2$ with coordinates $(x,y)$) the graph is viewed as a Lagrangian subvariety of $T^*\A^4$ by
+$(x,y,x',y')\mapsto(x,x';y,-y')$, and $\cD_{\A^4}$-modules are $A_2$-bimodules through
+$A_4\cong A_2\otimes A_2^{\mathrm{op}}$ \cite[\S1.3]{KBF}. With these identifications the sign
+conventions below are those of \cite{KBF}; we do not repeat them.
+
+\subsection{Endomorphisms and their shadows}
+Let $\varphi$ be an endomorphism of $A_2(R)$, $R\subset K$ finitely generated over $\Z$. For a
+closed point $s$ of characteristic $p$ write $\varphi_s$ for the reduction. By a theorem of
+Tsuchimoto and Belov-Kanel--Kontsevich \cite{Ts1,BKK07} (see Lemma~\ref{lem:L1ring}),
+$\varphi_s$ maps the centre $Z_s=\F_s[X,\Xi]$ into itself; the induced morphism
+$\psi_s\colon\A^4_{\F_s}\to\A^4_{\F_s}$ is the \emph{shadow} of $\varphi$ at $s$. It preserves the
+Poisson bracket of Section~\ref{sec:L1} up to the Frobenius twist of the constants. (Here
+$\psi_s$ is the map $\Phi_\fm$ of Section~\ref{sec:shadow}, before the ultraproduct.)
+
+\begin{proposition}\label{prop:shadowlift}
+Let $\Phi\colon\A^4\to\A^4$ be a polynomial map over $K$.
+\begin{enumerate}
+\item[(a)] Let $\varphi$ be an endomorphism of $A_2(R)$. Then $M=A_2^\varphi$ (left multiplication,
+right action $m\cdot a=m\varphi(a)$) is holonomic, and for every $s$ with $p\ge3$ its $p$-support
+is the graph of $\psi_s$, reduced, with normalized multiplicity one. Hence $M$ is a lift of
+$\Gamma_\Phi$ if and only if $\psi_s=\Phi_s^{(1)}$ for all $s$ in a dense open set.
+\item[(b)] Conversely, let $M$ be a lift of $\Gamma_\Phi$ whose model $M_{R'}$ is free of rank one as
+a left $A_2(R')$-module. Then there is an endomorphism $\varphi$ of $A_2(R')$ with
+$M\cong A_2^\varphi$ and $\psi_s=\Phi_s^{(1)}$ on a dense open set.
+\end{enumerate}
+So $\Gamma_\Phi$ has a left-free multiplicity-one lift if and only if $\Phi$ is, up to the
+Frobenius twist, the shadow of an endomorphism of $A_2$ for almost all $s$.
+\end{proposition}
+
+\begin{proof}
+(a) \emph{Support.} The centre of $A_2(\F_s)\otimes A_2(\F_s)^{\mathrm{op}}$ is
+$Z_s\otimes Z_s$, and $c\otimes c'$ acts on $M_s=A_2(\F_s)$ by $m\mapsto c\,m\,\varphi_s(c')$;
+since $\varphi_s(c')$ is central this is left multiplication by $c\,\varphi_s(c')$. The map
+$Z_s\otimes Z_s\to Z_s$, $c\otimes c'\mapsto c\,\varphi_s(c')$, is surjective with kernel the
+ideal $I_{\psi_s}$ of the graph of $\psi_s$. An element of $Z_s\otimes Z_s$ annihilates $M_s$ if
+and only if its image $c\in Z_s$ satisfies $c\cdot1=0$, i.e.\ $c=0$. So
+$\Ann(M_s)=I_{\psi_s}$, a prime ideal (the graph is isomorphic to $\A^4$).
+
+\emph{Multiplicity.} $A_2(\F_s)$ is free of rank $p^4$ over $Z_s\cong\cO(\Gamma_{\psi_s})$, and
+$\dim X=4$; so the normalized multiplicity is $p^4/p^4=1$.
+
+\emph{Holonomy.} Let $F_k$ be the Bernstein filtration of $A_4=A_2\otimes A_2^{\mathrm{op}}$ and
+$\Gamma_k=F_k\cdot1\subset M$. If $\deg\varphi(\text{generators})\le e$, then $\Gamma_k$ is
+contained in the span of the monomials of total degree $\le ek$ of $A_2$, so
+$\dim\Gamma_k\le C k^4$. By Bernstein's criterion (a filtration, not necessarily good, with
+$\dim\Gamma_k\le ck^n/n!+O(k^{n-1})$ for $A_n$, $n=4$, forces holonomy) $M$ is holonomic.
+
+\emph{Model.} $\varphi$ is defined over $R$, so $M$ has the model $A_2(R)^{\varphi}$.
+
+(b) Let $e$ be a free generator of $M_{R'}$ as a left module. For $a\in A_2(R')$ there is a unique
+$\varphi(a)$ with $e\cdot a=\varphi(a)e$. Since left and right actions commute,
+$e\cdot(ab)=(\varphi(a)e)\cdot b=\varphi(a)\varphi(b)e$, so $\varphi$ is a ring endomorphism and
+$M_{R'}\cong A_2(R')^{\varphi}$. By (a) the $p$-support is the graph of $\psi_s$; equality of
+closed subschemes with $\Gamma_{\Phi_s}^{(1)}$ gives $\psi_s=\Phi_s^{(1)}$.
+\end{proof}
+
+\begin{remark}
+(1) The difference between left-free lifts and lifts that are only locally free of rank one is
+the content of Tsuchimoto's question whether the relevant modules are free
+\cite[Problem~2.6]{Ts1}; this is why \cite{KBF} also exclude endomorphisms of
+$\operatorname{Mat}_r(A_2)$ satisfying their condition (2). Our non-existence results
+(Section~\ref{sec:coprime}) apply to all lifts of multiplicity one and to that matrix version,
+because they go through the reduction of \cite[Proposition~6.5]{KBF}.
+
+(2) A lift of $\Gamma_\Phi$ of multiplicity one is unique if it exists
+\cite[Proposition~3.11]{KBF}. Hence in Corollary~\ref{cor:southlift} the bimodule
+$A_2^{\widehat\Phi}$ is \emph{the} lift.
+\end{remark}
+
+\subsection{The fourth component of a North element}\label{sec:fourth}
+Let $N$ be a North element with data over a finitely generated ring $R\subset K$, $\Phi_N=
+(f,\lambda_0b_c,D_c,a_c)$ its classical map, and $p$ a prime with $p>2d+1$, $p>p_0(d)$,
+$p>\deg\vartheta+1$, and data with good reduction. By Proposition~\ref{prop:lift}, three of the
+four components of the shadow are the twists of the classical components:
+$N(x_1)^p=\tw f(X)$, $N(x_2)^p=\tw{(\lambda_0b_c)}(X,\Xi)$, $N(\partial_2)^p=\tw{a_c}(X,\Xi)$.
+The fourth component is controlled in Proposition~\ref{prop:shadowN} only after an
+ultraproduct, up to a shear. We now compute it for each prime.
+
+
+The element $\widehat D=N(\partial_1)$ is determined by the lifting conditions only up to adding
+an element of $K[f^{\pm1}]$: if $\mu\in K[f]$, then $\widehat D+\mu(f)$ still satisfies
+$[\,\cdot\,,f]=1$ and commutes with $N(x_2),N(\partial_2)$, because $f$ is central in the
+centralizer $C$. Inside the copy $\langle\widehat D,f\rangle\cong A_1$, Jacobson's formula gives
+$(\widehat D+\mu)^p=\widehat D^p+\mu(f)^p+\mu^{(p-1)}(f)$, and the last term vanishes if
+$\deg\mu<p-1$. Hence the defect of the fourth component depends on the normalization, and
+``Is $\widehat D^p=\tw{D_c}$?'' is a question only after a normalization is fixed. On the classical
+side, $D_c$ denotes the \emph{principal symbol} of $\widehat D$ for the grading with weights
+$(-1,1,4,2)$ on $(x_1,x_2,\partial_1,\partial_2)$; the elements $f^m$, $m\ge0$, have weight
+$-m<4$ and do not enter $D_c$.
+
+\begin{lemma}[Standard decomposition]\label{lem:stddec}
+In the coordinates $(f,Z)$ of $A_2[f^{-1}]=\mathcal D(\mathbb G_m^2)$ let $\partial_f$ be the
+coordinate vector field. Then
+\[
+  \widehat D=\partial_f+\frac{\lambda_0}{f^4}\,\rho(\mathcal G)+c(f),\qquad
+  \mathcal G=-3(\widetilde\Gamma+\Theta)+\tfrac12(P'Q'+Q'P')+3p_0Q'+\tfrac32k_1Q'^2,
+\]
+with $P'=\widetilde P-p_0-k_1Q'$, $Q'=\widetilde Q-q_0$, $\Theta=\int\vartheta$, and a Laurent
+polynomial $c\in K[f^{\pm1}]$. In the normalization of \cite[Theorem~7.6]{M1} (the element
+produced by the script \texttt{scripts/dc2/gen.py} of \cite{M1}), $c=\lambda_0n(f)/f^4$ with $\deg n\le3$, so $c$ has no terms
+$f^m$ with $m\ge0$.
+\end{lemma}
+\begin{proof}
+Let $\delta=\operatorname{ad}\partial_f$. For $X\in A_\hbar$ not involving $f$,
+$\delta\rho(X)=\frac3f\rho(\varepsilon_\vartheta X)$ with
+$\varepsilon_\vartheta=\varepsilon+\hbar^{-1}\operatorname{ad}_\Theta$. Conjugating the Euler
+relations of the pair by $\alpha$ gives $\varepsilon(\widetilde P)=\widetilde P+\hbar^{-1}
+[\widetilde\Gamma,\widetilde P]$, $\varepsilon(\widetilde Q)=\hbar^{-1}[\widetilde\Gamma,
+\widetilde Q]$; so $\partial_f-\frac{3\lambda_0}{f^4}\rho(\widetilde\Gamma+\Theta)$ acts on
+$\rho(\widetilde P),\rho(\widetilde Q)$ by $\frac3f$ and $0$. The quadratic correction in
+$P',Q'$ is the unique one with $[H,Q']=Q'/f$, $[H,P']=-P'/f-3(p_0+k_1Q')/f$, so that
+$\partial_f+\frac{\lambda_0}{f^4}\rho(\mathcal G)$ satisfies the commutation relations of
+$\widehat D$ with $f,a,b$. The difference with $\widehat D$ commutes with $f,a,b$, hence lies in
+$K(f)\cap A_2[f^{-1}]=K[f^{\pm1}]$ by condition (d) and Lemma~\ref{lem:B}. For the
+normalization of \cite{M1}: the operator of that script is
+$\sigma+\lambda_0(N+n(f))/f^4$ with $N=\mathcal G+\zeta f^2V/\lambda_0$, and
+$\sigma+\zeta V/f^2=\partial_f$, as one checks on $x_1$ and $x_2$ (both sides give $1/Z$ and
+$-Z(Z-z_0)/f^2$).
+\end{proof}
+
+\begin{theorem}\label{thm:north4}
+Let $c_+$ be the part of $c$ with exponents $\ge0$. Let $p$ be a prime with
+\[
+  p>\max\bigl(8d^3+4d^2-2d,\ \deg\vartheta+1,\ \deg c_++1\bigr),
+\]
+and assume that the data have good reduction at $p$ (coefficients $p$-integral, $z_0,\lambda_0$
+invertible). Then in $A_2(\F)$
+\[
+  \widehat D^{\,p}=\tw{D_c}(X,\Xi)+\tw{c_+}(F_1),\qquad F_1=\tw f(X).
+\]
+In particular, in the normalization of \cite[Theorem~7.6]{M1}, $\widehat D^{\,p}=\tw{D_c}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Euler form).} Put $\mathcal E=f\widehat D$. Then $[\mathcal E,f]=f$, and with
+$\kappa=f^3/\lambda_0$, $\theta=\kappa\partial_\kappa$ and $\theta_0=\theta-\kappa^{-1}(\Theta+
+\widetilde\Gamma)$ one has $\mathcal E=3\theta_0+\kappa^{-1}\Omega+fc(f)$, where $\Omega$ is the
+quadratic expression in $P',Q'$ of Lemma~\ref{lem:stddec}. The pair $(f^{\pm1},\mathcal E)$
+generates the image of the Ore extension $\F[f^{\pm1}][\mathcal E;f\partial_f]$, and Hochschild's
+formula $(u\mathcal E)^p=u^p\mathcal E^p+\partial_f^{p-1}(u)\mathcal E$ with $u=f^{-1}$,
+$\partial_f^{p-1}(f^{-1})=-f^{-p}$, gives $\widehat D^{\,p}=F_1^{-1}(\mathcal E^p-\mathcal E)$.
+
+\emph{Step 2 (a faithful model).} In this step we write the negative part of $fc(f)$ as
+$\kappa^{-1}n_0$ with a constant $n_0$, which is the form used in the display below; for a
+general Laurent polynomial $c$ (Lemma~\ref{lem:stddec}: $c\in\lambda_0f^{-4}K[f]$ by Step~3 of the
+proof of Theorem~\ref{thm:G2}) the terms $f^{m+1}$ with $-3\le m\le-2$ are eigenvectors of
+$\operatorname{ad}E_0$ with non-zero eigenvalue and are treated like the terms with $m\ge0$, and
+the term with $m=-1$ is a constant; we have not written this case out in detail. The algebra
+generated by $f^{\pm1},\widetilde Q,\widetilde P,
+\theta_0$ is an iterated Ore extension with basis $f^a\widetilde Q^b\widetilde P^c\theta_0^e$.
+The assignment $\widetilde Q=q$, $\widetilde P=\kappa\partial_q$, $\theta_0=\frac f3\partial_f$
+maps this basis bijectively onto the basis $\lambda_0^{-c}f^{a+3c}q^b\partial_q^c\theta^e$ of
+$\mathcal D(\mathbb G_m\times\mathbb A^1)$ (the map $(a,b,c,e)\mapsto(a+3c,b,c,e)$ is a
+bijection), so it is an isomorphism. In the model, with $u=q-q_0$,
+$\mathcal E=E_0+h+\mathrm{const}$, $E_0=f\partial_f+u\partial_u$, and $h$ a sum of eigenvectors
+of $\operatorname{ad}E_0$ with eigenvalues $j-3\ne0$ (terms $\kappa^{-1}u^j$) and $m+1$ (terms
+$f^{m+1}$ of $fc$). Using $(E_0+h)^p=E_0^p+h^p+(\operatorname{ad}E_0)^{p-1}h$ and
+$(x\partial)^p=x\partial+x^p\partial^p$ one obtains
+\[
+  \mathcal E^p-\mathcal E=3(\theta_0^p-\theta_0)
+  +K^{-1}\bigl[(\widetilde Q^p-q_0^p)\widetilde P^p+n_0^p+2p_0^p(\widetilde Q^p-q_0^p)
+  +\tfrac12k_1^p(\widetilde Q^p-q_0^p)^2\bigr]+\sum_{m\ge0}c_m^pF_1^{m+1}+\mathrm{const},
+\]
+$K=\kappa^p$, $c=\sum c_mf^m$. By Theorems~\ref{thm:P} and \ref{thm:Q} the bracket equals the twist of the
+classical expression.
+
+\emph{Step 3 (the one-variable statement).} Let $\mathfrak U$ be as below and put $\theta_0=\theta-\hbar^{-1}\widetilde\Gamma\in\mathfrak U$;
+the homomorphism $\mathfrak U\to A_2[f^{-1}]$ with $\theta\mapsto\frac f3\partial_f-\kappa^{-1}\Theta(Z)$
+maps it to the element $\theta_0$ of Step~1, and Jacobson's formula applied to the term
+$\kappa^{-1}\Theta$ gives $-K^{-1}\tw\Theta$, with no condition on degrees. It remains to show
+\[
+  (U)\qquad \theta_0^p-\theta_0=(\theta^p-\theta)-\mathcal H^{-1}\tw{\widehat{\widetilde\Gamma}}
+  +\mathrm{const}
+\]
+in the universal Ore extension $\mathfrak U=A_\hbar[\hbar^{-1}][\theta;\varepsilon]$ over
+$\F_p[g_1,\dots,g_d]$. The proof follows that of
+Theorem~\ref{thm:Q}. (U0) $T:=\theta_0^p-\theta_0$ is central: $\operatorname{ad}_{\theta_0}^p-
+\operatorname{ad}_{\theta_0}$ is a derivation killing $\widetilde P,\widetilde Q,\hbar$, and since
+$\widetilde P,\widetilde Q$ generate the fraction skew field of $A_\hbar[\hbar^{-1}]$ over the centre
+(Lemma~\ref{lem:central}), it kills $A_\hbar[\hbar^{-1}]$; it also kills $\theta_0$. (U1)
+$T-(\theta^p-\theta)$ commutes with $\theta$ (all terms are built from $\theta_0$, and $T$ is
+central), so only powers $\hbar^{kp}$ occur, and it lies in $\F_p[g][\mathcal H^{\pm1},Z^{\pm1},\Xi]$, $\mathcal H=\hbar^p$.
+(U2) $\mathfrak U\cong\mathcal D(\mathbb G_m\times\mathbb G_m)$ is free over
+$\mathbb Z[1/N_d][g]$, so the Poisson bracket of $p$-th powers (Belov-Kanel--Kontsevich) is defined
+by lifting to $\mathbb Z/p^2$; one finds $\{T,\widetilde Q^p\}=0$, $\{T,\widetilde P^p\}=
+-\widetilde P^p$ (from $\theta_0\widetilde P^p=\widetilde P^p(\theta_0+p)$) and
+$\{\theta^p-\theta,\cdot\}=-(\mathcal H\partial_{\mathcal H}+\Xi\partial_\Xi)$. (U3) By the twisted
+classical Euler identities $\xi\partial_\xi p=p+\{\widehat{\widetilde\Gamma},p\}$,
+$\xi\partial_\xi q=\{\widehat{\widetilde\Gamma},q\}$, the
+difference $R$ of the two sides of (U) Poisson-commutes with the twisted $p$ and $q$, so its
+coefficients lie in $\F_p[g][Z^{\pm p},\Xi^p]$. (U4) $\widetilde\Gamma$ has order at most
+$d(2d+1)$ and degree in $[-(d+1)(2d+1),-2]$, so all exponents of $Z,\Xi$ in $R$ are bounded by
+$C(d)=(d+1)(2d+1)<p$; hence $R$ has coefficients in $\F_p[g]$. (U5) With the weights
+$z:\alpha$, $\partial:\beta$, $\hbar:\alpha+\beta$, $g_j:\beta/2+\alpha-j\beta$, $\theta:0$, $R$
+has weight $0$, and a term $M(g)\mathcal H^k$ of weight $0$ has $k=0$ and $M$ constant. So $R$ is
+a constant.
+
+\emph{Step 4.} Combining, $F_1\bigl(\widehat D^{\,p}-\tw{D_c}\bigr)=\sum_{m\ge0}c_m^pF_1^{m+1}
++\mathrm{const}$ plus terms with negative powers of $F_1$; since the left side is divisible by
+$F_1$ and $\widehat D^{\,p}-\tw{D_c}$ is a polynomial (it is central by Lemma~\ref{lem:L1ring}), the constant and the negative powers vanish
+and $\widehat D^{\,p}-\tw{D_c}=\tw{c_+}(F_1)$.
+\end{proof}
+
+\begin{corollary}\label{cor:northlift}
+For almost all $s$ the bimodule $A_2^N$ has multiplicity one and $p$-support the graph of
+$\Phi_{N',s}^{(1)}$, where $N'$ has fourth component $D_c+c_+(f)$. In the normalization of
+\cite[Theorem~7.6]{M1}, $A_2^N$ is a lift of $\Gamma_{\Phi_N}$ in the sense of
+Definition~\ref{def:lift}. For any other normalization it is a lift of the graph of the
+symplectic map $(f,\lambda_0b_c,D_c+c_+(f),a_c)$, which differs from $\Phi_N$ by a shear.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:shadowlift}(a), Proposition~\ref{prop:lift} and Theorem~\ref{thm:north4}.
+The definition of a lift in \cite{KBF} requires equality of the $p$-support with
+$\Gamma^{(1)}$ as closed subschemes, so the fourth component is needed exactly.
+\end{proof}
+
+\begin{remark}[Computations]\label{rem:north4evidence}
+For $g=s+3s^2$, $g=s+\frac34s^2$ ($d=2$) and $g=s+s^2-\frac{10}3s^3$ ($d=3$, an operator
+$\widehat D$ with $13403$ terms) we compared $\widehat D^{\,p}\cdot1$ with $D_c(x,0)^p$ in
+$\F_p[x_1,x_2]$ for $p\in\{7,11,13,17,19\}$ (as applicable) and found equality; adding $f^2$ to
+$\widehat D$ produces the difference $F_1^2$, as predicted. Statement (U) was tested directly
+in a twisted module of the model of Step~2 for these $g$ and $p\in\{7,11,13\}$. All these primes
+are below the bound of Theorem~\ref{thm:north4}. (Scripts: \texttt{scripts/dpow.py},
+\texttt{scripts/dpow2.py}, \texttt{scripts/utest.py}.)
+\end{remark}
+
+\subsection{The South lift}
+\begin{lemma}\label{lem:noresidue}
+Let $S$ be a South element under \textup{(C1)} with data over a number field $K$, and let $r\in K$
+be the coefficient of $dx/x$ in $\eta_1$ \textup{(}notation of \cite[Definition~2.2]{M3}\textup{)}.
+Then $r=0$.
+\end{lemma}
+\begin{proof}
+First, $r$ is a constant: the coefficient of $x^{-1}$ in $\eta_1\in K[x^{\pm1},q]$ has
+$q$-derivative equal to the coefficient of $x^{-1}$ in $\partial_x\eta_2$, which is $0$. Second,
+$r$ does not depend on the choice of $\eta$ in \textup{(H)}: if $\eta,\eta'$ both satisfy
+\textup{(H)}, then $p=p_0+\eta_1$ and $p'=p_0+\eta_1'$ are both regular on the source $\A^4$, so
+$\eta_1'-\eta_1\in K[x^{\pm1},q]$ is regular there; an element $x^{-k}G$ with $k>0$, $G\in K[x,q]$,
+$x\nmid G$, has a pole along $\{x=0\}$ \cite[Step~3 of the proof of Theorem~4.2]{M3}, so
+$\eta_1'-\eta_1$ is a polynomial. We may therefore use the $\eta$ constructed in
+\cite[proof of Theorem~4.2]{M3}.
+Take a finitely generated ring of definition and a closed point $s$ of characteristic $p$ with
+$p\gg0$. By Theorem~\ref{thm:southexact}, $\widehat Y_i^{\,p}=\tw y_i$, and $T_\theta$ acts on the
+centre by the $p$-curvature of $\theta$. Write the logarithmic term of $\theta$ as $a\,dx/x$ with $a=\frac{n+1-j}2-r$. The other terms of
+$\theta$ are Laurent polynomials whose exponents are bounded independently of $p$, and for $p$
+large they contribute the twist of the classical shift; by Remark~\ref{rem:beta}(1) the logarithmic
+term contributes, relative to the twist, the translation $P\mapsto P+\bar r X^{-1}$ of the momentum
+$P$ conjugate to $X$ ($\bar r$ the reduction of $r$). So the $p$-th powers of the images of the
+generators are $\Phi_{S,s}^{(1)}(X,Q,P+\bar rX^{-1},Z)$, and they are polynomials, being central
+elements of $A_2$. By \cite[(6)]{M3}, $\Phi_S=AV^2+L^1p+L^2z+C$ with $V=x^{j+2}p+wz$, $w\in K[x,q]$ and
+$A,L^1,L^2,C\in K[x,q]^4$. The substitution $p\mapsto p+r/x$
+changes $AV^2$ by $A(2Vrx^{j+1}+r^2x^{2j+2})$, a polynomial, and $L^1p$ by $rL^1/x$. Hence
+$\bar r\,\tw{(L^1)}(0,Q)=0$ for every component. If $L^1(0,q)=0$ for all components, then on
+$\{x=0\}$, where $V=wz$, the map $\Phi_S$ does not depend on $p$, which contradicts the fact that
+$\Phi_S$ maps $\{x=0\}$ isomorphically onto a hyperplane and that $(q,p,z)|_{x=0}$ are coordinates
+on $\{x=0\}$ \cite[Theorem~4.2 and Step~4 of its proof]{M3}. So $\bar r=0$ for almost
+all closed points, and $r=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:southlift}
+Assume in addition that the data of the South element are defined over a number field. Then for
+$p\gg0$ the shadow of the South element is $\Phi_{S,s}^{(1)}$, and $A_2^{\widehat\Phi}$ is a left-free
+multiplicity-one lift of $\Gamma_{\Phi_S}$; it is the unique multiplicity-one lift.
+\end{corollary}
+\begin{proof}
+$\widehat\Phi_i^{\,p}=T_\theta(\widehat Y_i)^p=T_\theta(\widehat Y_i^{\,p})$, and by
+Theorem~\ref{thm:southexact} $\widehat Y_i^{\,p}=\tw y_i$. The embedding $\cD\subset A_2[x^{-1}]$
+maps $T,C,\Xi_\tau,\Xi_c$ to the twists of the classical coordinate changes (coordinate vector
+fields $X$ satisfy $X^{[p]}=0$, and $p\nmid n$). $T_\theta$ acts on the centre by the
+$p$-curvature of $\theta$; relative to the twist of the classical shift, the only possible
+difference is the translation by $\bar rX^{-1}$ of Remark~\ref{rem:beta}(1), and $r=0$ by
+Lemma~\ref{lem:noresidue}. So $\varphi|_Z=(\Phi_{S,s}^{(1)})^*$, and
+Proposition~\ref{prop:shadowlift}(a) applies; uniqueness is \cite[Proposition~3.11]{KBF}.
+\end{proof}
+
+\begin{remark}
+(1) An earlier version of this paper computed the logarithmic contribution as $(r^p-r)X^{-1}$
+and therefore restricted Corollary~\ref{cor:southlift} to data over $\Q$. The correct difference
+is $\bar rX^{-1}$ (Remark~\ref{rem:beta}(1)), and Lemma~\ref{lem:noresidue} shows $r=0$, so the
+restriction is not needed.
+
+(2) By Proposition~\ref{prop:shadowlift}, the content of Corollary~\ref{cor:southlift} is the
+shadow theorem; the language of lifts adds no new information, but it places the South maps in the
+framework of \cite{KBF}: these are graphs $\Gamma_\Phi\cong\A^4$ of non-injective maps for which
+Kontsevich's conjecture holds (existence part).
+\end{remark}

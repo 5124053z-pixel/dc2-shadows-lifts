@@ -1,0 +1,6 @@
+__pycache__/
+*.pkl
+*.aux
+*.log
+*.out
+!run_all.log

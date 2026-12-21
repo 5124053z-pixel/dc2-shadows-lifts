@@ -1,0 +1,223 @@
+\section{The outermost factor}\label{sec:outer}
+
+In this section $k$ is an arbitrary algebraically closed field of characteristic zero, and all
+North and South data, maps and varieties are over $k$. (In Section~\ref{sec:proofs} the results
+are applied with $k=K^*$.)
+
+\subsection{North}
+Let $\Phi_N=(f,\lambda_0b_c,D_c,a_c)$ be the classical map of a North element over $k$, with target
+coordinates $(y_1,y_2,\eta_1,\eta_2)$, and source coordinates $(x_1,x_2,p_1,p_2)$ ($p_i$ the
+symbols of $\partial_i$; in this subsection $p_1,p_2$ are these coordinates, not a prime). Let
+\[
+  H=\{y_1=0\},\qquad D=\{x_1=0\},\qquad D'=\{Z=0\},\qquad\Phi_N^{-1}(H)=\{f=0\}=D\cup D' .
+\]
+We use: $\Phi_N$ is \'etale and symplectic, $\{\eta_2,y_2\}=1$ up to the sign convention, and
+$\Phi_N$ is homogeneous for the weights $(1,-1,-4,-2)$ of $(x_1,x_2,p_1,p_2)$, with $z_0$ of
+weight $0$ (\cite[proof of Proposition~7.11]{M1}); so $b_c$ has weight $-1$ and $a_c$ weight
+$-2$.
+
+\begin{lemma}[Lemma D$'$]\label{lem:Dprime}
+For every $d\ge2$, the restriction $\Phi_N|_{D'}\colon D'\to H$ has degree $1$ or $2$. A general
+point of $H$ has at most $3$ preimages under $\Phi_N$, while $\deg\Phi_N=2d\ge4$. Hence $H$ is an
+irreducible component of $J(\Phi_N)$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1.} On $D'$ we have $x_1x_2=-z_0\ne0$, so $D'\cong\mathbb G_m\times\A^2$ with
+coordinates $x=x_1$, $p_1$, $p_2$. The characteristic foliation of the hypersurface $D'$ is
+given by the Hamiltonian flow of $Z$, which moves $(p_1,p_2)$ along the direction $(x_2,x_1)$;
+its leaves are lines. The functions $x_1$ and $\kappa=x_1p_1-x_2p_2$ Poisson-commute with $Z$,
+and the space of leaves is $\operatorname{Spec}k[x^{\pm1},\kappa]$, with reduced bracket
+$\{x,\kappa\}=\pm x$.
+
+\emph{Step 2.} The function $f=x_1Z$ vanishes to first order along $D'$ ($x_1$ is a unit there).
+As $\Phi_N$ is symplectic and $\Phi_N^*y_1=f$, it maps the leaves of $D'$ into the leaves of
+$H$, which are the lines $\{(y_2,\eta_2)=\text{const}\}$, and the induced map of leaf spaces
+$(x,\kappa)\mapsto(b_c,a_c)$ preserves the reduced brackets: $\{b_c,a_c\}=\pm1/\lambda_0$. Each
+leaf of $D'$ is a line mapped by an \'etale map into a line; a polynomial \'etale map
+$\A^1\to\A^1$ is an isomorphism. Hence the degree of $D'\to H$ equals the degree of the map of
+leaf spaces.
+
+\emph{Step 3.} The function $\kappa$ has weight $-3$, so $u:=x^3\kappa$ has weight $0$, and by
+homogeneity
+\[
+  b_c|_{D'}=\frac{B(u)}{x},\qquad a_c|_{D'}=\frac{A(u)}{x^2},\qquad A,B\in k[u].
+\]
+With $\{x,u\}=\pm x^4$ one computes $\{b_c,a_c\}=\pm(2AB'-A'B)$. So
+$2AB'-A'B=c_0$ is a non-zero constant.
+
+\emph{Step 4.} Let $R=A/B^2$; then $R'=-c_0/B^3$. All roots of $B$ are simple (at a multiple
+root $2AB'-A'B$ vanishes). Let $m=\deg B$. If $m=0$, then $A$ has degree $1$ and $R$ has degree
+$1$. If $m\ge1$, then $R'=O(u^{-3m})$ at infinity, so $R$ is finite at infinity and
+$R-R(\infty)=N/B^2$ with a polynomial $N\ne0$ such that $N/B^2=O(u^{1-3m})$, that is,
+$\deg N\le1-m$. Hence $m=1$, $N$ is a constant, and $R=R(\infty)+N/B^2$ has degree $2$.
+
+\emph{Step 5.} Given a general value of $(b_c,a_c)$, $u$ is a solution of $R(u)=a_c/b_c^2$, and
+then $x=B(u)/b_c$ is determined. So the map of leaf spaces has degree $\deg R\le2$.
+
+\emph{Step 6.} The restriction $\Phi_N|_D\colon D\to H$ is an isomorphism. We use the weights
+recalled above and the brackets
+\[
+  \{D_c,f\}=1,\qquad\{a_c,\lambda_0b_c\}=1\qquad\text{for the bracket with }\{p_i,x_j\}=\delta_{ij}
+\]
+\cite[proof of Proposition~7.11]{M1}; here $D_c$, the third component of $\Phi_N$, is
+homogeneous of weight $-4$, the weight of $p_1$.
+
+The divisor $D=\{x_1=0\}$ is an affine space with coordinates $(x_2,p_1,p_2)$. On $D$ the
+function $Z=z_0+x_1x_2$ equals the non-zero constant $z_0$; so $D\cap D'=\emptyset$, and
+$f=x_1Z$ vanishes to first order along $D$. The characteristic leaves of $D$ are the lines in
+the $p_1$-direction (the Hamiltonian flow of $x_1$), and the space of leaves is
+$\operatorname{Spec}k[x_2,p_2]$, with reduced bracket $\{p_2,x_2\}=1$; the leaves of $H$ are
+the lines in the $\eta_1$-direction, with space of leaves $\operatorname{Spec}k[y_2,\eta_2]$.
+
+The restrictions of $b_c$, $a_c$, $D_c$ to $D$ are polynomials in $x_2,p_1,p_2$, homogeneous of
+weights $-1$, $-2$, $-4$, where $x_2,p_1,p_2$ have the weights $-1,-4,-2$. A monomial
+$x_2^ip_1^lp_2^m$ has weight $-(i+4l+2m)$. Hence
+\[
+  b_c|_D=c_1x_2,\qquad a_c|_D=c_2x_2^2+c_3p_2,\qquad D_c|_D=c_4p_1+e(x_2,p_2)
+\]
+with constants $c_1,\dots,c_4\in k$ and $e\in k[x_2,p_2]$ (a combination of $x_2^4$, $x_2^2p_2$,
+$p_2^2$). In particular $a_c$ and $b_c$ are constant on the leaves of $D$, as they must be,
+since they Poisson-commute with $f$. We evaluate the two brackets at the points of $D$. In
+\[
+  \{a_c,b_c\}=\sum_{i=1,2}\Bigl(\frac{\partial a_c}{\partial p_i}\frac{\partial b_c}{\partial x_i}
+  -\frac{\partial a_c}{\partial x_i}\frac{\partial b_c}{\partial p_i}\Bigr)=\frac1{\lambda_0}
+\]
+the terms with $i=1$ vanish on $D$, because $\partial a_c/\partial p_1$ and
+$\partial b_c/\partial p_1$ vanish on $D$ (the derivative with respect to $p_1$ commutes with
+the restriction to $D$, and the restrictions do not contain $p_1$); the terms with $i=2$
+contain only derivatives along $D$, and give the reduced bracket of the restrictions,
+$\{c_2x_2^2+c_3p_2,\ c_1x_2\}=c_1c_3$. Hence
+\[
+  c_1c_3=\frac1{\lambda_0}\ne0 .
+\]
+In the same way, $\{D_c,f\}=1$ with $f=z_0x_1+x_1^2x_2$ reads
+$\frac{\partial D_c}{\partial p_1}(z_0+2x_1x_2)+\frac{\partial D_c}{\partial p_2}\,x_1^2=1$, and
+on $D$ this gives $c_4z_0=1$. Therefore, in the coordinates $(x_2,p_1,p_2)$ of $D$ and
+$(y_2,\eta_1,\eta_2)$ of $H$,
+\[
+  \Phi_N|_D\colon\quad(x_2,p_1,p_2)\longmapsto
+  \bigl(\lambda_0c_1x_2,\ \ z_0^{-1}p_1+e(x_2,p_2),\ \ c_2x_2^2+c_3p_2\bigr),
+  \qquad\lambda_0c_1,\ z_0^{-1},\ c_3\ne0 .
+\]
+The induced map of the spaces of leaves, $(x_2,p_2)\mapsto(\lambda_0c_1x_2,c_2x_2^2+c_3p_2)$, is
+a triangular automorphism of the plane, and every leaf of $D$ is mapped isomorphically onto a
+leaf of $H$, by $p_1\mapsto z_0^{-1}p_1+e$. So $\Phi_N|_D$ is a triangular polynomial
+automorphism of $\A^3$ (its inverse is obtained by solving for $x_2$, then $p_2$, then $p_1$);
+in particular $D\to H$ is bijective, of degree $1$.
+
+\emph{Step 7.} A point $y\in H$ has its preimages in $\Phi_N^{-1}(H)=D\cup D'$: exactly one in
+$D$ (Step~6), and, for $y$ general, at most $\deg(D'\to H)\le2$ in $D'$ (Steps 2--5; the map
+$D'\to H$ is quasi-finite, and a general fibre of a quasi-finite map of irreducible varieties
+of the same dimension has at most as many points as its degree). So a general point of $H$
+has at most $1+2=3$ preimages. By
+\cite[Theorem~1.3]{M4}, $\deg\Phi_N=2d\ge4$. By (J3), the general points of $H$ lie in
+$J(\Phi_N)$, and $J(\Phi_N)$ is closed, so $H\subset J(\Phi_N)$; as $H$ is irreducible
+of dimension $3$ and $J(\Phi_N)\ne\A^4$ is closed, $H$ is a component. For $d=2$ the
+inequality $3<4=\deg\Phi_N$ has no slack: the exact degree $1$ of $D\to H$ (Step~6) and the
+bound $2$ of Step~5 are both needed. For $d\ge3$ the bound $\deg(D'\to H)\le2d-2$ would be
+enough.
+\end{proof}
+
+\begin{remark}
+In the two examples computed ($d=2,3$) the degree of $D'\to H$ is $2$, and $2d-3$ preimages
+escape to infinity over $H$. In the first example
+$b_c|_{D'}=-2Vx-\frac{35}{8x}$, $a_c|_{D'}=\frac{b_c^2}4-\frac1{4x^2}$, which is the case $m=1$.
+Here $V$ denotes the restriction to $D'$ of the symbol $\nu=x_1^2p_1-(z_0+2x_1x_2)p_2$ of the
+operator $V$; on $D'$, where $x_1x_2=-z_0$, it equals $x_1^2p_1+z_0p_2=x\kappa$, so that
+$Vx=u/x$ and $b_c|_{D'}=B(u)/x$ with $B(u)=-2u-\frac{35}8$.
+\end{remark}
+
+\subsection{South}
+Let $\Phi_S$ be the classical map of a South element over $k$ under \textup{(C1)}, and write
+\[
+  f_y(c)=\sum_{i\le n+2}\ell_i(y)\,c^i,\qquad\ell_{n+2}(y)=y_3,\qquad H=\{y_3=0\}.
+\]
+By \textup{(C1)}, $\ell_{n+1}=-1$ on $H$ ($m$ is monic of degree $n+1$, $\deg v_2=n-j<n+1$, and
+$\deg v_0<\deg v_1<n-j$).
+
+\begin{lemma}[Escaping branches]\label{lem:southcount}
+\textup{(a)} Every point of $H$ lies in $J(\Phi_S)$. Hence $H$ is an irreducible component of
+$J(\Phi_S)$.
+
+\textup{(b)} The same holds for every dominant quasi-finite polynomial map
+$\Psi\colon\A^4\to\A^4$ which on $\{x\ne0\}$ equals $\Phi_S\circ t$, where $t$ is an
+automorphism of the variety $\{x\ne0\}$ fixing the functions $x$ and $q$; in particular for
+$t=t_\beta$ as in Proposition~\ref{prop:shadowS}.
+\end{lemma}
+\begin{proof}
+Let $O=k[[\epsilon]]$, $L=k((\epsilon))$, and let $y_0\in H$. Choose $e\in k^4$ with $y_3(e)=1$
+and put $y=y_0+\epsilon e\in O^4$, so that $y_3(y)=\epsilon$ and $y$ reduces to $y_0$. We
+construct points $P\in\A^4(L)$ with $x(P)\ne0$, $\Phi_S(P)=y$ and $q(P)\notin O$.
+
+\emph{A root at infinity.} With $s=1/c$,
+\[
+  \tilde f(s):=s^{n+2}f_y(1/s)=\epsilon+s\,u_0(s),\qquad u_0\in O[s],
+\]
+because the coefficient of $c^{n+2}$ in $f_y$ is $y_3(y)=\epsilon$; and
+$u_0(0)=\ell_{n+1}(y)\equiv\ell_{n+1}(y_0)=-1$ modulo $\epsilon$. Since $\tilde f(0)\in\epsilon O$
+and $\tilde f'(0)=u_0(0)$ is a unit, Hensel's lemma gives a unique $s_\infty\in\epsilon O$ with
+$\tilde f(s_\infty)=0$, and $s_\infty\equiv\epsilon$ modulo $\epsilon^2$. Put
+$c_\infty=1/s_\infty\in L$; then $f_y(c_\infty)=0$.
+
+\emph{The $n$ branches.} Differentiating $f_y(c)=c^{n+2}\tilde f(1/c)$ at the root,
+$f_y'(c_\infty)=-s_\infty^{-n}\tilde f'(s_\infty)=s_\infty^{-n}u$ with
+$u=-\tilde f'(s_\infty)\in1+\epsilon O$.
+Let $u^{1/n}\in1+\epsilon O$ be the $n$-th root of $u$ congruent to $1$. The solutions in $L$ of
+$x^nf_y'(c_\infty)=1$ are
+\[
+  x_\zeta=\zeta\,s_\infty\,u^{-1/n},\qquad\zeta^n=1 .
+\]
+By \textup{(F)} (applied over $L$) there is for each $\zeta$ a unique point $P_\zeta\in\A^4(L)$
+with $x(P_\zeta)=x_\zeta\ne0$, $c(P_\zeta)=c_\infty$ and $\Phi_S(P_\zeta)=y$.
+
+\emph{Escape.} We have
+\[
+  c_\infty-\frac1{x_\zeta}=\frac{1-\zeta^{-1}u^{1/n}}{s_\infty},
+\]
+and for $\zeta\ne1$ the numerator is a unit of $O$ (it is congruent to $1-\zeta^{-1}\ne0$). So
+$c_\infty-1/x_\zeta$ has valuation $-1$, while $R(x_\zeta)\in O$; hence
+$q(P_\zeta)=x_\zeta^{-j}\bigl(c_\infty-1/x_\zeta-R(x_\zeta)\bigr)$ has valuation $-j-1<0$. As
+$n\ge2$ there is $\zeta\ne1$, and by (J5), $y_0\in J(\Phi_S)$.
+
+(b) Let $\zeta\ne1$ and $P'=t^{-1}(P_\zeta)\in\A^4(L)$, a point with $x(P')=x_\zeta\ne0$. Then
+$\Psi(P')=\Phi_S(P_\zeta)=y$ and $q(P')=q(P_\zeta)\notin O$: the translation $t$ does not move
+the coordinates $(x,q)$, so the branch still leaves $\A^4(O)$. By (J5), $y_0\in J(\Psi)$.
+
+In both cases the set $J$ is closed and different from $\A^4$, and $H$ is closed, irreducible
+and of dimension $3$; so $H$ is an irreducible component.
+\end{proof}
+
+\begin{remark}\label{rem:escape}
+A count of preimages gives the same result for $\Phi_S$: the points of $\Phi_S^{-1}(y)$ with
+$x\ne0$ correspond to the pairs $(c,x)$ with $f_y(c)=0$, $x^nf_y'(c)=1$, of which there are at
+most $n(n+1)$ for $y\in H$ ($\deg f_y=n+1$), and $\{x=0\}\to H$ is an isomorphism
+\cite[Theorem~4.2]{M3}; so a point of $H$ has at most $n(n+1)+1<n(n+2)=\deg\Phi_S$ preimages,
+and (J3) applies. The $n-1$ missing preimages are the branches $P_\zeta$, $\zeta\ne1$. For the
+shadow we use the escaping branches directly, which avoids a discussion of the points with
+$x=0$.
+\end{remark}
+
+\subsection{Compositions}
+\begin{proposition}\label{prop:outer}
+Let $\Psi=\alpha_0\circ F_1\circ G$ be polynomial maps of $\A^4$ over $k$, where $\alpha_0$ is a
+polynomial automorphism, $G$ is \'etale (hence dominant and quasi-finite; possibly the identity), and
+$F_1$ is either $T\circ\Phi_N$ with $T$ a shear as in Proposition~\ref{prop:shadowN}, or a map as
+in Lemma~\ref{lem:southcount}\textup{(b)}. Let $H_1$ be the hyperplane $H$ of
+Lemma~\ref{lem:Dprime}, respectively Lemma~\ref{lem:southcount}. Then $\alpha_0(H_1)$ is an
+irreducible component of $J(\Psi)$; it is the image of a hyperplane under a polynomial
+automorphism, and in particular isomorphic to $\A^3$.
+\end{proposition}
+\begin{proof}
+By (J1) and (J4), $J(\Psi)=\alpha_0(J(F_1\circ G))\supset\alpha_0(J(F_1))$. In the North case
+$J(T\circ\Phi_N)=T(J(\Phi_N))\supset T(H)=H$ by Lemma~\ref{lem:Dprime}, because $T$ preserves
+the coordinate $y_1$; in the South case $J(F_1)\supset H$ by Lemma~\ref{lem:southcount}. So
+$\alpha_0(H_1)\subset J(\Psi)$. The set $\alpha_0(H_1)$ is closed, irreducible, of dimension $3$,
+and $J(\Psi)\ne\A^4$ is closed.
+\end{proof}
+
+\begin{remark}
+Alternatively one can count: by (J3) a point of $J(F_1)$ has fewer than $\deg F_1$ preimages
+under $F_1$, each of which has at most $\deg G$ preimages under $G$; so a point of
+$\alpha_0(J(F_1))$ has fewer than $\deg F_1\cdot\deg G=\deg\Psi$ preimages under $\Psi$, and lies
+in $J(\Psi)$ by (J3).
+\end{remark}

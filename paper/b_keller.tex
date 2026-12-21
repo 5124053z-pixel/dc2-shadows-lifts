@@ -1,0 +1,53 @@
+\section{The shadow of \texorpdfstring{$\varphi_h$}{phi\_h}}\label{sec:keller}
+
+A Keller map $h$ defines the endomorphism
+\[
+  \varphi_h\colon\quad x_i\mapsto h_i,\qquad \partial_i\mapsto D_i:=\frac{\partial}{\partial h_i}
+\]
+of $A_2$, where $D_1,D_2$ are the derivations of $K[x_1,x_2]$ dual to $dh_1,dh_2$ (their
+coefficients are the entries of $(dh)^{-1}$, which are polynomials because $\det dh=1$). This
+construction and the implication $DC_2\Rightarrow JC_2$ are not ours; see \cite[\S1.2]{KBF} and
+\cite{Ts1,BKK07}. One has $\varphi_h\circ\varphi_g=\varphi_{g\circ h}$, and $\varphi_h$ is an
+automorphism if and only if $h$ is (Lemma~\ref{lem:keller} below).
+
+For a polynomial map $h$ of $\A^2$ with $\det dh=1$, the \emph{cotangent lift} of $h$ is the map
+\[
+  T^*h\colon\A^4\to\A^4,\qquad (X,\Xi)\mapsto\bigl(h(X),\,(dh(X)^{T})^{-1}\,\Xi\bigr).
+\]
+It is the composition of the automorphism $(X,\Xi)\mapsto(X,(dh(X)^T)^{-1}\Xi)$ of $\A^4$ with
+$h\times\mathrm{id}$; by (J1) and (J2),
+\begin{equation}\label{eq:Jlift}
+  J(T^*h)=S_h\times\A^2 .
+\end{equation}
+The same holds for the composition of $T^*h$ with a translation along the fibres of the
+projection $(X,\Xi)\mapsto X$ of the source (a ``twisted'' cotangent lift).
+
+\begin{lemma}\label{lem:keller}
+Let $h$ be a Keller map over $K$, and $R_0$ a ring as in Section~\ref{sec:shadow} containing the
+coefficients of $h$. Every shadow of $\varphi_h$ is $T^*(\ip h)$. The map $\ip h$ is a Keller
+map over $K^*$, and it is an automorphism if and only if $h$ is an automorphism over $K$. In
+particular $\varphi_h$ is an automorphism if and only if $h$ is.
+\end{lemma}
+\begin{proof}
+Reduce modulo $\fm$; the identity $\det dh=1$ holds over $R_0$, hence over $\F=\F_\fm$. We have
+$\varphi_h(x_i)^p=h_i^p=\tw{h_i}(X)$. Write $D_i=\sum_jc_{ij}\partial_j$ with $c_{ij}$ the entries
+of $(dh^T)^{-1}$. For a derivation $D=\sum_jc_j\partial_j$ of $\F[x_1,x_2]$, the $p$-th power in
+the Weyl algebra is $D^p=\sum_jc_j^p\partial_j^p+D^{[p]}$, where $D^{[p]}$ is the derivation
+$u\mapsto D^p(u)$: the map $D\mapsto D^p-D^{[p]}$ is additive and satisfies
+$fD\mapsto f^p(D^p-D^{[p]})$ \cite[\S1.3]{BMR}, and $\partial_j^{[p]}=0$.
+Now $D_i^{[p]}$ vanishes on $h_1,h_2$, hence on $\F(h_1,h_2)$; since $\det dh\ne0$, the
+extension $\F(x_1,x_2)/\F(h_1,h_2)$ is separable algebraic and derivations extend uniquely, so
+$D_i^{[p]}=0$. Therefore $\varphi_h(\partial_i)^p=\sum_j\tw{c_{ij}}(X)\,\Xi_j$, and
+$\Phi_\fm=T^*(\tw h)$. By Lemma~\ref{lem:twist}(a) the shadow is $T^*(\ip h)$.
+
+$\ip h$ is the base change of $h$ (viewed over $\Frac(R_0)$) along the embedding $\iota'$; so
+$\det d\ip h=1$, and by Lemma~\ref{lem:twist}(b), applied to $\iota'$ and to
+$\Frac(R_0)\subset K$, $\ip h$ is an automorphism if and only if $h$ is an automorphism over
+$\Frac(R_0)$, if and only if $h$ is an automorphism over $K$.
+
+If $\varphi_h$ is an automorphism, choose $R_0$ containing also the coefficients of
+$\varphi_h^{-1}$. Then the shadow $T^*(\ip h)$ is an automorphism of $\A^4$, hence so is
+$\ip h\times\mathrm{id}_{\A^2}$; that is, $K^*[\ip h_1,\ip h_2,\Xi_1,\Xi_2]=K^*[X_1,X_2,\Xi_1,\Xi_2]$,
+and setting $\Xi=0$ gives $K^*[\ip h_1,\ip h_2]=K^*[X_1,X_2]$. So $\ip h$ is an automorphism, and
+so is $h$. Conversely, if $h$ is an automorphism, $\varphi_{h^{-1}}$ is inverse to $\varphi_h$.
+\end{proof}

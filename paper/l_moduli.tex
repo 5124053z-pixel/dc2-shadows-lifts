@@ -1,0 +1,202 @@
+\section{The moduli of North elements}\label{sec:moduli}
+We now describe the North elements of a given degree $d=\deg g\ge2$ with $g'(0)\ne0$ up to
+two-sided equivalence $\varphi\sim\alpha\circ\varphi\circ\beta$, $\alpha,\beta\in\operatorname{Aut}A_2$.
+For them we normalize $g'(0)=1$ (possible by the scaling of Lemma~\ref{lem:Md}(c), which multiplies
+$g'(0)$ by a non-zero scalar) and write $g=s+\sum_{i=2}^dc_is^i$. The case $g'(0)=0$ is not
+treated (Remark~\ref{rem:gprime0}). In the coordinates
+$\xi=zy$, $w=g(\xi)/z$ the fold pair is $p=\xi+w^2$, $q=g(\xi)/w+G(p,w)$ with
+$G(p,w)=2\int_0^wg'(p-x^2)\,dx$. Put $w_0=s_1$; then $(p_0,q_0)=(w_0^2,G(w_0^2,w_0))$ is the image of
+the fold point, and the point over $Z=z_0$ has $w=v$, $\xi_0=w_0^2-v^2$, $z_0=g(\xi_0)/v$.
+
+\begin{definition}\label{def:nondeg}
+North data with $g'(0)=1$ are \emph{non-degenerate} if $z_0\ne0$ and the two functions
+$p_\xi-k_1q_\xi$, $p_z-k_1q_z$ do not both vanish at the point $(z,\xi)=(z_0,\xi_0)$, so that
+condition (ii) of \cite[Theorem~7.6]{M1} determines $\vartheta'(z_0)$. We write $M_d^\circ$ for
+the set of points of $M_d$ (Lemma~\ref{lem:Md}) for which non-degenerate North data exist.
+\end{definition}
+
+\begin{remark}\label{rem:gprime0}
+For $d\ge3$ there are North data with $g'(0)=0$. For example, for $g=s^2+s^3$ one has
+$(p_0,q_0)=(0,0)$, and $v=\sqrt{15}/3$, $\xi_0=-5/3$ satisfy condition (i): on $p=0$ one has
+$q(\xi_0,v)=g(\xi_0)/v+2\int_0^vg'(-x^2)\,dx=-\frac{10}9v+\frac{10}9v=0$. An independent reader
+checked by computer that conditions (ii), (iii) can then be met by the choice of $k_1$ and
+$\vartheta$, which by \cite[Theorem~7.6]{M1} gives a North element over $\Q(\sqrt{15})$. These
+elements, and degenerate data, are not covered by the statements below. Such data also occur for
+$d=2$: for $g=cs^2$ and $w_0\ne0$, condition (i) reads $-\frac13c(v-w_0)^3(v+3w_0)=0$, with the
+root $v=-3w_0$ (an independent reader checked (i) and the value of $k_1$ for $g=s^2$, $w_0=1$,
+$v=-3$; we have not constructed $\vartheta$ explicitly).
+\end{remark}
+
+\begin{lemma}\label{lem:Md}
+\textup{(a)} Condition \textup{(i)} for $q$ reads $(v-w_0)^2R_g(w_0,v)=0$, where
+$R_g=1+\sum_{i=2}^dc_iR_i(w_0,v)$ and $R_i$ is a form of degree $2i-2$ divisible by
+$(v-w_0)^{i-1}$, e.g.\ $R_2=-\frac13(v-w_0)(v+3w_0)$, $R_3=\frac15(v-w_0)^2(v^2+4vw_0+5w_0^2)$.
+\textup{(b)} $M_d=\{(c_2,\dots,c_d,w_0,v):R_g(w_0,v)=0\}$ is a smooth irreducible rational variety of
+dimension $d$: for $d\ge3$, over the complement of $\{v=w_0\}\cup\{0\}$ in the $(w_0,v)$-plane it
+is an affine bundle of rank $d-2$; for $d=2$ it is the graph of $c_2=3/((v-w_0)(v+3w_0))$ over the
+complement of the two lines $v=w_0$, $v=-3w_0$. The North data with given $(g,w_0,v)$ in a dense open subset $M_d^\circ$ form
+$\{\lambda_0\ne0\}$ times an affine space of admissible $\vartheta$.
+\textup{(c)} Different admissible $\vartheta$ give equivalent North elements, and the torus of
+scalings of $x_1,x_2$ and of the target acts on the data through
+$c_i\mapsto\mu^{2(i-1)}c_i$, $(w_0,v)\mapsto\mu^{-1}(w_0,v)$ after normalizing $g'(0)=1$ and
+$\lambda_0=1$ (over $\overline K$).
+\end{lemma}
+\begin{proof}[Sketch]
+(a) $vE$, $E=q(\xi_0,v)-q_0$, vanishes to order two at $v=w_0$ because $\partial q/\partial w=-z/w$
+(at fixed $p$) vanishes on the fold. (b) $R_g$ is affine-linear in $(c_2,\dots,c_d)$; for $d\ge3$,
+$(R_2,\dots,R_d)$ vanish simultaneously only on $v=w_0$ (where $R_g=1$) and at the origin (on
+$v=-3w_0$, $w_0\ne0$, one has $R_3=\frac{32}5w_0^4\ne0$); for $d=2$ solve for $c_2$. (c) For
+$\vartheta'=\vartheta+Z^2(Z-z_0)^2h$ with $\int_0^{z_0}Z^2(Z-z_0)^2h=0$ there is
+$H=x_2^3\psi(x_1x_2)$ with $V(H)=\lambda_0x_2^2h(Z)$ (one checks
+$V(H)=-x_2^2(uZ)^{-2}\frac{d}{du}[(uZ)^3\psi]$, $u=x_1x_2$, and the integral condition is exactly the
+polynomiality of $\psi$); $\exp(\operatorname{ad}H)$ maps $\rho_\vartheta$ to $\rho_{\vartheta'}$.
+The quantized Airy pair is homogeneous for the two-dimensional torus: with $\theta(z,\partial,\hbar)=
+(az,b\partial,ab\hbar)$ and $\tilde g(s)=g(bs)/(a\sqrt b)$ one has $\theta(W_g)=\sqrt b\,W_{\tilde g}$,
+$\theta(P_g)=bP_{\tilde g}$ and, since $a\,h^{(\tilde g)}(\xi,p)=\sqrt b\,h^{(g)}(b\xi,bp)$ for the
+function $h$ of \cite[\S7]{M1}, $\theta(Q_g)=aQ_{\tilde g}$ exactly. In both cases the images of
+$x_1,x_2,\partial_2$ match, and the images of $\partial_1$ differ by an element of
+$K[f^{\pm1}]\cap A_2=K[f]$ (Lemma~\ref{lem:stddec}), which is removed by composing on the source side with the automorphism
+$\partial_1\mapsto\partial_1+\mu(x_1)$.
+\end{proof}
+
+So, over $\overline K$, every North element of degree $d$ with $g'(0)\ne0$ and non-degenerate data
+is equivalent to one with data in $M_d^\circ/\mathbb G_m$, a rational variety of dimension $d-1$. The converse finiteness uses the
+shadows of Section~\ref{sec:northshadow}. For $c\ne0$ the classical map $\Phi_N$ restricted to the leaf $f=c$ is,
+in suitable coordinates $(z,\xi)$ on $\mathbb G_m\times\mathbb A^1$, the composition of the
+\emph{Airy map} $\pi_g(z,\xi)=\bigl(\xi+g(\xi)^2/z^2,\ z+G(p,g(\xi)/z)\bigr)$ with the affine map
+$\operatorname{aff}_c(P,Q)=\bigl((P-p_0-k_1(Q-q_0))/c^2,\ \lambda_0(Q-q_0)/c\bigr)$ (compare
+Lemma~\ref{lem:fibre} with $k=2$); in particular $z_0,\vartheta$ are not
+visible on the leaves.
+
+\begin{lemma}[Rigidity of the Airy map]\label{lem:rigid}
+Let $L$ be algebraically closed of characteristic $0$, $\deg g=\deg\hat g=d\ge2$,
+$g(0)=\hat g(0)=0$. If $\gamma\in\operatorname{Aut}\mathbb A^2_L$ and
+$\beta\in\operatorname{Aut}(\mathbb G_m\times\mathbb A^1_L)$ satisfy
+$\gamma\circ\pi_g=\pi_{\hat g}\circ\beta$, then $\beta(z,\xi)=(\mu z,\mu'\xi+b_0)$,
+$\gamma(P,Q)=(\mu'P+b_0,\mu Q)$ and $\hat g(\mu's+b_0)=\kappa g(s)$ with $\kappa^2=\mu^2\mu'$.
+\end{lemma}
+\begin{proof}[Sketch]
+$\beta=(\mu z^{\varepsilon},\mu''z^{1-\varepsilon}\xi+b(z))$ with $\varepsilon=\pm1$ and
+$b\in L[z^{\pm1}]$ (constant Jacobians). On the line $\xi=0$, $\pi_g(z,0)=(0,z)$ is bounded as
+$z\to0$, whereas $\pi_{\hat g}$ is unbounded as $z'\to\infty$; so $\varepsilon=1$. If $b$ had a
+negative power, $\pi_{\hat g}(\mu z,b(z))$ would be unbounded at $z=0$; if $b$ had a positive power
+of top degree $e\ge1$, $z\mapsto\gamma(0,z)$ would be an embedding of a line with coordinate degrees
+$2(de-1)$ and $(2d-1)(de-1)$, neither dividing the other, against the Abhyankar--Moh--Suzuki
+theorem. So $b=b_0$. Comparing the expansions as $z\to\infty$ ($p=\xi+O(z^{-2})$, $q=z+O(z^{-1})$)
+gives the form of $\gamma$, and the $z^{-2}$ term of $p$ gives the relation between $g$ and $\hat g$.
+\end{proof}
+
+\begin{hypothesis}\label{hyp:Dprime2}
+For the North element under consideration, of degree $d=2$, the map $\Phi_N|_{D'}\colon D'\to H$ of
+Lemma~\ref{lem:Dprime} has degree $2$; equivalently, $\deg B=1$ in Step~4 of its proof.
+\end{hypothesis}
+
+\begin{remark}
+Hypothesis~\ref{hyp:Dprime2} holds for the class $t=0$ of Corollary~\ref{cor:d2moduli}: in the
+normalization $s_1=p_0=q_0=k_1=0$, $\lambda_0=1$, an exact computation (for $v=1$ and $v=2$) gives
+$B(u)=-2u-\frac{35}8$ (compare the Remark after Lemma~\ref{lem:Dprime}). We have not checked it for
+$t\ne0$, and we do not know a proof for all North elements of degree $2$.
+\end{remark}
+
+\begin{theorem}\label{thm:moduli}
+Work over $\overline K$. Let $\varphi,\hat\varphi$ be North elements of degree $d$ with
+$g'(0)=\hat g'(0)=1$, and assume either $d\ge3$ and that $g$ has only simple roots, or $d=2$ and
+Hypothesis~\ref{hyp:Dprime2} for $\varphi$. If
+$\hat\varphi=\alpha\circ\varphi\circ\beta$ with $\alpha,\beta\in\operatorname{Aut}A_2$, there are
+$\mu,\mu',\kappa\in\overline K^\times$, $b_0\in\overline K$ with
+\[
+  \hat g(\mu's+b_0)=\kappa g(s),\quad \kappa^2=\mu^2\mu',\quad
+  (\hat p_0,\hat q_0)=(\mu'p_0+b_0,\mu q_0),
+\]
+and $b_0=0$ if $d=2$. Consequently, for $d\ge3$, the map from $M_d^\circ/\mathbb G_m$ to
+equivalence classes of non-degenerate North elements with $g'(0)\ne0$ is surjective, and
+finite-to-one over the dense open set where $g$ has simple roots; in this sense these North
+elements form a family of dimension exactly $d-1$ (we do not give the set of equivalence classes
+the structure of a variety). For $d=2$ the analogous statements hold for classes containing an element satisfying
+Hypothesis~\ref{hyp:Dprime2}.
+\end{theorem}
+\begin{proof}[Sketch]
+\emph{Shadows.} Choosing a common finitely generated ring for all data, the shadow of
+$\alpha\circ\varphi\circ\beta$ is $\Phi_\beta\circ\Phi_\varphi\circ\Phi_\alpha$, and shadows of
+automorphisms are polynomial symplectic automorphisms (Section~\ref{sec:shadow}); by
+Proposition~\ref{prop:shadowN} the shear in the shadow of a North element preserves $y_1$ and is
+absorbed. The base change $\iota'$ is a (Frobenius-twisted) field embedding, and the conclusion
+is the solvability of a system of polynomial equations with rational coefficients in the data. If
+it is solvable over $K^*$, it is solvable over the algebraic closure of $\iota'(\Frac R_0)$ in
+$K^*$ by the Nullstellensatz, and applying $\iota'^{-1}$ it is solvable over $\overline K$. Hence $\hat\Phi=A\circ\Phi\circ B$ with $A,B$
+symplectic automorphisms of $\mathbb A^4$ over an algebraically closed field.
+
+\emph{The non-properness set.} Let $H=\{y_1=0\}$ as in Section~\ref{sec:outer}. Over a point $y$
+with $y_1=c\ne0$, the fibre $\{f=c\}$ is a union of characteristic lines of $f$; the components
+$\lambda_0b_c$, $a_c$ are constant on these lines and $D_c$ is affine on each of them with
+$\{D_c,f\}=1$, so each line is mapped isomorphically onto a line of $\{y_1=c\}$, and a sequence of
+points of $\{f=c\}$ with convergent images stays bounded along the lines. The space of lines of
+$\{f=c\}$ is $\mathbb G_m\times\A^1$ with coordinates $(z,\xi)$, on which $(a_c,b_c)$ is
+$\operatorname{aff}_c\circ\pi_g$. Hence the preimages of $y$ correspond to the preimages under
+$\pi_g$ of a point $(P,Q)$, and these correspond to the roots of
+$\Psi(w)=g(P-w^2)+wG(P,w)-wQ$, a polynomial of degree $2d$ in $w$. Since
+$\partial_w[g(P-w^2)+wG(P,w)]=G(P,w)$, double roots are exactly the points escaping to $z=0$, along
+the curves $C_\rho=\{(\rho+w^2,G(\rho+w^2,w))\}$, $g(\rho)=0$. So the non-properness set of
+$\Phi_N$ is contained in $H\cup\bigcup_\rho\overline{S_\rho}$, where
+$S_\rho=\{y:y_1\ne0,\ (\eta_2,y_2)\in\operatorname{aff}_{y_1}(C_\rho)\}$ (the ``cones over $C_\rho$''),
+and it contains $H$ (Lemma~\ref{lem:Dprime}). If $\rho$ is a simple root of $g$, then at a double
+root $\partial_w^2\Psi=2g'(\rho)\ne0$, so the root is exactly double, and a general point of
+$S_\rho$ has $2d-2$ preimages. A general point of $H$ has at most $3$ preimages
+(Lemma~\ref{lem:Dprime}); for $d=2$, under Hypothesis~\ref{hyp:Dprime2}, it has exactly $3$ (one
+in $D$ and two in $D'$, a general fibre of a dominant quasi-finite map in characteristic zero
+having as many points as its degree). Since $A$ and $B$ are automorphisms, $A$ maps the components of the non-properness set of $\Phi$
+onto those of $\hat\Phi$, preserving the number of preimages of a general point. For $d\ge3$,
+$A^{-1}(\hat H)$ is a component with at most $3$ preimages (Lemma~\ref{lem:Dprime} for $\hat\Phi$,
+which needs no hypothesis), and the only such component of $\Phi$ is $H$ (the others have
+$2d-2\ge4$). For $d=2$, $A(H)$ has exactly $3$ preimages, while the components $\hat S_\rho$ of
+$\hat\Phi$ have $2$ ($\hat g=s+\hat c_2s^2$ has simple roots). So $A(H)=\hat H$, $A$ preserves $y_1$ up to a
+scalar, and induces on the leaves a family $\alpha_c$ of automorphisms of $\mathbb A^2$, polynomial
+in $c$.
+
+\emph{Rigidity.} For $c$ transcendental, Lemma~\ref{lem:rigid} applied to
+$\widehat{\operatorname{aff}}\circ\alpha_c\circ\operatorname{aff}_c^{-1}$ gives the relation between
+$g$ and $\hat g$. Since $g'(0)=1$ and $d\ge2$, $g$ has at least two distinct roots, so only finitely
+many $(\mu',b_0)$ satisfy $\hat g(\mu's+b_0)=\kappa g(s)$; hence $\mu',b_0,\kappa$ do not depend on
+$c$, and polynomiality of $\alpha_c$ in $c$ forces $(\hat p_0,\hat q_0)=(\mu'p_0+b_0,\mu q_0)$
+(and also $\hat k_1=\mu'k_1/\mu$). Here the leaf maps $\beta$ of Lemma~\ref{lem:rigid} are induced
+by $B$ on the spaces of characteristic lines of the leaves, since $B$ maps leaves of $f$ to leaves
+of $\hat f$. For $d=2$, if $b_0\ne0$ the point
+image $\pi_0=(p_0,q_0)$ of the fold point would lie on a second curve $C_\rho$, giving roots of $\Psi_{\pi_0}$ of total multiplicity
+$\ge5>4$; so $b_0=0$.
+
+\emph{Finiteness.} With $\hat g'(0)=1$ the theorem leaves finitely many $(\mu'/\text{torus},b_0)$
+($b_0=-\mu'\rho$ with $\rho$ a simple root), and for each of them finitely many $(\hat w_0,\hat v)$:
+$\hat w_0^2=\hat p_0$ and $\hat v$ a root of $R_{\hat g}(\hat w_0,\cdot)$, which is a nonzero
+polynomial since $R_{\hat g}(\hat w_0,\hat w_0)=1$.
+\end{proof}
+
+\begin{corollary}\label{cor:d2moduli}
+For $d=2$, write $g=s+c_2s^2$ and $t=w_0/v$; then $(v-w_0)(v+3w_0)=3/c_2$, and
+\[
+  I(t)=c_2w_0^2=\frac{3t^2}{(1-t)(1+3t)}
+\]
+takes the same value on two equivalent North elements of degree $2$ if one of them satisfies
+Hypothesis~\ref{hyp:Dprime2} (by Theorem~\ref{thm:moduli} with $b_0=0$: $\mu'=\kappa$,
+$\hat c_2=c_2/\mu'$, $\hat w_0^2=\mu'w_0^2$). $I(t)=I(t')$ if and only if $t'\in\{t,-t/(1+2t)\}$. In
+particular, of the three degree-$2$ examples of the table in \cite[\S7.4]{M1}, with
+$t=0,\frac12,\frac16$ ($I=0,\frac35,\frac1{15}$), the one with $t=0$ is inequivalent to the other
+two (Hypothesis~\ref{hyp:Dprime2} holds for it), and the other two are inequivalent if the
+hypothesis holds for one of them.
+\end{corollary}
+
+\begin{remark}
+If in addition $\hat z_0=\mu z_0$ under the equivalence (we have not proved this), then
+$J(t)=q_0/z_0=t(1+t)/(1-t)^2$ is also an invariant; $J(t)-J(-t/(1+2t))$ has numerator
+$2t(1+t)(5t^2+2t+1)$, so $I$ and $J$ together would separate all classes except possibly the pairs
+$\{t,-t/(1+2t)\}$ with $5t^2+2t+1=0$.
+\end{remark}
+
+\begin{remark}
+Kiselev \cite{Ki3} has a one-parameter family of endomorphisms of index $4$, pairwise inequivalent
+under a coarser equivalence. His family has a non-constant $\lambda$ and is not of North type, so
+Theorem~\ref{thm:moduli} does not compare the two; whether they overlap is open. Theorem~\ref{thm:moduli} describes the non-degenerate North elements with $g'(0)\ne0$ of each
+degree by a parameter space of dimension $d-1$; explicit invariants are given only for $d=2$. Not
+treated: $g'(0)=0$ and degenerate data (Remark~\ref{rem:gprime0}), the case $d\ge3$ with multiple
+roots of $g$, Hypothesis~\ref{hyp:Dprime2} for $t\ne0$, and equivalence over $\Q$ (where the cube
+class of $\lambda_0$ survives).
+\end{remark}
