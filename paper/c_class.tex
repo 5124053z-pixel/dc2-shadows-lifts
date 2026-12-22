@@ -1,0 +1,368 @@
+\section{The classification of cyclic lifts}\label{sec:cyclicclass}
+Let $K$ be a field of characteristic zero. Write $A=A_2(K)$ with
+$[\partial_i,x_j]=\delta_{ij}$. Equivalence means
+$\hat\varphi=\alpha\circ\varphi\circ\beta$ for $\alpha,\beta\in\Aut_K A$.
+Our objects are exactly the data of the cyclic construction in
+Section~\ref{sec:cyclic}, including its admissible polynomials $\theta$ of
+arbitrary degree.
+
+For $g\in s^2K[s]$ of degree $d$ write
+\[
+ G_g(P,w)=2\int_0^w g'(P-r^2)\,dr,\qquad
+ \pi_g(z,\xi)=(p,q)=(\xi+w^2,z+G_g(p,w)),\qquad w=g(\xi)/z .
+\]
+In fold coordinates $\xi=zy$ put $(p^\circ,q^\circ)(z,y)=\pi_g(z,zy)$.
+The chosen endpoint has $p^\circ(1,y_0)=q^\circ(1,y_0)=0$ and
+$p^\circ_y(1,y_0)\ne0$. Thus
+\[
+ v=g(y_0),\qquad y_0=-v^2,\qquad
+ G_g(0,v)=-1,\qquad 1+2v g'(-v^2)\ne0 .
+\]
+In particular $v\ne0$. Fix $k\ge2$ and write $m=2k+1$.
+For $a\in K^\times$ denote its class in $K^\times/(K^\times)^j$
+by $[a]_j$.
+
+\begin{theorem}\label{k:th:cyclic}
+The complete invariant for these cyclic lifts is
+\begin{equation}\label{k:eq:class}
+ \boxed{\quad k,\qquad g_*(s)=v^{-1}g(v^2s),\qquad [v]_{2k+1}.\quad}
+\end{equation}
+In particular $d$ is recovered as $\deg g_*$. For fixed $k,d$, the set
+of classes is in bijection with
+\[
+ U_d(K)\times K^\times/(K^\times)^{2k+1},
+\]
+where $U_d$ is the locus of polynomials $C(s)=\sum_{i=2}^d c_i s^i$
+given by
+\begin{equation}\label{k:eq:space}
+ \sum_{i=2}^d(-1)^i c_i=1,\qquad
+ \sum_{i=2}^d\frac{(-1)^i c_i}{2i-1}=0,\qquad
+ c_d(1+2C'(-1))\ne0.
+\end{equation}
+There are no such data for $d\le2$. For $d\ge3$, $U_d$ is a nonempty
+open subset of $\A^{d-3}$. Over an algebraically closed field its points
+parametrize the geometric classes.
+\end{theorem}
+
+\begin{proof}[Parameter calculation]
+We have $g_*(-1)=1$ and $G_{g_*}(0,1)=-1$ by change of variable.
+Since $2i/(2i-1)=1+1/(2i-1)$ these are exactly the two linear equations
+in \eqref{k:eq:space}. Also $g_*'(-1)=v g'(-v^2)$.
+The $c_2,c_3$ minor has determinant $2/15$, whereas with $c_2$ alone
+the equations are inconsistent. The cubic solution is
+$C=-(3s^2+5s^3)/2$, with $1+2C'(-1)=-8$.
+For $d>3$ the open conditions are nonempty by varying the free coefficient
+$c_d$ from zero, since the slope condition holds at the cubic.
+Conversely take any $C\in U_d(K)$ and $v\in K^\times$. Put
+$g(s)=vC(s/v^2)$, $y_0=-v^2$. These meet the endpoint tests.
+The interpolation after \eqref{c:eq:theta} gives $\theta$ over $K$.
+The equivalence assertions will follow below.
+\end{proof}
+
+\begin{corollary}\label{k:cor:small}
+For each $k$ there is just one cubic geometric class. In degree four
+the geometric parameter is $u\in\A^1\setminus\{0,-7\}$, with
+\[
+ C(s)=\left(\frac{3u}7-\frac32\right)s^2+
+ \left(\frac{10u}7-\frac52\right)s^3+u s^4.
+\]
+In particular $(k,d)=(3,4)$ and $(4,3)$ never become equivalent,
+even though both have index $24$ by Proposition~\ref{c:prop:index}.
+\end{corollary}
+\begin{proof}
+Solve \eqref{k:eq:space} with $c_4=u$; then
+$1+2C'(-1)=-8(u+7)/7$. The assertion on $k$ uses Theorem~\ref{k:th:cyclic}.
+\end{proof}
+
+\subsection{Realizing equivalences in the Weyl algebra}\label{k:sec:operators}
+We recall the formulas of Section~\ref{sec:cyclic} at the Weyl specialization:
+\begin{align*}
+ Z&=1+x_1^k x_2,\quad f=x_1 Z,\quad z=Z^k,\quad h=f^m,\\
+ V&=x_1^{k+1}\partial_1-(Z+kx_1^kx_2)\partial_2,\qquad
+ s=Z^k\theta(Z)-f^{k+1}V/k .
+\end{align*}
+Here $s$ is an operator, with $[s,z]=h$. Put
+$\Theta(Z)=\int_0^Z kt^{2k-1}\theta(t)\,dt$ and
+$\gamma(u)=ug'(u)-g(u)/2$. Admissibility requires
+\begin{align*}
+ \theta(0)&=0,\quad\theta(1)=y_0,\quad
+ \theta'(1)=-k p^\circ_z(1,y_0)/p^\circ_y(1,y_0),\\
+ \Theta(1)&=-2\int_0^v\gamma(-t^2)\,dt .
+\end{align*}
+Use the shifted Airy pair $P,Q$ of \cite[Sections 6--7]{M1} and the symmetrized
+Euler operator $\Gamma$ of Section~\ref{sec:cyclic} evaluated at $z,s,h$.
+The four images in the order $(x_1,x_2,\partial_1,\partial_2)$ are
+\[
+ (f,b,D,a),\qquad b=Q/f^k,\qquad a=P/f^{k+1}.
+\]
+On the open set $f\ne0$ use coordinates $f,Z$. There
+$V=-f^k Z^{1-k}\partial_Z$, and the fourth operator in the construction
+is determined by
+\begin{equation}\label{k:eq:D}
+ fD=f\partial_f+\frac{-m(\Gamma+\Theta)+k(PQ+QP)/2}{h}-k/2 ,
+\end{equation}
+where $\partial_f$ holds $Z$ fixed. This is the formula with $D_0$
+in the proof of Proposition~\ref{c:prop:regular}.
+
+\begin{lemma}\label{k:lem:gauge}
+For the same $k,g,y_0$, changes of admissible $\theta$ give equivalent
+endomorphisms over $K$.
+\end{lemma}
+\begin{proof}
+Let $\Delta\theta=\theta_2-\theta_1$, $\Delta\Theta=\Theta_2-\Theta_1$.
+The first difference is divisible by $Z(Z-1)^2$. The second vanishes
+to order at least $2k+1$ at $0$ and at least three at $1$, the latter
+using equality of the periods. Hence
+\[
+ H=-\Delta\Theta(Z)/f^m\in K[x_1,x_2]:
+\]
+the factor $Z^m$ cancels, and $(Z-1)^3$ contributes $x_1^{3k}$,
+with $3k\ge m$. The polynomial shear $\exp(\ad H)$ fixes positions.
+It takes $s_1$ to $s_2$ since
+\[
+ [H,s_1]=-\frac{f^m}{kZ^{k-1}}\partial_Z H
+          = Z^k\Delta\theta .
+\]
+Here $s_i$ denotes the operator for $\theta_i$.
+It also takes $f\partial_f$ to $f\partial_f+mH$, as
+$f\partial_f(H)=-mH$. Since $mH=-m\Delta\Theta/h$, equation
+\eqref{k:eq:D} sends $D_1$ to $D_2$. This proves the assertion for all
+four images in the localization and hence in $A$.
+\end{proof}
+
+\begin{lemma}\label{k:lem:scale}
+Suppose $\hat k=k$, $\hat g(r^2s)=r g(s)$,
+$\hat y_0=r^2 y_0$ and $\ell^m=r^2$ for $r,\ell\in K^\times$.
+The two cyclic lifts are equivalent over $K$.
+\end{lemma}
+\begin{proof}
+We may use $\hat\theta=r^2\theta$. Indeed $\hat p^\circ(z,r^2y)=
+r^2 p^\circ(z,y)$ and $\hat q^\circ(z,r^2y)=q^\circ(z,y)$, while
+$\hat v=rv$ and $\hat\gamma(r^2u)=r\gamma(u)$ make the period scale
+by $r^2$. Apply Lemma~\ref{k:lem:gauge} for any other choice.
+
+Send the hatted ambient positions to $\ell x_1,\ell^{-k}x_2$
+and use reciprocal changes on derivatives. Then $\hat Z,\hat z$
+map to $Z,z$, and $\hat f,\hat V,\hat h,\hat s$ map to
+$\ell f,\ell^k V,r^2 h,r^2 s$. As before write
+$X=s-h/(2z)$ and $W=z^{-1}g(X)$. The transformed $\hat X,\hat W$
+are $r^2X,rW$. The integral defining the coefficients of $Q$ gives
+$\hat H_j(r^2u)=r^{-1-2j}H_j(u)$. Thus $\hat P,\hat Q$ become
+$r^2P,Q$. For the Euler sum the $i$-th iterate
+of $T\mapsto XT-TP$ applied to $W$ scales by $r^{2i+1}$,
+and $\hat\gamma^{(i)}(r^2 P)=r^{1-2i}\gamma^{(i)}(P)$.
+The same calculation holds for the reversed expression, since the
+scaling commutes with reversal and the sign change of $h$.
+Thus $\hat\Gamma$ becomes $r^2\Gamma$.
+Since $f\partial_f$ is unchanged, \eqref{k:eq:D} shows that the four
+images transform to
+\[
+ (\ell f,\ \ell^{-k}b,\ \ell^{-1}D,\ \ell^k a).
+\]
+A diagonal automorphism on the domain absorbs these factors.
+\end{proof}
+
+If \eqref{k:eq:class} agrees, put $r=\hat v/v$. Equality of the normalized
+polynomials gives $\hat g(r^2s)=r g(s)$. The power class supplies
+$r=u^m$ with $u\in K^\times$, so $\ell=u^2$ works. This proves
+sufficiency in Theorem~\ref{k:th:cyclic}.
+\subsection{Recovering the cover and the polynomial}
+\subsubsection{The three shadow coordinates}
+Use one common ring of definition and ultrafilter for all data,
+including any given equivalence and its inverses, as in Section~\ref{sec:shadow}.
+Write $\kappa$ for the algebraically closed characteristic-zero field
+of the shadows, and $\iota'$ for the coefficient embedding followed
+by the ultraproduct Frobenius. We temporarily suppress $\iota'$.
+Use momenta $p_1,p_2$ on the source and coordinates $(F,B,E,A')$
+on the target in the order of the four images. The shadow is
+\begin{equation}\label{k:eq:shadow}
+ \Phi=(f,q/f^k,D_*,p/f^{k+1}),\qquad
+ (p,q)=\pi_g(Z^k,\xi),\qquad
+ \xi=Z^k\theta(Z)-f^{k+1}\nu/k ,
+\end{equation}
+where $\nu=x_1^{k+1}p_1-(Z+kx_1^kx_2)p_2$ and $\{D_*,f\}=1$.
+We need no formula for $D_*$.
+
+The calculation of the first, second and fourth coordinates in Section~\ref{c:sec:factor} applies
+to general coefficients, for residue characteristics $l>2k+\deg\theta$ which are large compared with $d$.
+The remaining bracket follows from symplecticity.
+
+\begin{lemma}\label{k:lem:H}
+The hyperplane $H=\{F=0\}$ is the unique smooth irreducible
+hypersurface component of the non-proper value set of $\Phi$.
+Its general fibre has $1+k$ points. The degree of $\Phi$ is $2dk$.
+\end{lemma}
+\begin{proof}
+Fix $F=c\ne0$. Then $x_1=c/Z$, $x_2=(Z-1)Z^k/c^k$.
+The characteristic lines of $f=c$ in the momenta have quotient
+coordinates $(Z,\xi)$ in $\mathbb G_m\times\A^1$. Indeed the
+coefficient of $p_1$ in $\nu$ is nonzero there and $\{\nu,f\}=0$.
+On each line $D_*$ is an affine coordinate by the bracket.
+In output quotient coordinates $(P,Q)=(c^{k+1}A',c^k B)$, the
+inverse images correspond to the simple roots of
+\[
+ \Psi(w)=g(P-w^2)+wG_g(P,w)-wQ .
+\]
+In fact $\Psi'=G_g(P,w)-Q$, and $z=Q-G_g(P,w)$, $\xi=P-w^2$
+give the inverse for $z\ne0$. Each simple root gives $k$ choices
+of $Z$ and hence $k$ points. This includes $w=0$.
+The polynomial has degree $2d$ with nonzero constant leading coefficient.
+A multiple root amounts to $P=\rho+w^2$, $Q=G_g(P,w)$,
+$g(\rho)=0$. This proves the generic degree and describes the locus of
+smaller fibres away from $H$. By (J3) of Section~\ref{sec:J} this is the non-proper locus on that open set.
+
+Each of its components is singular there. Indeed after the displayed
+change of coordinates it is the product of the free $(c,E)$ coordinates
+with a curve
+\[
+ Q^2=U R_\rho(U)^2,\qquad U=P-\rho,\qquad
+ R_\rho(U)=2\int_0^1 g'(\rho+U(1-t^2))\,dt .
+\]
+The equation is irreducible since $U$ is not a square, and
+$\deg R_\rho=d-1$ by the nonzero integral of $(1-t^2)^{d-1}$.
+Each root of $R_\rho$ gives a singular point on the component itself.
+
+It remains to count on $H$. Its inverse image is the disjoint union
+$D_1=\{x_1=0\}$ and $D_2=\{Z=0\}$. On each, the momentum lines again
+have $D_*$ as affine coordinate; for fixed positions $\nu$ is nonzero
+as a linear form with kernel the characteristic direction, since
+$df$ never vanishes. On $D_1$ the other two quotient coordinates are
+\[
+ B=\left.\frac{d}{dZ}q^\circ(Z^k,\theta(Z))\right|_{Z=1} x_2,\qquad
+ A'=-p^\circ_y(1,y_0)\nu/k .
+\]
+Indeed expand in $Z-1=x_1^kx_2$ and in the change
+$-f^{k+1}\nu/(kZ^k)$ to $\theta$. The constant and linear terms of
+$p^\circ(Z^k,\theta(Z))$ vanish at $1$, and $2k>k+1$.
+The derivative for $B$ is nonzero because the tangent $(k,\theta'(1))$
+is nonzero and killed by $dp^\circ$, while $(p^\circ,q^\circ)$ has
+invertible differential there. This yields one inverse point on $D_1$.
+
+On $D_2$, $x_1$ is a unit and $\xi$ is divisible by $Z^{k+1}$.
+Thus $w$ is divisible by $Z^{k+2}$ and
+\[
+ B=x_1^{-k},\qquad A'=\theta'(0)x_1^{-k-1}-\nu/k .
+\]
+For general $B\ne0$ there are $k$ choices of $x_1$, each giving
+one point. Hence $1+k<2dk$ proves that $H$ is a component, and
+the singularity argument gives uniqueness.
+\end{proof}
+
+\subsubsection{The equivalence}
+Suppose $\hat\varphi=\alpha\circ\varphi\circ\beta$.
+Compatibility of shadows, with the order reversed, yields
+\begin{equation}\label{k:eq:equiv}
+ \hat\Phi\circ C=A_0\circ\Phi,\qquad
+ C=\Phi_{\alpha^{-1}},\qquad A_0=\Phi_\beta .
+\end{equation}
+Both $C,A_0$ are polynomial symplectic automorphisms.
+Lemma~\ref{k:lem:H} gives $A_0(H)=\hat H$, $\hat f\circ C=\ell f$
+for a scalar $\ell\ne0$, and immediately $\hat k=k$ and $\hat d=d$
+by the two fibre counts. Moreover $C$ takes $D_i$ to $\hat D_i$:
+only $D_2$ has nonconstant units. The reduced equations of $D_2$
+are proportional, with factor one by restriction to $D_1$.
+Thus
+\begin{equation}\label{k:eq:positions}
+ \hat Z\circ C=Z,\qquad
+ \hat x_1\circ C=\ell x_1,\qquad
+ \hat x_2\circ C=\ell^{-k}x_2 .
+\end{equation}
+Equivalently $k$ is the multiplicity of $Z-1$ along $D_1$.
+Symplecticity now forces the momenta of $C$ to have linear part
+$\operatorname{diag}(\ell^{-1},\ell^k)$ in the momenta, plus
+functions of the positions, by taking brackets with the positions.
+In particular
+\[
+ \hat\nu\circ C=\ell^k\nu+\text{a polynomial in the positions},\qquad
+ \hat\xi\circ C=\ell^m\xi+\text{a polynomial in the positions}.
+\]
+
+Work over the geometric generic fibre $f=c$. The maps $C,A_0$ descend
+to isomorphisms of the quotients by characteristic lines since they
+are symplectic and the quotient projections are trivial line bundles.
+In the coordinates of Lemma~\ref{k:lem:H} there is a plane automorphism
+$\gamma_0$ with
+\begin{equation}\label{k:eq:generic}
+ \gamma_0\pi_g(Z^k,\xi)=\pi_{\hat g}(Z^k,b\xi+B_0(Z)),
+ \qquad b=\ell^m,\quad B_0\in\overline{\kappa(c)}[Z^{\pm1}] .
+\end{equation}
+Here $B_0$ denotes the translation on the quotient, unrelated to the
+output coordinate $B$.
+
+\emph{Descent through the cover.} For each $k$-th root of unity $\zeta$,
+the left side is unchanged under $Z\mapsto\zeta Z$. The coefficient
+of $\xi^{2d-1}$ on the right in its first coordinate is
+\[
+ Z^{-2k} b^{2d-1}
+ \left(2d\,\hat g_d^2 B_0(Z)+2\hat g_d\hat g_{d-1}\right)
+\]
+where $\hat g_i$ are the coefficients of $\hat g$.
+Thus $B_0(\zeta Z)=B_0(Z)$, so $B_0(Z)=B_1(Z^k)$ for a Laurent
+polynomial $B_1$. We may now argue as in the proof of Theorem~\ref{thm:moduli} in the variable $z=Z^k$.
+We have $\pi_g(z,0)=(0,z)$. A pole of $B_1$ at zero gives
+a pole in $B_1+\hat g(B_1)^2/z^2$, impossible. If $B_1$ has positive
+degree $e$, the coordinates of the closed embedding
+$z\mapsto\gamma_0(0,z)$ have degrees $2n,(2d-1)n$ with $n=de-1$.
+Indeed $2n>e$, and the leading term in the integral for the second
+coordinate is nonzero by the integral in Lemma~\ref{k:lem:H}.
+Neither degree divides the other, contradicting the theorem of Abhyankar--Moh and Suzuki \cite{AM,Su}. Hence $B_1$ is a scalar $b_0$.
+For generic fixed $\xi$ one has $(p,q)=(\xi+O(z^{-2}),z+O(z^{-1}))$.
+Every polynomial of positive $q$-degree has a pole of precisely that
+order after substitution. Applying this to the first component of
+$\gamma_0$ and its second component minus $q$, then comparing constant
+terms and the $z^{-2}$ term of the first component, yields
+\[
+ \gamma_0(p,q)=(bp+b_0,q),\qquad
+ \hat g(bs+b_0)^2=b g(s)^2 .
+\]
+Since $\hat g(b_0)=0$, the scalar $b_0$ belongs to $\kappa$.
+The identity $\hat\xi\circ C=b\xi+b_0$ holds on the whole source by
+injectivity of passage to the geometric generic fibre. Both sides
+before translation vanish on $D_2$, so $b_0=0$.
+There exists $r$ with $\hat g(bs)=r g(s)$, $r^2=b$. On $D_1$ we get
+$\hat y_0=b y_0$ and $\hat v=r v$. In particular $r=\hat v/v$ lies
+in the embedded coefficient field, and the normalized polynomials agree.
+To recover the power class over $K$ we still need descent of $\ell$.
+
+\subsection{Descent and end of the proof}
+\begin{proof}[Conclusion of Theorem~\ref{k:th:cyclic}]
+By \eqref{k:eq:positions} and Lemma~\ref{n:lem:reflect} applied to
+$\alpha^{-1}$, $\ell=\iota'(\ell_0)$ with $\ell_0\in K^\times$.
+Undoing the coefficient embedding yields $(\hat v/v)^2=\ell_0^m$.
+Since $m=2k+1$, the ratio $r=\hat v/v$ satisfies
+$r=(r/\ell_0^k)^m$. This proves necessity of the power class over
+$K$ itself. Together with Section~\ref{k:sec:operators} and the parameter
+calculation this completes the proof.
+\end{proof}
+
+\begin{remark}
+For example, for $k=2$ and $C(s)=-(3s^2+5s^3)/2$, the two polynomials
+$C(s)$ and $2C(s/4)$ with endpoints $-1,-4$ give geometrically
+equivalent lifts. Over $\Q$ their classes differ since $2$ is not a
+fifth power. More generally distinct positive rational primes give
+infinitely many rational classes above any rational point of $U_d$.
+\end{remark}
+
+\begin{corollary}
+No cyclic lift is equivalent to a North element, even after extension of scalars.
+\end{corollary}
+\begin{proof}
+Under a putative equivalence, the unique smooth hyperplanes and the
+two distinguished components of their inverse images would correspond.
+After dividing $Z$ by its constant value on $D_1$, the function $Z$
+is determined by its reduced zero divisor $D_2$ and this normalization.
+The order along $D_1$ of this normalized function minus one is $1$
+for ordinary North and $k\ge2$ for a cyclic lift.
+\end{proof}
+
+\begin{corollary}\label{k:cor:Bcyc}
+Let $h$ be a Keller map of the plane over $K$ that is not an automorphism. Then $\varphi_h$ is not a
+composition of automorphisms, North elements, South elements under \textup{(H)}, and cyclic lifts.
+\end{corollary}
+\begin{proof}
+By Corollary~\ref{s:cor:C1} we may assume \textup{(C1)} for the South factors. By
+Lemma~\ref{k:lem:H} the hyperplane $H$ is a component of the non-proper value set of the shadow of a
+cyclic lift. So Proposition~\ref{prop:outer}, whose proof uses only this property of $F_1$, also
+holds when $F_1$ is the shadow of a cyclic lift, and Proposition~\ref{prop:intro4} holds with
+cyclic lifts among the factors. The assertion follows from Theorem~\ref{thm:K} as before.
+\end{proof}

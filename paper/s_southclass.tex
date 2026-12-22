@@ -1,0 +1,594 @@
+\section{The classification of South elements}\label{s:sec:southclass}
+\subsection{Statement}
+Let $K$ be a field of characteristic zero. We use $A_2(K)$ with
+$[\partial_x,x]=[\partial_q,q]=1$ and all other basic commutators zero.
+Write $S\sim\widehat S$ when $\widehat S=\alpha S\beta$ for arbitrary
+$K$-automorphisms of the Weyl algebra, with composition read from right
+to left. A hat on a datum denotes a second presentation in this section; in
+Sections~\ref{sec:southshadow} and \ref{sec:lifts} hats denote quantizations.
+
+In this section a South element is given by the construction of \cite{M3} under (H) alone.
+Condition (C1) is not assumed; we show in Proposition~\ref{s:prop:force} that it holds after an affine
+change of the target. The notation is that of Section~\ref{sec:southshadow}, with $F_y$ for $f_y$, $T$ for
+the variable of $\gamma$, and $(u,h)$ for the frame coordinates $(a,b)$.
+On a four-dimensional symplectic vector space $(Y,\omega)$ take a
+polynomial curve $\gamma(T)$ satisfying
+\[
+ \omega(\gamma,\gamma')=0,\qquad
+ \Lambda=\omega(\gamma',\gamma'')\ne0\text{ in }K[T],\qquad
+ \gamma(t)\wedge\gamma'(t)\ne0\quad(t\in\overline K).
+\]
+We call the last condition (C2). Put
+\[
+ v(T)=\omega(\gamma(T),-),\quad F_y(T)=v(T)y-m(T),\quad
+ M=\{(y,c):F_y(c)=0\},\quad \tau=F_y'(c),
+\]
+where $m\in K[T]$, and differentiation holds $y$ fixed. For $n\ge1$
+and $j\ge0$ take $R\in K[x]$ with $\deg R<j$ (zero for $j=0$).
+The open model is
+\begin{equation}\label{s:eq:open}
+ X^\circ=\{(y,c,x):F_y(c)=0,\ x^n F_y'(c)=1\},
+ \qquad c=x^{-1}+R(x)+x^j q .
+\end{equation}
+We recall the frame description of \cite[Section 2]{M3}.
+Choose $y_*,E$ with $(v,v')$ applied to them equal to
+$(m,m')^t,(0,1)^t$ respectively. Then
+$y=y_*+\tau E+u\gamma'+h\gamma$ gives polynomial coordinates
+$(c,\tau,u,h)$ on $M$ by (C2). Write $P$ for the frame momentum
+of that construction, so $\omega$ pulls back to
+$du\wedge d\tau+dc\wedge dP$ and $P$ is affine in $h$ with slope $\tau$.
+Define $p_0,z_0$ by $p_0\,dx+z_0\,dq=u\,d\tau-P\,dc$.
+Condition (H) requires a closed Laurent form $\eta$ in $x,q$,
+with only $x$ inverted, such that for $(p,z)=(p_0,z_0)+(\eta_1,\eta_2)$
+the projection to $y$ is polynomial in $x,q,p,z$.
+
+Thus $X^\circ$ identifies with $x\ne0$ in $X=\A^4_{x,q,p,z}$.
+We have a polynomial symplectic map $\Phi:X\to Y$,
+with $\{p,x\}=\{z,q\}=1$, hence an \'etale map. The South element
+$S$ is its quantization by \cite[Theorem 3.2]{M3} after a linear
+identification of the target generators. The target bracket matrix
+in any linear coordinates is denoted by $\pi$.
+
+\begin{theorem}\label{s:th:main}
+For all such presentations $S\sim\widehat S$ if and only if
+$n=\hat n$ and for some $a\in K^\times$, $b\in K$ and affine symplectic
+isomorphism $A:Y\to\widehat Y$ over $K$ one has the polynomial identity
+\begin{equation}\label{s:eq:test}
+ \widehat F_{A(y)}(aT+b)=a^{n+1}F_y(T).
+\end{equation}
+Here the linear part $L$ of $A$ satisfies $L\pi L^t=\widehat\pi$.
+In this case $\hat j=j$, and for $j>0$ one has
+$\widehat R(x/a)=aR(x)+b$. In particular the auxiliary frames and
+admissible momentum shifts give no further classes.
+\end{theorem}
+
+\begin{remark}\label{s:rem:marked}
+Suppose that the coefficient of $T^{N-1}$ in $F_y$ is $-1$, where $N=n+2$; by Section~\ref{s:sec:boundary} this can be achieved
+by a shift of $T$. Put $P(T)=-T^NF_y(1/T)$, $t=1/c$ and
+$a=1/(xc)$. Then the coefficient of $T$ in $P$ is $1$, and $P(t)=0$, $P'(t)=t^nF_y'(c)=a^n$. These are the equations
+of the marked-root Keller map of Harish \cite{Ha}, see \cite[Section~2]{Fo}, whose degree is $N(N-2)$.
+So the covers in this section are restrictions of his covers to $4$-dimensional linear families of
+polynomials, and the classical degree $n(n+2)$ is explained by his fibre formula. The symplectic structure, the lift to $A_2$ and the
+classification are not contained in \cite{Ha,Fo}.
+\end{remark}
+
+Theorem~\ref{s:th:moduli} below gives explicit parameters and a test in
+one scalar. The classification concerns single South elements.
+It does not assert a classification of products or of general Weyl
+endomorphisms. We use the frame, existence and quantization theorems
+of \cite{M3}, the shadows of Section~\ref{sec:shadow} and
+Proposition~\ref{prop:shadowS}.
+
+\subsection{What polynomiality forces}\label{s:sec:boundary}
+\begin{lemma}\label{s:lem:degree}
+Put $N=n+2$. Under (H) we have $\deg v=N$, $\deg m\le N$.
+With $F_y(T)=\sum L_i(y)T^i$ one has
+\begin{equation}\label{s:eq:lead}
+ L_N\ \text{nonconstant},\qquad L_{N-1}=e L_N-1,\quad e\in K .
+\end{equation}
+The image of $D=\{x=0\}$ is dense in $H=\{L_N=0\}$.
+\end{lemma}
+\begin{proof}
+In the source function field,
+$v(c)d\Phi=-x^{-n}dc$ by \eqref{s:eq:open}.
+The minimum order at $D$ of the coefficients in the coordinate
+differentials is invariant under the Jacobian matrix of $\Phi$,
+which is invertible over the polynomial ring. Since $c$ has a simple
+pole, the minimum on the left is $-\deg v$. On the right it is
+$-n-2$ from the $dx$ term. The relation $m(c)=v(c)\Phi$ now bounds
+$\deg m$. Reducing $c^{-N}F_\Phi(c)=0$ at $D$ gives $L_N(\Phi)=0$
+there. Quasi-finiteness gives density in the hyperplane.
+At the root we have
+\[
+ (xc)^{-n}=c^{-n}F_\Phi'(c)
+ =\sum_{i<N}(i-N)L_i(\Phi)c^{i-N+1}
+\]
+by subtracting $NF_\Phi(c)c^{1-N}$. Reduction at $D$ gives
+$1=-L_{N-1}(\Phi)$, proving \eqref{s:eq:lead}.
+\end{proof}
+
+\begin{lemma}\label{s:lem:type}
+The four coefficient polynomials $v_i$ of the row $v$ are linearly
+independent. After an affine choice of target coordinates they are
+monic with degrees
+\begin{equation}\label{s:eq:pivots}
+ (d_0,d_1,d_2,d_3)=(d_0,d_0+j_0+2,n-j_0,n+2),\qquad
+ j_0\ge0,\qquad 0\le d_0\le n-2j_0-3 ,
+\end{equation}
+and $m$ is monic of degree $n+1$. In particular $n\ge3$.
+Here a coordinate change transports the bracket matrix as well.
+\end{lemma}
+\begin{proof}
+In the list $\gamma,\gamma',\gamma'',\gamma'''$ the first vector
+pairs to zero with the next two and to $-\Lambda$ with the last.
+The middle pair has pairing $\Lambda$. Thus the pairing matrix has
+determinant $\Lambda^4\ne0$, giving independence over $K(T)$ of
+these vectors and hence independence over $K$ of the four $v_i$.
+Take the last coordinate to be $L_N$ and complete it affinely.
+By \eqref{s:eq:lead} the other three row entries have degree at most
+$n$, and $m$ has the stated form. Linear row reduction gives the
+monic basis of increasing degrees. Put $j_0=n-d_2$.
+As in the type lemma of \cite{M3}, the Legendrian equation reads
+\begin{equation}\label{s:eq:wr}
+ \sum_{i<k}\pi_{ik}W(v_i,v_k)=0,\qquad W(f,g)=fg'-f'g .
+\end{equation}
+The two largest degrees in succession force $\pi_{23}=\pi_{13}=0$.
+Nondegeneracy forces $\pi_{03}\pi_{12}\ne0$. The two terms for
+$03$ and $12$ must have equal degree, so
+$d_0+N=d_1+d_2$. This proves \eqref{s:eq:pivots}.
+\end{proof}
+
+\begin{lemma}[The chosen place]\label{s:lem:place}
+In $K(X^\circ)$ there is a unique normalized divisorial valuation
+over the generic point of $H$ at which $c$ has a pole and $xc$ has
+residue $1$. It equals $\ord_D$ for every presentation with (H).
+\end{lemma}
+\begin{proof}
+Use $s=1/c$ and $G_y(s)=s^NF_y(1/s)$. At $s=0$ over $H$ the
+derivative $G_y'(0)=-1$ by \eqref{s:eq:lead}. On the incidence space
+$\tau=s^{-n}U$ with $U=-G_y'(s)$, and $t=s/x$ satisfies $t^n=U$.
+Over the local ring at the generic point of $H$ the equations
+$G_y(s)=0$, $t^n=U$ give a local ring at $s=0,t=1$ \'etale over
+that discrete valuation ring by the two derivatives. It is itself
+a discrete valuation ring, with uniformizer $s$ since
+$L_N=s(1+O(s))$ on this branch. Its fraction field is the given
+field, as inverting $s,t$ recovers the open equations.
+Any valuation as in the assertion dominates this same local ring
+and hence equals its order after normalization. The source divisor
+has these properties by Lemma~\ref{s:lem:degree} and \eqref{s:eq:open}.
+\end{proof}
+
+\begin{proposition}\label{s:prop:force}
+For (H) the actual $j$ equals $j_0$, and $R$ is uniquely determined
+by $F,n$. Thus after the affine coordinates of Lemma~\ref{s:lem:type}
+every such presentation satisfies (C1) of \cite{M3}.
+\end{proposition}
+\begin{proof}
+In the new coordinates the data satisfy the existence hypotheses
+(C1), (C2) of \cite{M3} with the candidate $j_0$. Its existence
+theorem gives a polynomial realization with some $R_0$ and
+$q_0=x^{-j_0}(c-x^{-1}-R_0(x))$. Affine target coordinates merely
+relabel $y$ in \eqref{s:eq:open}, so both realizations give the same
+field and the same place by Lemma~\ref{s:lem:place}. We have
+\[
+ R(x)+x^j q=R_0(x)+x^{j_0}q_0 .
+\]
+Both $q$ and $q_0$ have transcendental residue over $K$ since each
+is a free coordinate on its source divisor. Comparing successively
+modulo powers of the uniformizer $x$ forces equality of all coefficients
+below $\min(j,j_0)$, then $j=j_0$ since the first free residue cannot
+be constant. Hence $R=R_0$.
+\end{proof}
+
+\subsubsection{Computing the forced polynomial}
+Here is a coefficient formula for the expansion in the existence
+proof of \cite{M3}. Keep the original root variable. Choose any
+monic $V$ of degree $N$ in the span of the row entries, and set
+\[
+ M_1=m-([T^N]m)V,\qquad
+ v_*(s)=s^NV(1/s),\quad m_*(s)=s^{N-1}M_1(1/s).
+\]
+Both reversed polynomials have constant term one. Put
+\[
+ U_0=m_*+s m_*'-s m_*v_*'/v_* .
+\]
+For $j>0$ the coefficients of $R$ are
+\begin{equation}\label{s:eq:jet}
+ R(0)=-[s]U_0/n,\qquad
+ [x^k]R=-\frac1k[s^{k+1}]U_0^{k/n}\quad (1\le k<j),
+\end{equation}
+using powers with constant term one.
+
+Indeed all other row entries after elimination have degree at most
+$n-j$. Hence $G_y=L_N v_*-s m_*+O(s^{j+2})$. Differentiate at
+fixed $y$ before eliminating $L_N$ at the root. This gives
+$U=U_0+O(s^{j+1})$ there. Thus $x=sU^{-1/n}$ agrees with
+$x_0=sU_0^{-1/n}$ modulo $s^{j+2}$, and $1/x$ agrees with
+$1/x_0$ modulo $s^j$. It suffices to expand $1/s-1/x_0$ in $x_0$
+through degree $j-1$. Its constant term gives the first formula.
+For $k>0$ the coefficient is the formal residue of
+$s^{-1}x_0^{-k-1}dx_0$. Integration by parts gives
+$-k^{-1}\operatorname{Res}_s s^{-2}x_0^{-k}\,ds$, proving
+\eqref{s:eq:jet}. In particular the choice of $V$ is immaterial.
+\subsection{Lifting the affine identity}\label{s:sec:lift}
+Assume \eqref{s:eq:test} and $n=\hat n$. On the open models the map
+\begin{equation}\label{s:eq:triples}
+ (y,c,x)\longmapsto(A(y),ac+b,x/a)
+\end{equation}
+is an isomorphism, since $\widehat\tau=a^n\tau$.
+Also $\widehat L_N(A(y))=a^{-1}L_N(y)$, and $\hat x\hat c$
+pulls back to $xc+bx/a$. Thus the chosen places correspond by
+Lemma~\ref{s:lem:place}. In the polynomial source spaces the pullbacks
+of the four coordinates are Laurent polynomials with only $x$ inverted.
+Their orders at $x=0$ are nonnegative, so they are polynomials.
+The inverse has the same property. We obtain an isomorphism
+$C_0:X\to\widehat X$ with $\widehat\Phi C_0=A\Phi$. Pulling back
+the symplectic forms shows that $C_0$ is symplectic.
+
+Comparing the two expressions for $ac+b$ as in
+Proposition~\ref{s:prop:force} yields $\hat j=j$ and, if $j>0$,
+$\widehat R(x/a)=aR(x)+b$. On positions we get
+\begin{equation}\label{s:eq:pos}
+ \hat x=x/a,\qquad
+ \hat q=a^{j+1}q+\begin{cases} b& j=0,\\0& j>0.\end{cases}
+\end{equation}
+After removing the cotangent lift of \eqref{s:eq:pos}, the remaining
+symplectic automorphism fixes $x,q$. Taking brackets of the two new
+momenta with $x,q$ forces the momentum Jacobian to be the identity.
+Their mutual bracket says precisely that the translation is by a
+closed polynomial one-form. Both maps lift to Weyl isomorphisms by
+the same substitutions on positions and momenta.
+
+We check that these lifts intertwine the specific quantizations.
+Write $r=(p,z)^t$, $w=-x^2c_x$, $V=x^{j+2}p+wz$. Each scalar output
+has form $B V^2+L^t r+E$, with polynomial coefficients in $x,q$.
+Put $d=(x^{j+2},w)^t$ and $Q=Bdd^t$. The rule of \cite{M3} is
+\begin{equation}\label{s:eq:quant}
+ \partial_i Q^{ik}\partial_k +L^i\partial_i+
+ \tfrac12\operatorname{div}L+E+\kappa_{n,j}x^{2j+2}B,\qquad
+ \kappa_{n,j}=\frac{3n^2+(n+1-j)(5n+1-j)}4 .
+\end{equation}
+The first term is in divergence form. Under $\partial\mapsto\partial+\beta$
+for a closed polynomial form, the first-order coefficient becomes
+$L+2Q\beta$ and the extra scalar is
+$\operatorname{div}(Q\beta)+L^t\beta+\beta^tQ\beta$.
+This is exactly \eqref{s:eq:quant} applied after the classical translation.
+For the cotangent lift the divergence terms transform by the constant
+Jacobian. The relations $\hat c=ac+b$ and \eqref{s:eq:pos} give
+$\hat w=w$ and $\hat V=a^{-j-1}V$ using
+$\hat p=ap,\ \hat z=a^{-j-1}z$. Thus the coefficient of $V^2$
+acquires the factor $a^{-2j-2}$, precisely the factor in
+$\hat x^{2j+2}$. The correction also transforms correctly.
+Finally the rule commutes with affine combinations of outputs.
+Quantizing $\widehat\Phi C_0=A\Phi$ therefore proves sufficiency
+in Theorem~\ref{s:th:main}.
+
+In particular one may replace either presentation by that from
+the existence theorem in Proposition~\ref{s:prop:force} with its
+affinely relabelled target and transported form. This uses
+\eqref{s:eq:test} with $a=1,b=0$. We may henceforth apply the South
+shadow comparison under (C1).
+
+\begin{corollary}\label{s:cor:C1}
+Every South element under \textup{(H)} is equivalent, by an affine symplectic
+automorphism of $A_2$ composed on the right, to a South element under \textup{(C1)}. In particular $n\ge3$, the index is
+$n(n+2)$, and Theorem~\ref{thm:U} holds for South elements under \textup{(H)} alone.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{s:lem:type} and Proposition~\ref{s:prop:force} an affine change of the target coordinates
+gives (C1). The rule \eqref{s:eq:quant} is compatible with affine combinations of the outputs, so
+this change is realized by an affine automorphism of $A_2$ composed on the right. The index is
+given by \cite[Theorem~1.2]{M4}. The class of compositions in Theorem~\ref{thm:U} does not change
+when factors are composed with automorphisms.
+\end{proof}
+\subsection{Recovering the root coordinate}\label{s:sec:rigidity}
+\subsubsection{Shadow inputs}
+Assume $\widehat S=\alpha S\beta$, after the permitted changes of
+Section~\ref{s:sec:lift}. We use Section~\ref{sec:shadow} and
+Proposition~\ref{prop:shadowS} in the following form.
+Take a common finitely generated ring of definition for both
+presentations, the automorphisms and their inverses, and their
+identities. Write $K_0\subset K$ for its fraction field. There is a
+common twisted coefficient embedding $\iota':K_0\hookrightarrow k$
+into an algebraically closed field of characteristic zero (enlarging
+the shadow field if needed). We suppress the embedding on coefficients.
+The shadows are polynomial Poisson maps and composition reverses
+on point maps. Thus
+\begin{equation}\label{s:eq:shadow}
+ \widehat\Psi C=A\Psi ,
+\end{equation}
+where $C$ is the point map of the shadow of $\alpha^{-1}$ and $A$
+that of $\beta$ in target coordinates. Both are polynomial
+symplectic isomorphisms. At this stage $A$ need not be affine.
+
+For either South element, on $x\ne0$ its shadow $\Psi$ equals
+the twisted classical map after a Laurent momentum translation
+fixing $x,q$. In particular $(\Psi,c,x)$ identifies this open set
+with \eqref{s:eq:open}. This is the only South shadow formula used.
+We need no equality of the shadow and classical maps on the boundary.
+
+\subsubsection{The group of the field extension}
+Set $B=k(y)$, $E=k(M)=B(c)$, $L=k(X)=E(x)$, using $\Psi$.
+Then $[E:B]=N$ since $F_y(T)$ is irreducible over $B$.
+Indeed it is linear in $y$ and primitive over $k[T]$ by (C2),
+and Gauss's lemma applies again over $k[y]$.
+Also $[L:E]=n$ since $x^{-1}$ satisfies the Eisenstein equation
+$Z^n-\tau=0$ in the frame coordinates. Thus the total degree
+$n(n+2)$ recovers $n$ from \eqref{s:eq:shadow}.
+
+\begin{lemma}\label{s:lem:pairs}
+There are only finitely many pairs $c\ne d$ with $v(c),v(d)$
+dependent. The other $N-1$ roots of $F_y$ form a single orbit over $E$.
+\end{lemma}
+\begin{proof}
+The map $c\mapsto[v(c)]$ extends to $\PP^1$ by homogeneous polynomials
+of degree $N$ without a common zero. Its differential is nonzero
+at every finite point by (C2). The induced map to the normalization
+of the image cannot ramify at a finite point. The normalization
+has genus zero by Riemann--Hurwitz. If the degree were $r>1$, total
+ramification $2r-2$ could not be supported at infinity alone, whose
+contribution is at most $r-1$. Thus the map is birational, and only
+finitely many distinct pairs have the same image.
+
+Let $U\subset\A^2_{c,d}$ be the complement of the diagonal and
+these exceptional pairs. Over $U$, the equations
+\begin{equation}\label{s:eq:pairs}
+ F_y(c)=F_y(d)=0
+\end{equation}
+define a locally trivial affine plane bundle by solving two independent
+linear equations. It is irreducible of dimension four. The exceptional
+off-diagonal pairs give sets of dimension at most three. Hence the
+generic ordered distinct-root scheme over $B$ is irreducible,
+since the separable generic polynomial has $N$ roots and all its
+distinct pairs occur over $U$. Equivalently $F_y(T)/(T-c)$ is
+irreducible over $E$.
+\end{proof}
+
+Since $N-1=n+1>n$, no other root belongs to $L$.
+Consequently $\Aut_B L$ is exactly $\mu_n$ acting by $x\mapsto\zeta x$
+and fixing $E$, and its fixed field is $E$. Each nonidentity element
+acts regularly on $X^\circ$ and has a pole along $D$ since it sends
+$q$ to
+\[
+ (\zeta x)^{-j}\big(c-\zeta^{-1}x^{-1}-R(\zeta x)\big).
+\]
+The term of order $-j-1$ is nonzero. As $n\ge3$, such elements exist.
+The isomorphism $C$ conjugates these rational actions by
+\eqref{s:eq:shadow}. Their unique polar divisor is preserved, whence
+\begin{equation}\label{s:eq:ell}
+ C^*\hat x=\ell x,\quad \ell\in k^\times,\qquad
+ C^*\widehat E=E,\qquad C^*\widehat\tau=\ell^{-n}\tau .
+\end{equation}
+Here we used that polynomial isomorphisms carry prime equations to
+associates.
+
+\subsubsection{Extending the incidence isomorphism}
+The induced birational map $M\dashrightarrow\widehat M$ over $A$
+is regular. Indeed put $u=C^*\hat c\in E$. At a divisor on $M$
+where $u$ has a pole, $\widehat F_{A(y)}(u)=0$ would force
+$\widehat L_N(A(y))$ to vanish there. Then
+$\widehat L_{N-1}(A(y))$ reduces to $-1$ by \eqref{s:eq:lead}.
+At this root the expression
+\[
+ u^{-n}\widehat F'_{A(y)}(u)=
+ \sum_{i<N}(i-N)\widehat L_i(A(y))u^{i-N+1}
+\]
+would reduce to $1$. This gives a pole of $\widehat\tau$, impossible
+by \eqref{s:eq:ell}. Normality of $M$ gives regularity, and the same
+proof applies to the inverse. Thus $u=P(y,c)$ on $M$ for some
+polynomial $P$, and the inverse root is likewise polynomial.
+
+\begin{lemma}\label{s:lem:diff}
+There are $a\in k^\times$ and $B_0\in k[y]$ with
+$u=ac+B_0(y)$ on $M$.
+\end{lemma}
+\begin{proof}
+Take the closure $Z$ of the bundle \eqref{s:eq:pairs} over $U$
+in $\A^4_y\times\A^2_{c,d}$. On it consider the polynomial
+\[
+ D_P=\frac{P(y,c)-P(y,d)}{c-d}.
+\]
+The analogous polynomial for the inverse, evaluated at
+$A(y),P(y,c),P(y,d)$, multiplies $D_P$ to $1$ on the bundle, hence
+on $Z$. Indeed distinct roots remain distinct by invertibility.
+On the bundle every unit comes from a unit of $U$, by trivializing
+locally and using the units of a polynomial ring over a domain.
+Removing finitely many points from the smooth surface $c\ne d$ does
+not change its regular functions by normality.
+Thus $D_P=\lambda(c-d)^h$ there, with $\lambda\in k^\times$ and
+$h\in\mathbb Z$.
+
+The closure $Z$ meets the diagonal. To see this, impose
+$F_y(c)=0$ and $(F_y(c)-F_y(d))/(c-d)=0$, the latter a polynomial.
+At $c=d$ their rows are $v(c),v'(c)$, independent by (C2).
+Near any diagonal parameter these equations give an affine plane
+bundle whose restriction over $U$ is dense. A positive $h$ would
+force $D_P$ to vanish there and a negative $h$ would do the same
+for its inverse. Hence $h=0$. With $a=\lambda$ the values of
+$P(y,c)-ac$ agree at all generic roots. Their average, or normalized
+trace, gives $B_0\in k(y)$.
+
+Finally every affine prime divisor of the target has a divisor
+of $M$ dominating it. Indeed the specialized polynomial over its
+generic point has degree $N$ or $N-1$ by \eqref{s:eq:lead}, and a
+closed root over a finite extension gives such a divisor by closure.
+A pole of $B_0$ would therefore pull back to a pole on $M$,
+contrary to regularity of $P(y,c)-ac$.
+\end{proof}
+
+\subsubsection{Comparison of the top coefficients}
+The polynomial $\widehat F_{A(y)}(aT+B_0)$ vanishes on all generic
+roots, hence is a multiple of $F_y(T)$ in $k(y)[T]$ of the same degree.
+Differentiating at $c$ and using \eqref{s:eq:ell} gives multiplier
+$a\ell^{-n}$. Put $r=a\ell^{-n}/a^N$. The top two coefficients yield
+\[
+ \widehat L_N(A(y))=rL_N(y),\qquad
+ (NB_0+\hat e)rL_N-1=ar(eL_N-1).
+\]
+Modulo $L_N$ this gives $ar=1$, then $B_0=b=(ae-\hat e)/N$.
+Along the source $D$ the residue of $\hat x\hat c$ is $1$,
+so \eqref{s:eq:ell} gives $\ell a=1$.
+This proves \eqref{s:eq:test} over $k$. The rows of coefficients of
+$\widehat v(T)$ span the dual target by Lemma~\ref{s:lem:type}.
+Thus the polynomial identity determines every component of $A(y)$
+as an affine function of $y$. It is symplectic by \eqref{s:eq:shadow}.
+
+\subsubsection{Descent to the original field}
+By \eqref{s:eq:ell} and Lemma~\ref{n:lem:reflect}, applied to $\alpha^{-1}$ and $x$, we get $\ell\in\iota'(K_0^\times)$.
+Now $a=\ell^{-1}$ and $b=(ae-\hat e)/N$ descend. So does $A$ by
+solving four independent coefficient equations over $\iota'(K_0)$.
+All identities descend by injectivity. Undoing the affine relabellings
+preserves \eqref{s:eq:test}. This proves necessity and finishes
+Theorem~\ref{s:th:main}.
+\subsection{Explicit parameters}\label{s:sec:params}
+For a polynomial $f$ write $[T^r]f$ for its coefficient of degree $r$.
+Choose pivot degrees \eqref{s:eq:pivots}, with $j_0=j$. Use the
+following reduced data.
+\begin{enumerate}
+\item The four $v_i$ are monic of degrees $d_i$, with
+$[T^{d_k}]v_i=\delta_{ik}$ and $[T^{N-1}]v_3=0$.
+\item The polynomial $m$ is monic of degree $N-1$ and
+$[T^{d_k}]m=0$ for each $k$.
+\item The alternating matrix $\pi$ is nondegenerate and
+\eqref{s:eq:wr} holds. The minors $W(v_i,v_k)$ have gcd one.
+The curve recovered via $v=\omega(\gamma,-)$ has
+$\Lambda\ne0$, where $\omega$ corresponds to $\pi$ in the
+convention of \cite{M3}.
+\end{enumerate}
+The gcd condition is (C2). In fact $\Lambda\ne0$ follows here from
+independence and \eqref{s:eq:wr}. Otherwise $\gamma$ pairs to zero
+with all of $\gamma,\gamma',\gamma'',\gamma'''$, contradicting
+their independence over $K(T)$. Their determinant is nonzero by
+the leading Vandermonde term of the Wronskian for distinct degrees.
+
+\begin{theorem}\label{s:th:moduli}
+The classes are in bijection with the disjoint union, over the pivot
+lists \eqref{s:eq:pivots}, of reduced data modulo $K^\times$ acting by
+multiplication by $a^w$ at each weight $w$ in the following table.
+\[
+\begin{array}{c|c}
+ \text{coordinate}&w\\ \hline{}
+ [T^r]v_i\quad(r<d_i)&d_i-r\\{}
+ [T^r]m\quad(r<N-1)&N-1-r\\
+ \pi_{ik}\quad(i<k,\ ik=01,02,03,12)&2(N-1)-d_i-d_k
+\end{array}
+\]
+All displayed weights are positive. For matching pivot lists there
+are at most $n-d_0$ possible scalars, given by
+$a^{n-d_0}=\widehat\pi_{03}/\pi_{03}$.
+\end{theorem}
+\begin{proof}
+For fixed $T$, take the unique reduced monic basis of
+$\Span_K\{v_i\}$ by elimination from the highest degree downwards,
+listed in increasing degree. More explicitly let $P$ be the matrix
+of the old row coefficients in the pivot degrees, with row $i$
+equal to $[T^{d_i}]v$. Put $u_i=[T^{d_i}]m$. Then the new row is
+$vP^{-1}$, the new target coordinate is $Py-u$, the new polynomial
+is $m-vP^{-1}u$ and the new bracket matrix is $P\pi P^t$.
+These are intrinsic since the new coordinates are exactly the
+pivot coefficients of $F_y$. Hence this procedure removes precisely
+affine target relabellings with transported bracket matrix.
+
+By Theorem~\ref{s:th:main} it remains to act on $F_y(T)$ by
+$a^{N-1}F_y((T-b)/a)$ and repeat the reduction. The number $e$ in
+\eqref{s:eq:lead} becomes $ae-Nb$. Thus one first centers by
+$a=1,b=e/N$ and afterwards only scalings remain. For $b=0$ the
+new pivot coordinates are $a^{N-1-d_i}y_i$, giving exactly the
+table. The type argument in Lemma~\ref{s:lem:type} gives the nonzero
+entry $03$ of weight $n-d_0$ and the two forced zeros.
+Conversely each reduced datum is realized over $K$ by the existence
+and quantization theorems of \cite{M3}, since all hypotheses hold
+and a nondegenerate alternating form admits a symplectic basis over
+$K$. This proves both surjectivity and injectivity.
+\end{proof}
+
+For fixed $v$ the bracket matrix is determined by $h=\pi_{03}\ne0$
+when it exists. Indeed the three polynomials $W(v_1,v_2)$,
+$W(v_0,v_2)$ and $W(v_0,v_1)$ have distinct degrees, so their
+coefficients in \eqref{s:eq:wr} are uniquely solvable in that order,
+with a final zero-remainder test.
+
+\begin{corollary}[Arithmetic test]\label{s:cor:power}
+For the same pivot list the supports of the weighted coordinates
+must agree. On the common nonzero support let the ratios of the
+second coordinates to the first be $r_i$ and the weights be $w_i$.
+Choose integers $s_i$ with $\sum s_iw_i=g=\gcd_i w_i$, and put
+$u=\prod r_i^{s_i}$. Equivalence is exactly
+\[
+ r_i=u^{w_i/g}\quad\text{for all }i,\qquad u\in(K^\times)^g .
+\]
+\end{corollary}
+\begin{proof}
+If $r_i=a^{w_i}$ then $u=a^g$. Conversely take any $g$-th root
+of $u$ in $K$. The support is nonempty since $\pi_{03}\ne0$.
+\end{proof}
+
+\subsubsection{The first degree}
+For $n=3$ the pivots are $(0,2,3,5)$. The complete list is
+\[
+ v=(1,T^2,T^3+B T,T^5+\tfrac53 B^2 T),\qquad m=T^4+D T ,
+\]
+\[
+ (\pi_{01},\pi_{02},\pi_{03},\pi_{12})=h(0,-5B/3,1,-5),
+ \qquad Bh\ne0 .
+\]
+Indeed start with $v_1=T^2+A T$ and $v_3=T^5+C T$.
+The coefficients of degrees $4,3,2,1,0$ of \eqref{s:eq:wr}
+successively determine $\pi_{12},A,\pi_{02},\pi_{01},C$.
+Condition (C2) reduces to $B\ne0$. The weights of $(B,D,h)$ are
+$(2,3,3)$, and $a=B/h$ makes the new $B$ and $h$ equal.
+The two complete invariants are
+\[
+ (B^3/h^2,\ D/h)\in K^\times\times K .
+\]
+For a pair $(s,t)$ take $B=h=s$ and $D=st$.
+
+\subsubsection{The two strata for $n=4$}
+Here $j=0$. We list the entries of $\pi$ in the order $01,02,03,12$
+and put $\pi_{13}=\pi_{23}=0$, $h=\pi_{03}\ne0$.
+
+\paragraph{Pivots $(0,2,4,6)$.}
+Take parameters $(A,C,M_3,M_1,h)$ of weights $(1,3,2,4,4)$.
+Set $B=-3A$, $p=3AB/2$. Then
+\begin{align*}
+ v&=(1,T^2+A T,T^4+B T^3+C T,T^6-(C+pB)T^3-pC T),\\
+ m&=T^5+M_3 T^3+M_1 T,\qquad \pi=h(0,p,1,-3).
+\end{align*}
+The only extra restriction is $4C\ne11A^3$.
+Indeed start with free coefficients for $T^3,T$ in $v_3$.
+In \eqref{s:eq:wr} the leading term forces $\pi_{12}=-3h$.
+The next five coefficients give $B,p$ and the stated cubic,
+bracket $01$ and linear coefficients, respectively. Since $v_0=1$,
+failure of (C2) is simultaneous vanishing of $v_1',v_2'$,
+which forces $v_3'=0$ by \eqref{s:eq:wr}. Evaluate $v_2'$ at $-A/2$.
+
+\paragraph{Pivots $(1,3,4,6)$.}
+For this list we center the root by making $v_0=T$ instead of
+setting $[T^5]v_3=0$. This also fixes translation uniquely, and
+the same weight calculation applies. Take parameters
+$(B,C,D,E,M_2,M_0,h)$ of weights $(1,3,2,4,3,5,3)$ and put
+\begin{align*}
+ v&=(T,T^3+B T^2+C,T^4+D T^2+E,T^6+\tfrac52 B T^5+F T^2+G),\\
+ F&=\tfrac53 D^2-15E-10BC,\qquad G=\tfrac53 DE-10 C^2,\\
+ m&=T^5+M_2 T^2+M_0,\qquad \pi=h(10C,-5D/3,1,-5).
+\end{align*}
+The extra tests are
+\[
+ BE=CD,\qquad \gcd(2T^3+B T^2-C,\ 3T^4+D T^2-E)=1.
+\]
+Indeed begin with independent coefficients at $T^5,T^2,1$ in $v_3$.
+The coefficients of degrees $6,5,4,3$ in \eqref{s:eq:wr} determine
+$\pi_{12}$, the quintic coefficient, $\pi_{02}$ and $\pi_{01}$.
+Degrees $2,1,0$ give $F$, $10(BE-CD)=0$ after division by $h$,
+and $G$. The two gcd entries are $W(v_0,v_1),W(v_0,v_2)$.
+At any common nonzero root the first three row entries and their
+derivatives are proportional, and \eqref{s:eq:wr} forces the last
+one to satisfy the same relation. At a common zero at the origin,
+$C=E=G=0$ and the entire row vanishes. This proves the gcd test.
+
+In each list take the weighted equivalence of
+Corollary~\ref{s:cor:power}. Both lists are nonempty. For the first
+one may use $A=0,C=1$ and for the second $B=D=E=0,C=1$.
+For example in the second list with $M_2=M_0=0$, the points
+$(C,h)=(1,1)$ and $(2,2)$ are equivalent over $\overline{\mathbb Q}$
+but distinct over $\mathbb Q$ since $2$ is not a rational cube.

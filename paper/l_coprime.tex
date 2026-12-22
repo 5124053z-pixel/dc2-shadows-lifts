@@ -42,7 +42,7 @@ $d$. (Without the shear, for $d\ge2$ and $k_1\ne0$ the degrees are $(d(kd-1),d(k
 $y_1=\eta_r(2x_1x_2+z_0)+\eta_v$, $y_2=\eta_rx_1^2$, so $\ell=x_1^2y_1-(z_0+2x_1x_2)y_2=v^2\eta_v$,
 and the $y$-coordinate of the fold pair is $\vartheta_1(Z)-\lambda_0^{-1}fx_1\ell
 =\vartheta_1(r/v)-\lambda_0^{-1}rv^3\eta_v$. The Jacobian $z$ of $(p,q)$ and
-$dz\wedge dy=r^2v\,dv\wedge d\eta$ give the symplectic form. Degrees: $\deg_yp_k=kd$ (from $w^k$).
+$dz\wedge dy=\lambda_0^{-1}r^2v\,dv\wedge d\eta$ give the symplectic form. Degrees: $\deg_yp_k=kd$ (from $w^k$).
 The top term of $q_k$ in $y$ comes from $w^{k-1+k(d-1)}$ with coefficient a nonzero multiple of
 $d\cdot\mathrm{lc}(g)\int_0^1s^{k-2}(1-s^k)^{d-1}ds$ if $d\ge2$, and from $\frac{k}{k-1}w^{k-1}$ if
 $d=1$; so $\deg_yq_k=d(k-1)+kd(d-1)=d(kd-1)$. Since $z=r/v$ is generic, the leading coefficients
@@ -53,42 +53,234 @@ do not vanish on the fibre.
 Computer algebra confirms the $y$-degrees of $(p_k,q_k)$ for $(k,d)=(3,1)$: $(3,2)$;
 $(3,2)$: $(6,10)$; $(4,1)$: $(4,3)$; $(2,2)$: $(4,6)$; $(4,2)$: $(8,14)$. The shear in
 Lemma~\ref{lem:fibre} does not affect the use in Proposition~\ref{prop:reduction}: on the quantum
-side $\widehat S'=\widehat S+\frac{k_1}r\widehat T$ has the same commutator with $\widehat T$, and
-since $[\widehat S,\widehat T]$ is a scalar, $\widehat S'^{\,\ell}=\widehat S^\ell+(k_1/r)^\ell\widehat T^\ell$
+side $\widehat S'=\widehat S+\frac{k_1}{\lambda_0r}\widehat T$ has the same commutator with $\widehat T$, and
+since $[\widehat S,\widehat T]$ is a scalar, $\widehat S'^{\,\ell}=\widehat S^\ell+(k_1/(\lambda_0r))^\ell\widehat T^\ell$
 by Jacobson's formula, so the comparison of centres is preserved.
 \end{remark}
 
-\begin{proposition}[Reduction, after {\cite[Proposition~6.5]{KBF}}]\label{prop:reduction}
-Let $\Phi=(f,b',D,a)\colon\A^4\to\A^4$ be a polynomial map with $\{D,f\}=1$, $\{a,b'\}$ a
-non-zero constant and all other brackets of components zero, whose first component $f$ depends
-only on the position variables, such that in rational coordinates $(r,v)=(f,v)$ of the position
-plane the components $a,b'$ (which Poisson-commute with $f$) restricted to the fibres of $f$ give a
-symplectic pair $(a,b)$ on $T^*\A^1_v$, polynomial in $\eta$ of degrees $(n,m)$, after a symplectic
-shear of the fibre as in Lemma~\ref{lem:fibre}. If $\Gamma_\Phi$ has
-a lift of multiplicity one, or if there is an endomorphism of $\operatorname{Mat}_r(A_2)$
-satisfying condition (2) of \cite{KBF}, then there are a field $K_0\supseteq K(r)$ of
-characteristic zero and $\widehat S,\widehat T\in K_0(v)[\partial_v]$ with
-$[\widehat S,\widehat T]\in K_0^\times$ and $\ord\widehat S=n$, $\ord\widehat T=m$.
-\end{proposition}
-\begin{proof}[Proof (outline; status below)]
-We follow \cite[\S6.2--6.3]{KBF} for Long's map, where $R=x(2-3xq)$ plays the role of $f$. In a
-hypothetical lift $M$ (an $A_2$-bimodule) the operator $G=R_{x_1}-L_f$ (right multiplication by
-$x_1$'s image minus left multiplication by $f$) satisfies $G^\ell=0$ in characteristic $\ell$ by the
-support condition, hence is locally nilpotent in characteristic zero \cite[Lemma~3.4]{KBF}. With
-$[G,\partial_r]=1$ one has the finite Taylor expansion \cite[Lemma~6.6]{KBF}; this gives
-$\widetilde M=\cD e$ and $\ker G=\mathcal Be$ with $\mathcal B=K(r,v)\langle\partial_v\rangle$
-\cite[Lemmas~6.7, 6.8]{KBF}. The right actions of the components $a,b$ become scalar operators
-$\widehat S,\widehat T\in\mathcal B$ with constant commutator, and the comparison of centres
-(\cite[(40), (49)--(51)]{KBF}) shows that $\widehat S^\ell,\widehat T^\ell$ are the twists of the
-classical $a,b$ restricted to the fibre, so that the orders are the $\eta$-degrees
-\cite[Lemma~6.3]{KBF}. These arguments use only that $f$ is a function of positions, that
-$(r,v)$ are rational coordinates, and the central condition.
+\begin{lemma}[Central coordinates; the analogue of {\cite[(49)]{KBF}}]\label{lem:centralcoords}
+Let $k$ be a field of characteristic $\ell>0$ and $L=k(x_1,x_2)$. Let $r,v\in L$ with
+$L=k(r,v)$, and let $\mathcal D_L=L\langle\partial_1,\partial_2\rangle$ be the ring of
+differential operators with rational coefficients ($[\partial_i,c]=\partial c/\partial x_i$ for
+$c\in L$). For $w\in\{r,v\}$ let $\delta_w=\sum_i(\partial x_i/\partial w)\partial_i$ be the
+coordinate vector fields of $(r,v)$. Then $[\delta_r,\delta_v]=0$ and
+\begin{equation}\label{eq:centralcoords}
+  \delta_w^{\,\ell}=\sum_{i=1}^2\Bigl(\frac{\partial x_i}{\partial w}\Bigr)^{\ell}\partial_i^{\,\ell},
+  \qquad
+  \partial_i^{\,\ell}=\sum_{w\in\{r,v\}}\Bigl(\frac{\partial w}{\partial x_i}\Bigr)^{\ell}\delta_w^{\,\ell}.
+\end{equation}
+Consequently, if $H\in k[x_1,x_2,\xi_1,\xi_2]$ and $H'\in L[\rho,\eta]$ correspond under the
+cotangent change of coordinates
+$\xi_i=\frac{\partial r}{\partial x_i}\rho+\frac{\partial v}{\partial x_i}\eta$, then in
+$\mathcal D_L$
+\begin{equation}\label{eq:centralH}
+  H^{[\ell]}\bigl(x_1^\ell,x_2^\ell,\partial_1^\ell,\partial_2^\ell\bigr)
+  =\sum_{a,b}c_{ab}^{\,\ell}\,\delta_r^{\,\ell a}\delta_v^{\,\ell b}
+  \qquad\text{if}\qquad H'=\sum_{a,b}c_{ab}\,\rho^a\eta^b,\ c_{ab}\in L .
+\end{equation}
+\end{lemma}
+\begin{proof}
+A derivation of $L$ over $k$ is determined by its values on $r$ and $v$, because
+$L=k(r,v)$. The bracket $[\delta_r,\delta_v]$ is a vector field killing $r$ and $v$, hence $0$.
+The $\ell$-th iterate $\delta_w^{[\ell]}$ of $\delta_w$ as a derivation is again a derivation
+(Leibniz formula in characteristic $\ell$); it kills $r$ and $v$, hence $\delta_w^{[\ell]}=0$
+on $L$. Therefore $[\delta_w^\ell,c]=(\ad\delta_w)^\ell(c)=\delta_w^{[\ell]}(c)=0$ for $c\in L$.
+The same holds for $\partial_i$, so $\partial_i^\ell$ commutes with $L$ and with every
+$\partial_j$. Let $\Delta$ be the difference of the two sides of the first identity in
+\eqref{eq:centralcoords}. The principal symbols of order $\ell$ of the two sides are
+$(\sum_i a_i\xi_i)^\ell$ and $\sum_ia_i^\ell\xi_i^\ell$ ($a_i=\partial x_i/\partial w$), which
+are equal in characteristic $\ell$; so $\Delta$ has order $<\ell$, and $\Delta$ commutes with
+$L$. Write $\Delta=\sum_\alpha d_\alpha\partial^\alpha$ ($d_\alpha\in L$, $|\alpha|<\ell$).
+Then $[\Delta,x_i]=\sum_\alpha\alpha_i d_\alpha\partial^{\alpha-e_i}=0$, and since
+$0\le\alpha_i<\ell$, $d_\alpha=0$ unless $\alpha=0$. So $\Delta=d_0\in L$, and $d_0=\Delta(1)=0$
+because both sides kill $1$. The second identity follows in the same way with the roles of
+$(x_1,x_2)$ and $(r,v)$ exchanged.
+
+For \eqref{eq:centralH}: the elements of $L$ and the $\partial_i^\ell$ commute with each other
+and with $L$, so $\Xi_i\mapsto\partial_i^\ell$ defines a ring homomorphism
+$L[\Xi_1,\Xi_2]\to\mathcal D_L$. In the commutative ring $L[\xi_1,\xi_2]$ we have
+$H(x,\xi)=H'(\rho,\eta)$ with $\rho,\eta$ the linear forms
+$\rho=\sum_i(\partial x_i/\partial r)\xi_i$, $\eta=\sum_i(\partial x_i/\partial v)\xi_i$.
+Applying the Frobenius endomorphism gives
+$H^{[\ell]}(x^\ell,\xi^\ell)=\sum c_{ab}^\ell\rho_\ell^{\,a}\eta_\ell^{\,b}$ with
+$\rho_\ell=\sum_i(\partial x_i/\partial r)^\ell\xi_i^\ell$, $\eta_\ell$ likewise; this is an
+identity in $L[\xi_1^\ell,\xi_2^\ell]$. Apply the homomorphism $\xi_i^\ell\mapsto\partial_i^\ell$
+and use \eqref{eq:centralcoords}.
 \end{proof}
-\emph{Status.} We have checked that \cite[Lemmas~6.6--6.8]{KBF} use only these properties. The
-identity \cite[(49)]{KBF} (central identities for rational coordinate vector fields) is stated in
-\cite{KBF} for Long's coordinates; we expect its analogue for $(r,v)$ to follow from the same
-generic argument, but we have not written it out. Proposition~\ref{prop:reduction}, and everything
-that depends on it, is therefore conditional on this analogue.
+
+\begin{proposition}[Reduction, after {\cite[Proposition~6.5]{KBF}}]\label{prop:reduction}
+Let $\Phi=(f,b',D,a)\colon\A^4\to\A^4$ be a polynomial map over $K$, the components being the
+images of $x_1,x_2,\partial_1,\partial_2$ in the sense of Proposition~\ref{prop:shadowlift}.
+Assume that $\Phi$ is symplectic (its components have the same Poisson brackets as the coordinates) and:
+\begin{enumerate}
+\item[(R1)] $f\in K[x_1,x_2]$ is non-constant (it depends on the positions only);
+\item[(R2)] there is $v\in K(x_1,x_2)$ with $K(x_1,x_2)=K(f,v)$; put $r=f$;
+\item[(R3)] $\{f,a\}=\{f,b'\}=0$.
+\end{enumerate}
+Let $\rho,\eta$ be the momenta dual to $(r,v)$. By (R3), $a=a'(r,v,\eta)$ and
+$b'=b''(r,v,\eta)$ with $a',b''\in K(r,v)[\eta]$. Let $\gamma\in K(r)$ and
+$n=\deg_\eta(a'+\gamma b'')$, $m=\deg_\eta b''$, and assume $n,m\ge1$.
+Suppose that $\Gamma_\Phi$ has a lift of multiplicity one (Definition~\ref{def:lift}), or that
+there is an endomorphism $u$ of $\operatorname{Mat}_N(A_2)$ such that
+$u_s\circ\iota_s=\iota_s\circ(\Phi_s^{(1)})^*$ on a Zariski-dense set of closed points $s$
+of the base of a model of $u$ (this is \cite[(2)]{KBF} with Long's map replaced by $\Phi$).
+Then there are a field $K_0$ of characteristic zero and $\widehat S,\widehat T\in K_0(v)[\partial_v]$,
+$K_0$ being the field of constants of $\partial_v$, with
+\[
+  [\widehat S,\widehat T]=1,\qquad \ord\widehat S=n,\qquad \ord\widehat T=m .
+\]
+\end{proposition}
+
+\begin{remark}\label{rem:reductionhyp}
+(1) That $\Phi$ is symplectic is used only through \cite[Proposition~3.8]{KBF}, where it is an assumption. (2) The shear $a'\mapsto a'+\gamma(r)b''$ is the one of Lemma~\ref{lem:fibre}
+($\gamma=k_1/(\lambda_0r)$, because $b'=\lambda_0b_c$); it only changes $\widehat S$ into $\widehat S+\gamma(r)\widehat T$.
+(3) For the maps of Section~\ref{sec:G2} and of $\cC_{k,d}$: $f=x_1(z_0+x_1x_2)$, $v=x_1$,
+$x_2=(r-z_0v)/v^2$; (R1)--(R3) hold, and the degrees are those of Lemma~\ref{lem:fibre}.
+\end{remark}
+
+\begin{lemma}\label{lem:Gnil}
+Let $\mathcal R\subset\mathcal D'$ be rings, $\mathcal D'$ flat over $\mathcal R$ on the right,
+$M$ an $(\mathcal R,\mathcal R)$-bimodule, $f\in\mathcal R$, and $G=R_{x}-L_f$ on $M$ for some
+$x\in\mathcal R$ (right multiplication by $x$ minus left multiplication by $f$). Extend $G$ to
+$\widetilde M=\mathcal D'\otimes_{\mathcal R}M$ by $G(b\otimes w)=b\otimes wx-fb\otimes w$.
+If $G$ is locally nilpotent on $M$ and $\ad_f$ is locally nilpotent on $\mathcal D'$, then $G$
+is locally nilpotent on $\widetilde M$.
+\end{lemma}
+\begin{proof}
+On $\mathcal D'\otimes_{\Z}M$ consider $\alpha(b\otimes w)=b\otimes Gw$ and
+$\beta(b\otimes w)=[b,f]\otimes w$. They are well defined there and commute, and
+$\alpha+\beta$ induces $G$ on the quotient $\widetilde M$ of $\mathcal D'\otimes_{\Z}M$, because
+$b\otimes Gw+[b,f]\otimes w=b\otimes wx-fb\otimes w$ in $\widetilde M$
+($\alpha$ and $\beta$ separately need not descend to $\widetilde M$). If $G^Nw=0$ and
+$\ad_f^{k+1}b=0$, the binomial formula gives $(\alpha+\beta)^{N+k}(b\otimes w)=0$, hence
+$G^{N+k}(b\otimes w)=0$ in $\widetilde M$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:reduction}]
+\emph{Step 0 (models and central identities).} Choose an integral finitely generated
+$\Z$-algebra $R\subset K$ over which $\Phi$, $v$, the inverse coordinate change
+$x_i=x_i(r,v)$, and a model $M_R$ of the lift (resp.\ a model of $u$) are defined, and let
+$\Sigma$ be the set of closed points of a dense open subset of $\Spec R$ at which
+$\Supp_p(M_s)=\Gamma_{\Phi,s}^{(1)}$ with normalized multiplicity one (resp.\ the Zariski-dense
+set of the hypothesis). Closed points of a non-empty open subset of $\Spec R$ are Zariski dense
+($R$ is a Jacobson ring) and have finite residue fields. Put $F=\Frac R$.
+
+In the lift case, \cite[Proposition~3.8]{KBF} (whose proof uses only the graph support, the
+multiplicity one and the bound $d\ge\deg\Phi$; we apply it to $\Phi$ in place of their $f$)
+gives, after localizing $R$, a model $M_R$ that is finitely presented as a left $A_2(R)$-module
+and whose generic fibre $M_F$ is projective of left rank one. In the matrix case the bimodule
+$M_R=eC_Ru(e)$, $C_R=\operatorname{Mat}_N(A_2(R))$, $e=e_{11}$, has the same properties by the
+argument of \cite[proof of Theorem~1.4(i)]{KBF}. In both cases, for $s\in\Sigma$ with residue
+characteristic $\ell$ and every $w\in M_s$,
+\begin{equation}\label{eq:Rcentral}
+  w\cdot x_1^\ell=f^{[\ell]}(X)\,w,\qquad w\cdot x_2^\ell=b'^{[\ell]}(X,\Xi)\,w,\qquad
+  w\cdot\partial_2^\ell=a^{[\ell]}(X,\Xi)\,w,
+\end{equation}
+$X_i=x_i^\ell$, $\Xi_i=\partial_i^\ell$: in the lift case because the central annihilator of
+$M_s$ is the ideal of $\Gamma_{\Phi,s}^{(1)}$ (equality of closed subschemes), in the matrix
+case by the hypothesis on $u$ (compare \cite[(40)]{KBF}).
+
+\emph{Step 1 ($G$ is locally nilpotent).} Let $G=R_{x_1}-L_f$ on $M_R$. Right and left actions
+commute and, by (R1), $f^\ell=f^{[\ell]}(X)$ in $A_2(k(s))$; so \eqref{eq:Rcentral} gives
+$G_s^\ell=R_{x_1^\ell}-L_{f^{[\ell]}(X)}=0$ on $M_s$ for $s\in\Sigma$. Under
+$A_2\otimes A_2^{\mathrm{op}}\cong A_4$, $G$ is multiplication by a regular function of
+$\A^4$. By \cite[Lemma~3.4]{KBF}, $G$ is locally nilpotent on $M_F$.
+
+\emph{Step 2 (localization).} By (R2), $F(x_1,x_2)=F(r,v)$; let
+$\mathcal D=F(r,v)\langle\partial_r,\partial_v\rangle=F(x)\langle\partial_1,\partial_2\rangle$
+(the Ore localization of $A_2(F)$ at $F[x]\setminus0$, flat on both sides), with
+$\partial_r=\delta_r$, $\partial_v=\delta_v$ the coordinate vector fields of $(r,v)$, and
+$\mathcal B=F(r,v)\langle\partial_v\rangle$. Put $\widetilde M=\mathcal D\otimes_{A_2(F)}M_F$:
+a finitely generated projective, hence torsion-free, left $\mathcal D$-module of rank one, with
+the right $A_2(F)$-action extended by $b\otimes w\mapsto b\otimes wa$. Since $\ad_f$ is
+locally nilpotent on $\mathcal D$ (it lowers the order), Lemma~\ref{lem:Gnil} shows that $G$
+is locally nilpotent on $\widetilde M$. As $\partial_v(r)=0$ and $\partial_r(r)=1$,
+\begin{equation}\label{eq:Gcomm}
+  [G,L_c]=0\ (c\in\mathcal B),\qquad [G,L_{\partial_r}]=1 .
+\end{equation}
+
+\emph{Step 3 (the kernel of $G$).} Let $N=\ker G\subset\widetilde M$. By
+\cite[Lemma~6.6]{KBF} applied to $t=-G$, $\partial=L_{\partial_r}$ (so $[t,\partial]=-1$),
+every $w\in\widetilde M$ has the unique finite expansion
+$w=\sum_j\partial_r^j\,\Pi(G^jw)/j!$ with $\Pi(G^jw)\in N$. Since $\mathcal D$ is free as a
+right $\mathcal B$-module on $1,\partial_r,\partial_r^2,\dots$, this means that
+$\mathcal D\otimes_{\mathcal B}N\to\widetilde M$ is an isomorphism; by \eqref{eq:Gcomm}, $N$ is
+a $\mathcal B$-submodule. The Taylor coefficients of finitely many $\mathcal D$-generators
+generate $N$ over $\mathcal B$; $N$ is torsion-free, and of rank one (pass to the division rings).
+As $\mathcal B$ has left and right division with remainder by the order, a finitely generated
+torsion-free $\mathcal B$-module of rank one is isomorphic to a left ideal, hence principal:
+$N=\mathcal Be$, and $\widetilde M=\mathcal De$ is free with basis $e$
+(\cite[Lemma~6.7]{KBF}, whose proof uses only Lemma~6.6 and \eqref{eq:Gcomm}).
+
+\emph{Step 4 (the scalar operators).} The right actions of $x_2,\partial_2$ commute with
+$G$ (they commute with the right action of $x_1$ and with all left actions), so they preserve
+$N$: $e\cdot\partial_2=\widehat Se$, $e\cdot x_2=\widehat Te$ with $\widehat S,\widehat T\in
+\mathcal B$. As left and right actions commute, $e\cdot(\partial_2x_2)=(\widehat Se)\cdot x_2=
+\widehat S\widehat Te$, so $[\widehat S,\widehat T]e=e\cdot[\partial_2,x_2]=e$ and
+$[\widehat S,\widehat T]=1$. In the same way $e\cdot\partial_2^j=\widehat S^je$ and
+$e\cdot x_2^j=\widehat T^je$.
+
+\emph{Step 5 (spreading out; \cite[Lemma~6.8]{KBF}).} Choose $0\ne h\in R[r,v]$ containing the
+denominators of $x_i(r,v)$, of $\partial w/\partial x_i$ and $\partial x_i/\partial w$
+($w\in\{r,v\}$), of the coefficients of $a',b'',\gamma$, of $\widehat S,\widehat T$, of the
+isomorphism $\mathcal D\to\widetilde M$, $c\mapsto ce$, and of its inverse, and also the leading
+coefficients of $a'+\gamma b''$, $b''$, $\widehat S+\gamma\widehat T$, $\widehat T$. Put
+$O=R[r,v,h^{-1}]$, $\mathcal D_O=O\langle\partial_r,\partial_v\rangle$,
+$\mathcal B_O=O\langle\partial_v\rangle$; then $x_i\mapsto x_i(r,v)$,
+$\partial_i\mapsto\sum_w(\partial w/\partial x_i)\partial_w$ is a ring homomorphism
+$A_2(R)\to\mathcal D_O$, and $M_O=\mathcal D_O\otimes_{A_2(R)}M_R$. By
+\cite[Lemma~3.3]{KBF}, after replacing $R$ by $R[\alpha^{-1}]$ for some $\alpha\ne0$ and
+inverting a non-zero coefficient of $h$ (so that $h_s\ne0$ for every $s$), the basis isomorphism,
+its inverse, $Ge=0$ and the identities of Step~4 hold over $O$, and also the identity
+$a=a'$, $b'=b''$ of the coordinate change, the commutative identities
+$x_i(r(x),v(x))=x_i$, $r(x(r,v))=r$, $v(x(r,v))=v$, and $\deg_\eta$, orders and leading
+coefficients are preserved in every fibre. For $s\in\Spec R$ write
+$\mathcal D_s=k(s)(r,v)\langle\partial_r,\partial_v\rangle$, $\mathcal B_s$,
+$\widetilde M_s=\mathcal D_s\otimes_{A_2(k(s))}M_s$; then $k(s)(x_1,x_2)=k(s)(r,v)$,
+$e_s$ is a free basis of $\widetilde M_s$ over $\mathcal D_s$, and
+$e_s\cdot\partial_2=\widehat S_se_s$, $e_s\cdot x_2=\widehat T_se_s$.
+
+\emph{Step 6 (central rewriting).} Let $\Sigma'$ be the set of $s\in\Sigma$ in the open set of
+Step~5 with residue characteristic $\ell\ge3$; it is Zariski dense, in particular non-empty.
+The central elements of $A_2(k(s))$ are central in its Ore localization $\mathcal D_s$, so
+\eqref{eq:Rcentral} extends to $\widetilde M_s$. By Lemma~\ref{lem:centralcoords} applied to
+$H=a$ and $H=b'$ (which do not involve $\rho$),
+\[
+  a^{[\ell]}(X,\Xi)=a'^{[\ell]}\bigl(r^\ell,v^\ell,\partial_v^\ell\bigr),\qquad
+  b'^{[\ell]}(X,\Xi)=b''^{[\ell]}\bigl(r^\ell,v^\ell,\partial_v^\ell\bigr)
+  \quad\text{in }\mathcal B_s\subset\mathcal D_s,
+\]
+where $u^{[\ell]}(r^\ell,v^\ell,\partial_v^\ell)=\sum_jc_j(r,v)^\ell\partial_v^{\ell j}$ for
+$u=\sum_jc_j\eta^j$. Hence, by Steps~4 and 5 and the freeness of $e_s$,
+\[
+  \widehat S_s^{\,\ell}=a'^{[\ell]}(r^\ell,v^\ell,\partial_v^\ell),\qquad
+  \widehat T_s^{\,\ell}=b''^{[\ell]}(r^\ell,v^\ell,\partial_v^\ell)\qquad\text{in }\mathcal B_s .
+\]
+Put $\widehat S'=\widehat S+\gamma(r)\widehat T$. Since $\gamma(r)$ commutes with $\mathcal B$
+and $[\widehat S,\gamma\widehat T]=\gamma$ is central in $\mathcal B$, all Lie words of length
+$\ell\ge3$ in $\widehat S_s,\gamma\widehat T_s$ vanish and Jacobson's formula gives
+$\widehat S_s'^{\,\ell}=\widehat S_s^{\,\ell}+\gamma^\ell\widehat T_s^{\,\ell}
+=(a'+\gamma b'')^{[\ell]}(r^\ell,v^\ell,\partial_v^\ell)$; also $[\widehat S',\widehat T]=1$.
+
+\emph{Step 7 (orders).} In the domain $\mathcal B_s$ orders add. The right sides above have
+orders $\ell n$ and $\ell m$ in $\partial_v$, because the leading coefficients of
+$a'+\gamma b''$ and $b''$ do not vanish in $k(s)(r,v)$ (Step~5). Hence
+$\ord\widehat S'_s=n$, $\ord\widehat T_s=m$, and, as the leading coefficients of
+$\widehat S',\widehat T$ do not vanish at $s$, $\ord\widehat S'=n$, $\ord\widehat T=m$.
+Take $K_0=F(r)$, the field of constants of $\partial_v$ on $F(r,v)$, and replace $\widehat S$ by
+$\widehat S'$.
+\end{proof}
+
+\emph{What is used from \cite{KBF}.} Lemma~3.3 (descent), Lemma~3.4 (generic detection),
+Proposition~3.8 (left finiteness and left rank one of a multiplicity-one lift), Lemma~6.6
+(finite Taylor expansion), and the argument of Lemmas~6.7 and 6.8, which we repeated. These
+are general statements. The formulas of \cite{KBF} specific to Long's map are
+\cite[(41), (42), (47)--(52)]{KBF}; the only one of them that needs an argument in the
+present setting is \cite[(49)]{KBF}, which is replaced here by Lemma~\ref{lem:centralcoords}. The
+hypothesis ``multiplicity one'' enters only through \cite[Proposition~3.8]{KBF} (rank one);
+the scheme structure of the support enters only through \eqref{eq:Rcentral}.
+The identity \eqref{eq:centralcoords} for $f=x_1(z_0+x_1x_2)$, $v=x_1$ was
+checked exactly in $\F_\ell(x)\langle\partial\rangle$ for $\ell=5,7,11,13$ and random $z_0$.
 
 \subsection{The theorem on coprime orders}
 \begin{theorem}\label{thm:T}
@@ -96,11 +288,11 @@ Let $K_0$ be a field of characteristic zero, $F$ the function field of a curve o
 nonzero $K_0$-derivation of $F$ with field of constants $K_0$, and $n,m\ge2$ coprime. Then there
 are no $P,Q\in F[D]$ of orders $n,m$ with $[P,Q]=\kappa\in K_0^\times$.
 \end{theorem}
-\emph{Status.} Steps (N) and (b) below are complete. Step (a) uses the standard theory of
-canonical solutions in sectors at an irregular singular point and their holomorphic dependence on
-parameters for isomonodromic families \cite{JMU,Sib,Bal}; for the twisted (ramified) formal type
-see \cite{BrSa,BY}; the case $n=2$ is treated in this way by Shimomura \cite{Sh1}. We cite this and
-do not reprove it; we have not matched it to precise theorem numbers in these references.
+\emph{Status.} Steps (N) and (b) are algebraic. Step (a) uses the existence, uniqueness and
+holomorphic dependence on a parameter of canonical solutions at an irregular singular point
+with distinct leading exponents, in the form of \cite[Corollary~3.24]{CGM} (together with
+\cite[Corollary~2.22]{CGM} for the error term and \cite[Corollary~3.11]{CGM} for a single value of the parameter); we check its hypotheses below
+and do not reprove it.
 
 \begin{proof}
 \emph{(N) Normalization.} Let $a,b$ be the leading coefficients of $P,Q$. The coefficient of
@@ -117,44 +309,101 @@ $n\,\delta(c_{1-n})=\kappa$. So $t:=nc_{1-n}/\kappa\in F$ satisfies $\delta(t)=1
 $F$ is finite over $K_0(t)$, and $\delta=d/dt$. Also $c_{-n}$ is constant (compare the
 coefficient of $R^{-1}$, using $[R,t]=1+O(\delta^{-2})$).
 
-\emph{(a) Rationality in $t$.} $F$ is finitely generated, so we may assume $K_0\subset\C$. Near a
-point $t_0$ where all coefficients are holomorphic, $P=W\partial^nW^{-1}$ with a dressing operator
-$W=1+O(\partial^{-1})$ ($\partial=d/dt$), unique up to right multiplication by constant
-coefficient series. Then $Q_0=W^{-1}QW$ satisfies $[\partial^n,Q_0]=\kappa$; as
-$[\partial^n,\frac\kappa nt\partial^{1-n}]=\kappa$, the difference commutes with $\partial^n$ and
-has constant coefficients:
+\emph{(a) Rationality in $t$.}
+\emph{(a0) Reduction to $\C$.} Only finitely many elements of $F$ occur (the coefficients of
+$P,Q$, the element $t$, and the coefficients of the minimal polynomials of the coefficients over
+$K_0(t)$). So there is a finitely generated field $k_1\subset K_0$ and a subfield
+$F_1\subset F$, finitely generated over $k_1$, $k_1$ algebraically closed in $F_1$, stable under
+$\delta=d/dt$, containing all coefficients (replace $k_1$ by its algebraic closure in $F_1$, a finite extension of $k_1$
+contained in the field of constants $K_0$); $F_1\otimes_{k_1}\C$ is then a domain whose fraction
+field $F_\C$ is the function field of a curve over $\C$ with $\delta$ extended, and it suffices
+to prove the claim for $F_\C$. We write $K_0=\C$, $\partial=d/dt$.
+
+\emph{(a1) Dressing.} Let $\Omega$ be an open disc in the $t$-plane on which all coefficients
+are holomorphic (singular points removed). There is $W=1+\sum_{k\ge1}w_k\partial^{-k}$ with
+$w_k$ holomorphic on $\Omega$ and $PW=W\partial^n$: comparing coefficients of
+$\partial^{n-k}$ gives $nw_k'=(\text{a polynomial in the }u_j,\ w_i\ (i<k)\text{ and their
+derivatives})$, which we integrate on $\Omega$. $W$ is unique up to right multiplication by a
+series with constant coefficients. Then $Q_0=W^{-1}QW$ satisfies $[\partial^n,Q_0]=\kappa$, so
+$Q_0-\frac\kappa n t\partial^{1-n}$ commutes with $\partial^n$ and has constant coefficients:
 \[
   W^{-1}QW=C(\partial)+\tfrac\kappa n\,t\,\partial^{1-n},\qquad C(\partial)=\sum_{j\le m}C_j\partial^j,
   \ C_j\in\C,\ C_m=1 .
 \]
-Put $\lambda=z^n$ and $\hat\psi=W\,e^{tz+\theta_0(z)}$ with $\kappa\,\partial_\lambda\theta_0=C(z)$. Then
-$(P-\lambda)\hat\psi=0$ and $\kappa\partial_\lambda\hat\psi=Q\hat\psi$, so $\hat\psi$ is a formal
-solution of the compatible system $(P-\lambda)\psi=0$, $\kappa\partial_\lambda\psi=Q\psi$; written as
-a first-order system in $t$ and $\lambda$ the $\lambda$-equation has polynomial coefficients in
-$\lambda$ and an irregular singularity at $\lambda=\infty$. After the pull-back $z^n=\lambda$ the
-exponents along the branches $z\mapsto\omega^az$ ($\omega=e^{2\pi i/n}$) differ at top order by
-a nonzero multiple of $z^{n+m}(\omega^{a(n+m)}-\omega^{b(n+m)})$, which is $\ne0$ for $a\ne b$
-because $\gcd(n,n+m)=1$. So the formal type is of one level, with pairwise distinct leading
-exponents, and it does not depend on $t$ (it is determined by the constants $C_j$).
+Put $\lambda=z^n$ and $\theta_0(z)=\frac n\kappa\int C(z)z^{n-1}dz
+=\theta_{\mathrm{pol}}(z)+\gamma_0\log z+\theta_-(z)$, where $\theta_{\mathrm{pol}}$ is a
+polynomial of degree $n+m$ with leading coefficient $\frac{n}{\kappa(n+m)}$, $\gamma_0=\frac n\kappa
+C_{-n}$, and $\theta_-\in z^{-1}\C[[z^{-1}]]$. Then $\hat\psi(z)=We^{tz+\theta_0(z)}$ satisfies
+$(P-\lambda)\hat\psi=0$ and $\kappa\partial_\lambda\hat\psi=Q\hat\psi$ formally.
 
-\emph{[Cited input.]} For such a family, the canonical solutions $\Psi_k(t,\lambda)$ in the
-sectors at $\lambda=\infty$ (asymptotic to $\hat\psi$) exist, are unique, are entire in $\lambda$
-after multiplication by an entire fundamental matrix, depend holomorphically on $t$ along paths
-avoiding the singularities of the coefficients, and the Stokes matrices are independent of $t$
-\cite{JMU,Sib,Bal,BrSa}.
+\emph{(a2) The linear system.} Let $\Phi=(\psi,\partial\psi,\dots,\partial^{n-1}\psi)^T$.
+The equation $(P-\lambda)\psi=0$ is $\partial_t\Phi=A(t,\lambda)\Phi$ ($A$ the companion matrix).
+Dividing $\partial^jQ$ on the right by $P-\lambda$, $\partial^jQ=U_j(P-\lambda)+\sum_{k<n}
+B_{jk}(t,\lambda)\partial^k$, defines $B$, polynomial in $\lambda$ and holomorphic in $t$; on
+solutions of $(P-\lambda)\psi=0$ the equation $\kappa\partial_\lambda\psi=Q\psi$ becomes
+$\kappa\partial_\lambda\Phi=B\Phi$. The formal matrix
+$\widehat\Phi(z,t)=\bigl(\partial^j\hat\psi(\omega^az)\bigr)_{j,a}$, $\omega=e^{2\pi i/n}$,
+$0\le a,j<n$ (we multiply the $a$-th column by the constant which turns $(\omega^az)^{\gamma_0}$ into $z^{\gamma_0}$), satisfies both equations, and
+\[
+  \widehat\Phi=\widehat H(z,t)\,z^{\gamma_0}e^{\mathcal Q(z,t)},\qquad
+  \widehat H=\operatorname{diag}(1,z,\dots,z^{n-1})\Bigl(V+\sum_{k\ge1}H_k(t)z^{-k}\Bigr),
+\]
+$V=(\omega^{aj})$ the Vandermonde matrix, $H_k$ holomorphic on $\Omega$, and
+$\mathcal Q=\operatorname{diag}_a\bigl(t\omega^az+\theta_{\mathrm{pol}}(\omega^az)\bigr)$.
+Since $\widehat\Phi$ is formally invertible and solves both equations, the compatibility
+(zero curvature) identity $\kappa\partial_\lambda A-\partial_tB+[A,B]=0$ holds.
 
-Let $\gamma$ be a loop in the $t$-plane based at $t_0$ avoiding the singular points, and $u^\gamma$
-the analytic continuation of the coefficients, giving $P^\gamma,Q^\gamma$ with the same $C_j$ and the
-same Stokes data. Then $\mathcal C=\Psi_k^\gamma\Psi_k^{-1}$ is independent of $k$, entire in
-$\lambda$, and by the asymptotics $\Psi_k=D(z)(V+O(z^{-1}))e^{\Theta}$ ($D=\operatorname{diag}(z^i)$,
-$V$ Vandermonde) its entries are $O(|\lambda|^{(n-2)/n})$; hence $\mathcal C$ is independent of
-$\lambda$. Its first row gives a differential operator $\widetilde A=\sum_j\mathcal C_{0j}(t)\partial^j$
-with $\widetilde A\psi=\psi^\gamma$ for all solutions and all $\lambda$, so $\widetilde AP=P^\gamma\widetilde A$
-and $\widetilde AQ=Q^\gamma\widetilde A$ (an operator of finite order killing $\ker(P-\lambda)$ for all
-$\lambda$ is zero; $\kappa\partial_\lambda$ commutes with $\widetilde A$). Then $\ker\widetilde A$ is a
-finite-dimensional space stable under $P$ and $Q$ with $[P,Q]=\kappa\ne0$; taking traces,
-$\ker\widetilde A=0$, so $\ord\widetilde A=0$, $\widetilde A=c(t)$. From $cPc^{-1}=P^\gamma$ and the
-absence of $\partial^{n-1}$-terms, $c'=0$; so $P^\gamma=P$, $Q^\gamma=Q$. Thus the coefficients have
+\emph{(a3) Canonical solutions (cited input).} Put $x=z^{n+m}$. The exponents
+$q_a=t\omega^az+\theta_{\mathrm{pol}}(\omega^az)$ are polynomials in $z=x^{1/(n+m)}$ with
+$t$-independent leading coefficients $\frac{n}{\kappa(n+m)}\omega^{a(n+m)}$, pairwise distinct
+because $\gcd(n,n+m)=1$; $t$ enters only through the coefficient of $z^1$. Gauging by the
+truncation $\widehat H^{(M)}z^{\gamma_0}$ of $\widehat Hz^{\gamma_0}$ at a large order $M$
+(invertible for $|z|$ large, uniformly for $t$ in a compact subset of $\Omega$) turns the
+$\lambda$-equation into $dY/dx=(\Lambda(x,t)+R(x,t))Y$ with
+$\Lambda=d\mathcal Q/dx$ of the form considered in \cite[\S3.1]{CGM}
+($\Lambda=\sum_k\Lambda^{(k)}x^{\sigma_k-1}$, $\sigma_k=(n+m-k)/(n+m)$, $0\le k<n+m$) and
+$R=O(x^{-2})$ uniformly on a smaller disc $\Omega'$, if $M\ge2(n+m)-1$. In \cite[\S3.5]{CGM} the parameter is the vector of
+all coefficients of $\Lambda$; here only one of them varies, and affinely in $t$, so one extends $R$ to be constant in the
+other directions, or applies the parametric theorem \cite[Theorem~2.21]{CGM} directly with parameter $t$. The hypotheses of the parametric case
+\cite[\S3.5]{CGM} hold on $\Omega'$: (a) $\Omega'$ is bounded; (b) the leading differences
+$\lambda_{ij}$ are non-zero constants; (c) the $\sigma_k$ do not depend on $t$; (d) $R$ is
+uniformly $O(x^{-2})$; (e) the Stokes rays do not depend on $t$; and $\Lambda$ is generic (the
+leading coefficients are distinct). By \cite[Corollary~3.24]{CGM}, for each $\nu$ there is a
+unique fundamental solution $Y_\nu$, holomorphic on $S_\nu\times\Omega'$, with
+$Y_\nu=(I+o(1))e^{\mathcal Q}$ uniformly in $t$; by \cite[Corollary~3.11]{CGM} it is also the
+unique such solution for each fixed $t$. Put $\Phi_\nu=\widehat H^{(M)}z^{\gamma_0}Y_\nu$.
+By uniqueness for fixed $t$, the $\Phi_\nu$ defined on overlapping discs agree; so $\Phi_\nu$
+continues analytically in $t$ along every path avoiding the singular points, keeping its
+asymptotics locally uniformly in $t$. Each $\Phi_\nu$ extends to an entire function of
+$\lambda$ (the $\lambda$-system has polynomial coefficients).
+
+\emph{(a4) Constancy of the Stokes matrices.} By the zero-curvature identity,
+$Z=\partial_t\Phi_\nu-A\Phi_\nu$ solves the $\lambda$-equation, so $Z=\Phi_\nu N(t)$ with $N$
+independent of $\lambda$. Write $Y_\nu=G_\nu e^{\mathcal Q}$. Since $R=O(x^{-2})$ uniformly,
+\cite[Corollary~2.22]{CGM} gives $G_\nu=I+O(x^{-1})$ on closed subsectors, uniformly in $t$, and by the
+Cauchy estimates $\partial_tG_\nu=O(x^{-1})$. As $\partial_t\mathcal Q=\operatorname{diag}(\omega^az)$ is $O(z)$ and
+$x=z^{n+m}$, the commutator $[G_\nu,\partial_t\mathcal Q]$ is $O(z^{1-n-m})=o(1)$. Since
+$\widehat\Phi$ solves the $t$-equation formally, for a large truncation order
+$N(t)=e^{-\mathcal Q}\,\epsilon\,e^{\mathcal Q}$ with $\epsilon=o(1)$ on every closed subsector
+of $S_\nu$. The sector $S_\nu$ has opening $>\pi$ in $x$, so for $i\ne j$ it contains
+directions where $\Re(q_j-q_i)\to-\infty$; hence $N_{ij}=0$, and $N_{ii}=\lim\epsilon_{ii}=0$.
+So $\partial_t\Phi_\nu=A\Phi_\nu$, and the Stokes matrices $\Phi_\nu^{-1}\Phi_{\nu+1}$ are
+independent of $t$.
+
+\emph{(a5) Trivial monodromy.} Let $\gamma$ be a loop based at $t_0$ avoiding the singular
+points, and $P^\gamma,Q^\gamma$ the continuations of $P,Q$. Their dressing $W^\gamma$ (the
+continuation of $W$) gives the same $C(\partial)$, so the same $\gamma_0$, $\mathcal Q$ and the
+same sectors; the continuations $\Phi_\nu^\gamma$ are the canonical solutions of the continued
+system, with the same Stokes matrices by (a4). Hence
+$\mathcal C=\Phi_\nu^\gamma\Phi_\nu^{-1}$ does not depend on $\nu$; it is entire in $\lambda$
+($\det\Phi_\nu$ does not vanish), and on each closed subsector
+$\mathcal C=\operatorname{diag}(z^i)(V+O(z^{-1}))(V+O(z^{-1}))^{-1}\operatorname{diag}(z^{-i})$,
+whose entries are $O(|z|^{n-2})=O(|\lambda|^{(n-2)/n})$. By Liouville, $\mathcal C$ is
+independent of $\lambda$.
+The entry $\mathcal C_{0j}$ is $z^{-j}(\delta_{0j}+O(z^{-1}))$, so the first row of the constant
+matrix $\mathcal C$ is $(1,0,\dots,0)$. Hence $\psi^\gamma=\psi$ for the solutions given by all
+$\Phi_\nu$ and all $\lambda$. So $P-P^\gamma$ and $Q-Q^\gamma$ kill $\ker(P-\lambda)$ for every
+$\lambda$, and are zero. Thus the coefficients have
 trivial monodromy around every point; being algebraic functions of $t$, they lie in $\C(t)$.
 
 \emph{(b) No pair with coefficients in $\C((1/t))$.} Give $t^i\xi^j$ the weight $i+\sigma j$,
@@ -202,9 +451,9 @@ $\operatorname{Mat}_r(A_2)$ satisfying \cite[(2)]{KBF} for $\Phi$. In particular
 every $\Phi\in\cC_{k,1}$, $k\ge3$ (orders $(k,k-1)$; we have not shown that $\cC_{k,1}\ne\emptyset$).
 \end{corollary}
 \begin{proof}
-Proposition~\ref{prop:reduction}, Lemma~\ref{lem:fibre} and Theorem~\ref{thm:T} (applied with
-$F=K_0(v)$, $D=\partial_v$).
+If there were such a lift or such an endomorphism, Proposition~\ref{prop:reduction} (with Remark~\ref{rem:reductionhyp}(3) and
+Lemma~\ref{lem:fibre} for $\Phi\in\cC_{k,1}$) would give operators in $K_0(v)[\partial_v]$ of orders $n,m$ and
+commutator $1$, contrary to Theorem~\ref{thm:T} with $F=K_0(v)$, $D=\partial_v$.
 \end{proof}
-The status of Corollary~\ref{cor:nolift} is that of its ingredients: Theorem~\ref{thm:T} with the
-cited analytic input, and Proposition~\ref{prop:reduction}, which is conditional on the analogue
-of \cite[(49)]{KBF}.
+The proof of Corollary~\ref{cor:nolift} uses published theorems on canonical solutions with holomorphic
+dependence on parameters \cite[Corollaries~2.22, 3.11 and 3.24]{CGM}, and the general lemmas of \cite{KBF} listed above.

@@ -1,0 +1,91 @@
+\subsection{Descent to the ground field}\label{sec:descent}
+Let now $K$ be any field of characteristic zero. We determine when two North elements over $K$ are
+equivalent over $K$ itself. Write $K^*$ for the field of the shadow. The \emph{geometric triple} of a North element over $K$ is the
+triple \eqref{eq:Ninvariant}. For $a\in K^\times$ let $[a]_j$ be its class in $K^\times/(K^\times)^j$.
+\begin{lemma}\label{n:lem:reflect}
+Let $\psi$ be an automorphism of $A_2(K)$ and take its shadow over a
+common ring of definition as above. If the pullback of $x_i$ on
+the shadow is $a x_i$ with $a\in(K^*)^\times$, then
+$\psi(x_i)=a_0 x_i$ with $a_0\in K^\times$ and $a=\iota'(a_0)$.
+\end{lemma}
+\begin{proof}
+Put $u=\psi(x_i)$ and let $L$ be its Bernstein degree. On a dense
+open set of reductions this degree is unchanged, since one nonzero
+leading coefficient stays nonzero. In characteristic $l$ the degree of
+$u^l$ in the Weyl generators is $lL$ by multiplicativity of the
+top symbol. It is central, so in the central generators its total
+degree is $L$. This remains true in the ultraproduct: there are
+only finitely many monomials of degree $L$. Thus $L=1$.
+Write $u$ as an affine linear combination of the four generators.
+In odd characteristic its $l$-th power is the sum of the $l$-th
+powers of the terms, as their commutators are scalars (the mixed
+terms in Jacobson's formula vanish). Hence its shadow coordinate
+is the same affine linear combination with each coefficient mapped
+by $\iota'$. The assertion follows from injectivity.
+\end{proof}
+
+
+\begin{theorem}\label{n:th:ordinary}
+For North elements over $K$, the geometric triple together
+with the cube class $[\lambda_0 z_0\delta^2]_3$ is a complete
+invariant for two-sided equivalence over $K$.
+\end{theorem}
+\begin{proof}
+For sufficiency put $\mu=\hat z_0/z_0$, $r=\hat\delta/\delta$.
+Equality of the triples gives
+\[
+ \hat g(r^2s)=\mu r g(s),\qquad
+ \hat w_0=r w_0,\qquad \hat v=rv,\qquad \hat s_1=r^2s_1/\mu .
+\]
+By equality of cube classes there is $\ell\in K^\times$ with
+$\ell^3=\mu r^2\hat\lambda_0/\lambda_0$.
+Now use the explicit diagonal change of Section~\ref{sec:moduli}:
+the hatted ambient positions go to $(\ell x_1/\mu,\mu^2 x_2/\ell)$
+with reciprocal changes on derivatives. This realizes the prescribed
+data with $\hat\vartheta(\mu Z)=r^2\vartheta(Z)$ and
+$\hat\lambda_0=\ell^3\lambda_0/(\mu r^2)$. The endpoint conditions
+determine $\hat p_0,\hat q_0,\hat k_1$ as there.
+The polynomial gauge for any remaining change of $\hat\vartheta$
+and the final shear in the first derivative are defined over $K$:
+the gauge is given by polynomial integration over $K$, and the
+difference of the first derivatives lies in $K[f]$ by the
+centralizer argument in Section~\ref{sec:moduli}. No further root extraction is used.
+
+For necessity the geometric triples agree by Theorem~\ref{thm:moduli}. Work with the
+original data, without choosing cube roots. In the relation $\hat\Phi\circ C=A\circ\Phi$ of
+Section~\ref{sec:moduli} keep $C$, the shadow of $\alpha^{-1}$, unchanged. The possible shears in the
+North shadow formula act only on the target and can be absorbed in
+$A$. Lemma~\ref{lem:Nboundary} applies
+before normalization, as do the unit groups of the two components $D=\{x_1=0\}$, $D'=\{Z=0\}$ of $f=0$. Thus
+\[
+ \hat f\circ C=\ell f,\quad \hat Z\circ C=\mu Z,\quad
+ \hat x_1\circ C=(\ell/\mu)x_1,\quad
+ \hat x_2\circ C=(\mu^2/\ell)x_2 .
+\]
+The second equality follows by evaluating on $D$.
+Again $\ell$ descends by Lemma~\ref{n:lem:reflect}, since $\mu$ is
+already in the embedded coefficient field.
+
+The symbol $\hat\nu$ of $\hat V$ pulls back to
+$(\ell/\mu)\nu$ plus a function of positions by symplecticity.
+Consequently the linear coefficient in the transformation of
+$\xi=\vartheta(Z)-f^2\nu/\lambda_0$ is
+\[
+ b=\frac{\ell^3\lambda_0}{\mu\hat\lambda_0}.
+\]
+The quotient identity is now
+$\gamma_0\pi_g(z,\xi)=\pi_{\hat g}(\mu z,b\xi+B(z))$ for a plane
+automorphism $\gamma_0$: the affine changes on the output quotient
+are invertible on the generic fibre. The same pole and embedding
+argument as in the proof of Theorem~\ref{thm:moduli} makes $B$ constant in $z$. At infinity the
+second component of $\gamma_0$ is $\mu q$ and the first is $bp+B$.
+Thus $\hat g(bs+B)^2=\mu^2 b g(s)^2$. As before $B$ is a root of
+$\hat g$, hence constant over the base, and restriction to $D'$
+forces $B=0$. Writing $\hat g(bs)=\mu r' g(s)$ gives $(r')^2=b$.
+The polynomial $w=g(\xi)/Z$ restricts to $w_0,v$ on $D',D$,
+respectively. Its hatted analogue pulls back to $r'w$, so
+$r'=\hat\delta/\delta=r$. It follows that
+$\ell^3=\mu r^2\hat\lambda_0/\lambda_0$ in the embedded field,
+and hence over $K$. This proves the cube class assertion.
+\end{proof}
+

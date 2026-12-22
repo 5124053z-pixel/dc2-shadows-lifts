@@ -17,8 +17,8 @@ North, $\cC_{2,d}$, $d\ge2$ & $(2d,d(2d-1))$ & $1$ & yes &
 \ref{thm:G2}, \ref{cor:northlift}\\
 South (C1), data over a number field & --- & --- & yes & Cor.~\ref{cor:southlift}\\
 Long, $(k,d)=(3,1)$ & $(3,2)$ & $2$ & no & \cite[Thm.~1.4(i)]{KBF}\\
-$\cC_{k,1}$, $k\ge3$ & $(k,k-1)$ & $k-1$ & no (conditional) & Cor.~\ref{cor:nolift}\\
-$\cC_{3,2}$ & $(6,10)$ & $2$ & conjecturally no (outline) & Conj.~\ref{thm:32}\\
+$\cC_{k,1}$, $k\ge3$ & $(k,k-1)$ & $k-1$ & no & Cor.~\ref{cor:nolift}\\
+$\cC_{3,2}$ & $(6,10)$ & $2$ & conjecturally no & Conj.~\ref{thm:32}\\
 $\cC_{k,d}$, $k\ge3$, $d\ge2$ & $(kd,d(kd-1))$ & $k-1$ & conjecturally no & Section~\ref{sec:d2}
 \end{tabular}
 \end{center}
@@ -32,124 +32,41 @@ branch), they are on the one-leaf side, in accordance with Corollary~\ref{cor:so
 The direction ``$k=2\Rightarrow$ lift'' is Corollary~\ref{cor:northlift}; Theorem~\ref{thm:G2}
 shows that no further condition is needed on the quantum side. The direction ``$k\ge3\Rightarrow$ no lift'' is Corollary~\ref{cor:nolift}
 for $d=1$ (with its status, and possibly vacuously, as non-emptiness of $\cC_{k,1}$ is not shown
-here); for $(k,d)=(3,2)$ we only outline an argument (Conjecture~\ref{thm:32}), and it is open for
-the other $(k,d)$ with $d\ge2$.
+here); it is open for $d\ge2$.
 
 \section{The case \texorpdfstring{$d\ge2$}{d >= 2}}\label{sec:d2}
 
 For $d\ge2$ the reduced orders $(kd,d(kd-1))$ have $\gcd=d$, and Theorem~\ref{thm:T} does not
-apply: both (a) and (b) of its proof fail. The coefficients of the reduced pair live on the
-curve $x=Z^{1/d}$, and $t\propto x^{d+1}$ after the normalization (N).
-
-\subsection{The case \texorpdfstring{$(k,d)=(3,2)$}{(k,d)=(3,2)}: an outline}
-We state the expected result for $(3,2)$ and outline an argument for it. The outline depends on
-the premises (P1)--(P5) below and on computations that are not reproduced in this paper (the Galois
-equivariance of step~1, the inequality $c_q\le0$ of step~2, the variance lemma and the value
-$\gamma=3/4$ of step~3, and the Gr\"obner basis computation of step~4). It is not a proof, and we
-do not claim the statement as a theorem.
+apply: both (a) and (b) of its proof fail. For $(k,d)=(3,2)$ the reduced orders are $(6,10)$.
 
 \begin{conjecture}\label{thm:32}
 Let $\Phi\in\cC_{3,2}$. Then $\Gamma_\Phi$ has no lift of multiplicity one in the sense of
-Definition~\ref{def:lift} (equality of $p$-supports for \emph{all} closed points of a dense open
-set).
+Definition~\ref{def:lift}.
 \end{conjecture}
-By Proposition~\ref{prop:reduction} (after reduction to finitely generated models), it would
-suffice to show that there is no pair $\widehat S,\widehat T\in K_0(v)[\partial_v]$ of orders
-$(6,10)$ (after the shear of Lemma~\ref{lem:fibre}) with $[\widehat S,\widehat T]=\kappa\ne0$ whose
-$\ell$-th powers are, for almost all $\ell$, the Frobenius twists of the reduced classical pair of
-$\Phi$.
-
-\begin{enumerate}
-\item[(P1)] \emph{Analytic input.} For the pulled-back equation in $z=\lambda^{1/n}$ (irregular at
-$z=\infty$, several levels), considered as a family in the parameter $t$ near a circle around a
-point $t_0\ne0$ on which the orders and leading coefficients of the differences of the exponential
-factors are constant, there are actual solutions in sectors of opening $>\pi$, asymptotic to the
-formal solution, unique, and holomorphic in $t$. This is standard in the unramified one-level case
-used in Theorem~\ref{thm:T}; in the present parametric multi-level case it is \emph{not} covered by
-the main theorem of Cotti--Guzzetti--Masoero \cite{CGM}, whose \S4.4 excludes it. The intended
-reference is the combination of Sch\"afke \cite{Sch01} (formal solutions holomorphic in the
-parameter under ``well behaviour'', which holds here) with \cite[Theorem~2.21]{CGM} applied to the
-truncated system; the uniformity of the Levinson-type condition on maximal sectors has not been
-checked. (The topological side, local constancy of Stokes data in good families, is in
-\cite{Sab,Boa}; it does not give the analytic uniqueness and holomorphy needed here.)
-\item[(P2)] \emph{Band shape.} The shape of the local band at $Z=0$ (Euler degrees and $\theta$-degree
-bounds of the components, and the leading terms $P_{\rm top}=z^{-1}(\theta+\alpha)$,
-$Q_{\rm top}=\varepsilon z$) follows from the Newton polygon of the shadow. This step has not been
-re-examined independently.
-\item[(P3)] \emph{Edge at infinity.} The edge of the Newton polygon at $t=\infty$ is the edge
-$(\Delta^6,x\Delta)$ of the shadow (argument by a weight grading in which the associated graded
-ring is commutative; written only in outline).
-\item[(P4)] \emph{Rational exponents at $t=0$.} The local exponents at $t=0$ are rational. This
-uses the strong form of Definition~\ref{def:lift} (all closed points of a dense open set), and
-does not follow from the reduction of Proposition~\ref{prop:reduction} for a Zariski-dense set of
-primes alone. It is needed because the variance lemma in step~(3) below uses that the exponents
-are real.
-\item[(P5)] \emph{The reduction.} Proposition~\ref{prop:reduction} for $\cC_{3,2}$, including the
-analogue of \cite[(49)]{KBF} for the coordinates $(r,v)$ (the central expression of
-$\partial^\ell$), which is not written out.
-\end{enumerate}
-
-\emph{Outline of the argument.} By Proposition~\ref{prop:reduction} it suffices to exclude pairs of
-orders $(6,10)$ over $K_0(x)$ with the reduced classical data.
-\begin{enumerate}
-\item \emph{Equivariance.} The Galois automorphism $x\mapsto\zeta_dx$ forces $c_j=0$ for
-$d\nmid j$ and $t=\frac{d}{d+1}x^{d+1}$ exactly (no constant term). Consequently, away from $t=0$
-the exponent differences inside a group of branches are exactly $t(\omega^a-\omega^b)z$, and the
-formal type is good for $t\ne0$. (By hand.)
-\item \emph{No moving poles.} At points $Z_0\ne0$ the local monodromy of $P-\lambda$ is trivial
-(the argument of Theorem~\ref{thm:T}(a) on a small circle, with the input (P1)); the coupled
-solution has monodromy independent of $\lambda$, so it suffices to show that it is trivial in one
-sector for $|\lambda|$ large. Hence the local residues satisfy $c_q\le0$, with equality only at
-regular points.
-\item \emph{Residue identity.} With the value $\gamma=[t^{-2}]u_{4}=3/4$ at infinity, the residue
-theorem for $t\,u_{n-2}\,dt$ and a ``variance lemma'' for the exponents at $Z=0$ (from
-$(x^m-1)A=(x^n-1)B$ for the exponent generating functions; this uses (P4)) force: no moving poles,
-and the base at $Z=0$ is $f=(\theta-r)^2$ (all exponents of multiplicity $d$ in one arithmetic
-progression). The value $3/4$ was obtained by an exact symbolic computation for the $(6,10)$
-branch with the parity constraint of step~(1), with the free lower times as indeterminates: it is a
-polynomial identity in these parameters, not a numerical sample. The edge at infinity used here is
-(P3).
-\item \emph{Band computation at $Z=0$.} For that base the local recursion of $[P,Q]=\kappa$ is
-inconsistent at stage $8=N$; verified in characteristic zero (Singular, Gr\"obner basis $\{1\}$ over
-$\Q$). This uses the band shape (P2). For other bases, $13$ cases were checked modulo a large prime
-(some at two primes, one in characteristic zero), all inconsistent; by step~(3) these bases do not
-occur.
-\end{enumerate}
-
-\subsection{General \texorpdfstring{$k\ge3$, $d\ge2$}{k >= 3, d >= 2}}
-Assuming (A) scalar local monodromy at moving poles and (B) the
-formula $\gamma=n(n-1)(m-1)/(24(n+m-1))$, the residue identity
-$\sum_{\text{moving}}c_q=\frac n2\bigl[(d+1)\mathrm{Var}_0-\frac{d^2(d+1-k)}{12}\bigr]$ gives:
-for $k\ge d+2$ no pair exists; for $k=d+1$ the base is forced to be $(\theta-r)^2$; for $k\le d$
-the number of moving poles is bounded. The identity was checked on the North $(4,6)$ pair, which
-exists (as it must, $k=2$). Step~(2) above removes (A) in general, modulo (P1); (B) is checked only for
-$(6,10)$, and the band computation for the forced base is done only for $(3,2)$. A lemma excluding
-resonant bases of the Airy class with $q\ge1$ by stage $N+2$ is missing for general $(k,d)$. The
-general case $k\ge3$, $d\ge2$ is open.
+Version 1 of this paper contains an outline of an argument for this conjecture. It depends on four
+premises which are not proved: a parametric version of the analytic input of Theorem~\ref{thm:T} for
+irregular singular points with several levels, the shape of the local Newton polygons at $Z=0$ and
+at infinity, and the rationality of the exponents at $t=0$. (A fifth premise of version 1, the reduction, is now
+Proposition~\ref{prop:reduction}.) We do not repeat it, and we do not use the conjecture. For
+$k\ge3$, $d\ge2$ in general the question is open.
 
 \section{Open questions}\label{sec:open}
 We collect the questions left open in this paper. Statements marked as conjectures or hypotheses
 above are not used as facts anywhere else.
 \begin{enumerate}
 \item \emph{The leaf criterion.} Conjecture~\ref{conj:leaf}; in particular the case $(k,d)=(3,2)$
-(Conjecture~\ref{thm:32}), for which we have only an outline under the premises (P1)--(P5), and the
+(Conjecture~\ref{thm:32}) and the
 general case $k\ge3$, $d\ge2$ (Section~\ref{sec:d2}).
 \item \emph{Non-emptiness.} Is $\cC_{k,d}\ne\emptyset$ for $k\ge3$? Without examples, the
 statements about these families may be vacuous.
-\item \emph{The reduction.} Proposition~\ref{prop:reduction} is given as an outline following
-\cite[\S6.2--6.3]{KBF}. Write out its proof for the coordinates $(r,v)$, including the analogue of
-\cite[(49)]{KBF}; together with the cited analytic input of Theorem~\ref{thm:T}, this would make
-Corollary~\ref{cor:nolift} and Theorem~F unconditional.
-\item \emph{Moduli of North elements.} The North elements with $g'(0)=0$ and those with degenerate
-data (Remark~\ref{rem:gprime0}); Hypothesis~\ref{hyp:Dprime2} for all North elements of degree $2$
-(checked only for $t=0$); the relation $\hat z_0=\mu z_0$, which would make $J(t)$ an invariant;
-the case $d\ge3$ with multiple roots of $g$; equivalence over $\Q$.
-\item \emph{Moduli of South elements.} An analogue of Theorem~\ref{thm:moduli} for South elements.
-\item \emph{Other known endomorphisms.} Are Kiselev's families of index $4$ \cite{Ki3} compositions
-of North elements with automorphisms? Is Petkov's endomorphism \cite{Pe} a South element (its
+\item \emph{Other known endomorphisms.} Is $\Psi_\lambda$ \cite{Ki3} for the remaining $\lambda$, for example $1+r^3$, $1+r^4$ or
+$(1+r^3)^4$, a composition of the elements considered here? Is Petkov's endomorphism \cite{Pe} a South element (its
 classical part agrees with a South classical map, \cite{M4})?
-\item \emph{Classification.} Is every endomorphism of $A_2$ that is not an automorphism a
-composition of automorphisms and North and South elements? By Theorem~B a positive answer would
-imply $JC_2$ (Remark~\ref{rem:classification}). We do not know whether the two families suffice;
-if not, the question is which further families are needed.
+\item \emph{A common construction.} North elements, cyclic lifts and the endomorphisms $\Psi_\lambda$ all come from an Airy
+pair. Is there one construction which contains them, for all $d$, $k$ and $\lambda$?
+\item \emph{The boundary.} For all endomorphisms of $A_2$ considered here that are not automorphisms, the
+non-proper value set of a shadow has a component isomorphic to $\A^3$. If this holds for every
+endomorphism of $A_2$ that is not an automorphism, then $JC_2$ is true, by Theorem~\ref{thm:K}. We have
+no evidence beyond the known examples.
+\item \emph{Products.} When are two compositions of such elements equivalent?
 \end{enumerate}

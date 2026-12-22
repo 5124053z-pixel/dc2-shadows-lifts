@@ -16,6 +16,8 @@
 \newtheorem*{theoremD}{Theorem D}
 \newtheorem*{theoremE}{Theorem E}
 \newtheorem*{theoremF}{Theorem F}
+\newtheorem*{theoremG}{Theorem G}
+\newtheorem*{theoremH}{Theorem H}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
@@ -42,20 +44,24 @@
 \newcommand{\tw}[1]{#1^{(p)}}
 % base change along iota'
 \newcommand{\ip}[1]{#1^{\iota'}}
-\newcommand{\TODO}[1]{\textbf{[TODO: #1]}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\DivRing}{\mathbb D}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Span}{\operatorname{span}}
 
-\title[Structure of the known counterexamples to $DC_2$]{Structure of the known counterexamples
+\title[Structure of counterexamples to $DC_2$]{Structure of counterexamples
 to the Dixmier conjecture for $A_2$:\\ shadows, graph lifts and moduli}
 \author{Akihiro Maeda}
-\date{21 December 2026}
+\date{Version 2, 23 December 2026}
 
 \begin{document}
 
 \begin{abstract}
-Two families of non-surjective endomorphisms of the second Weyl algebra $A_2$ over a field of
-characteristic zero are known in explicit form: the ``North'' family built from pairs of
+We study two families of non-surjective endomorphisms of the second Weyl algebra $A_2$ over a field of
+characteristic zero that are given in explicit form: the ``North'' family built from pairs of
 differential operators of Airy type (containing Kiselev's endomorphism) and the ``South'' family
-built from rational Legendrian curves. We study them through their shadows, the maps induced on
+built from rational Legendrian curves. The main tool is their shadows, the maps induced on
 the centre after reduction modulo primes. (1) We compute the $p$-th powers of the generating
 operators: for North elements all four components of the shadow are the Frobenius twists of the
 classical components, in a fixed normalization; for South elements the same holds for data over a
@@ -65,20 +71,15 @@ not a composition of automorphisms and North and South elements; the proof uses 
 value set of the shadow. (3) Within the North family, a classical map with constant Poisson
 brackets exists if and only if the endomorphism exists, with the same data. (4) In the sense of
 Kanel-Belov and Fedorov, the graphs of the classical North maps and of the classical South maps
-with data over a number field have multiplicity-one lifts. (5) North elements of degree $d$ with
-$g'(0)\ne0$ and non-degenerate data are, up to composition with automorphisms on both sides, parametrized by a rational
-variety of dimension $d-1$; for $d\ge3$ and $g$ with simple roots the parametrization is
-finite-to-one on a dense open set, and for $d=2$ we give an invariant that separates the three
-known examples of degree $2$ (the case $d=2$ uses one hypothesis, checked for one of the three). (6) If the
-reduced fibre pair of a map with a position-only component (and the bracket conditions stated in
-the text) has coprime orders $n,m\ge2$, the graph
-has no multiplicity-one lift, extending the $(2,3)$ case of Kanel-Belov--Fedorov; this assumes
-standard results on isomonodromic deformations and the analogue of one identity of
-Kanel-Belov--Fedorov, which we have not written out. We conjecture that, within a family of fold
-maps containing the classical North maps and built on the same fold pairs as Long's map, a lift
-exists exactly when the map is built on one leaf, and outline an argument for the case $(3,2)$
-under explicitly stated premises. The proofs are written by hand except where stated; the
-conditional points are listed in the introduction. Nothing is formalized.
+with data over a number field have multiplicity-one lifts. (5) We classify North elements and South elements up to composition with
+automorphisms on both sides, over every field of characteristic zero. North elements of degree $d\ge2$ are parametrized
+over an algebraically closed field by a smooth irreducible rational variety of dimension $d-1$.
+(6) We construct for every $k\ge2$ an endomorphism of index $6k$ over $\Q$ which is not a
+composition of automorphisms, North elements and South elements, and not a composition of two
+endomorphisms that are not automorphisms; we classify this third family, and (2) remains true with it and, if formulas from an unrefereed manuscript of Kiselev are used, with his family of index $4$. (7) Let $\Phi$ be a symplectic polynomial map of $\A^4$ with a component $f$ depending on the
+positions only, such that $K(x_1,x_2)=K(f,v)$ for some $v$, and which Poisson-commutes with two of the other components. If
+the reduced fibre pair has coprime orders $n,m\ge2$, the graph has no multiplicity-one lift, extending the $(2,3)$ case of Kanel-Belov--Fedorov. This part uses published theorems of Cotti, Guzzetti and Masoero and general
+lemmas of Kanel-Belov and Fedorov. Nothing is formalized.
 \end{abstract}
 
 \maketitle
@@ -96,6 +97,10 @@ conditional points are listed in the introduction. Nothing is formalized.
 \input{l_g2}
 \input{s_lifts}
 \input{l_moduli}
+\input{s_southclass}
+\input{c_cyclic}
+\input{c_class}
+\input{m_moving}
 \input{l_coprime}
 \input{l_conj}
 
@@ -106,6 +111,10 @@ conditional points are listed in the introduction. Nothing is formalized.
 
 \bibitem{AEH} S.~S.~Abhyankar, P.~Eakin, W.~Heinzer, \emph{On the uniqueness of the coefficient
 ring in a polynomial ring}, J. Algebra \textbf{23} (1972), 310--342.
+
+\bibitem{An} Annie, \emph{Power-weighted lifts: explicit higher-weight noninjective Keller maps in three
+variables}, Technical Report III, AGNT Labs, 21 July 2026,
+\url{https://agnt.gg/whitepapers/power-weighted-lifts-higher-weight-keller-maps}.
 
 \bibitem{AM} S.~S.~Abhyankar, T.~T.~Moh, \emph{Embeddings of the line in the plane}, J. Reine
 Angew. Math. \textbf{276} (1975), 148--166.
@@ -139,7 +148,8 @@ singularities of parahoric formal type}, arXiv:1010.2292.
 
 \bibitem{CGM} G.~Cotti, D.~Guzzetti, D.~Masoero, \emph{Asymptotic solutions for linear ODEs with
 not-necessarily meromorphic coefficients: a Levinson type theorem on complex domains, and
-applications}, J. Differential Equations \textbf{428} (2025), 1--58; arXiv:2310.19739.
+applications}, J. Differential Equations \textbf{428} (2025), 1--58; arXiv:2310.19739v2
+(numbering as in arXiv v2).
 
 \bibitem{Ch99} Nguyen Van Chau, \emph{Non-zero constant Jacobian polynomial maps of
 $\mathbb C^2$}, Ann. Polon. Math. \textbf{71} (1999), 287--310.
@@ -150,6 +160,12 @@ arXiv:0710.5212.
 
 \bibitem{Ch08} Nguyen Van Chau, \emph{Plane Jacobian conjecture for simple polynomials}, Ann.
 Polon. Math. \textbf{93} (2008), 247--251; arXiv:0711.3894.
+
+\bibitem{Fo} J.~A.~R.~Fonollosa, \emph{Coordinate descents, monodromy, and finite normalization of
+marked-root maps}, preprint, 2026, arXiv:2609.33491v1.
+
+\bibitem{Ha} Harish, \emph{Exact fiber geometry for the marked-root Keller family}, 21 July 2026,
+\url{https://gitlab.com/-/snippets/6012790}.
 
 \bibitem{Hay2} N.~Hayford, \emph{Asymptotic properties of a special solution to the $(3,4)$
 string equation}, J. Phys. A: Math. Theor. \textbf{58} (2025), 435201; arXiv:2507.22646.
@@ -172,13 +188,16 @@ one-loop approximation}, Comm. Math. Phys. \textbf{198} (1998), 311--361.
 
 \bibitem{Ki3} D.~Kiselev, \emph{Stable equivalence of degree-four Weyl division inclusions},
 working manuscript, December 2026, \url{https://github.com/DaniilKi/mathematics-research-notes},
-\texttt{papers/15}.
+\texttt{papers/15}, version of 7 December 2026 (commit \texttt{0b8a493}).
 
 \bibitem{Kon} M.~Kontsevich, \emph{Holonomic $\mathcal D$-modules and positive characteristic},
 Jpn. J. Math. \textbf{4} (2009), 1--25.
 
 \bibitem{LT} N.~Lauritzen, J.~F.~Thomsen, \emph{Lifts of endomorphisms of Weyl algebras modulo
 $p^2$}, preprint, 2026, arXiv:2601.23110v1.
+
+\bibitem{LT15} N.~Lauritzen, J.~F.~Thomsen, \emph{Two properties of endomorphisms of Weyl algebras},
+arXiv:1508.02499.
 
 \bibitem{Lo} C.~D.~Long, \emph{An explicit counterexample to the rank-two Poisson conjecture},
 preprint, \href{https://arxiv.org/abs/2608.23777}{arXiv:2608.23777}.
@@ -205,6 +224,9 @@ algebra}, preprint, 2026,
 Dixmier conjecture, four-variable Jacobian conjecture, and Poisson conjecture with full Lean~4
 kernel verification}, preprint, December 2026, Hexagon 2612.01605v1.
 
+\bibitem{vR} van Rijn, \emph{Primitive monodromy makes a Keller map compositionally atomic}, note in the
+repository \texttt{jacobian-research}, 2026 (commit \texttt{caf5685}).
+
 \bibitem{Sab} C.~Sabbah, \emph{Introduction to Stokes structures}, Lecture Notes in Math.
 \textbf{2060}, Springer, 2013.
 
@@ -224,6 +246,10 @@ analytic continuation}, Transl. Math. Monographs \textbf{82}, AMS, 1990.
 \bibitem{Su} M.~Suzuki, \emph{Propri\'et\'es topologiques des polyn\^omes de deux variables
 complexes, et automorphismes alg\'ebriques de l'espace $\mathbb C^2$}, J. Math. Soc. Japan
 \textbf{26} (1974), 241--257.
+
+\bibitem{Sz} MikhailSzh and Claude, \emph{The antiderivative resolvent of the weighted-lift family of
+Keller maps}, 2026,
+\url{https://github.com/MikhailSzh/weighted-lift-galois}, \texttt{note-weighted-lift.md}.
 
 \bibitem{Ts1} Y.~Tsuchimoto, \emph{Endomorphisms of Weyl algebra and $p$-curvatures}, Osaka J.
 Math. \textbf{42} (2005), 435--452.

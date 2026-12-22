@@ -1,0 +1,96 @@
+\section{Kiselev's moving family}\label{sec:moving}
+Kiselev \cite{Ki3} constructs endomorphisms $\Psi_\lambda$ of $A_2$ in which the constant of his first
+example is replaced by a polynomial $\lambda$ in the first image. We show how they fit into the
+picture above. This section depends on \cite{Ki3}, which is not refereed, at the places indicated;
+no proof outside it uses it.
+
+Let $x,q$ be the position variables, $y=2-3xq$ and $r=xy$. For $\lambda\in1+r^5K[r]$ the
+endomorphism $\Psi_\lambda$ \cite[Proposition~C.4]{Ki3} has first image $r$. Its shadows are described
+in \cite[Proposition~C.9]{Ki3}: they are the base change of the classical map
+$\Phi_\lambda=(r,t,\delta,s)$ of \cite[C.8]{Ki3}, followed by a shear which adds a polynomial in $r$ to the
+third coordinate. (This is stated there for coefficients in a subring of $\C$, which is enough, because a finitely
+generated subring of $K$ embeds in $\C$. The added term is a priori a Laurent polynomial in $r$; it is a
+polynomial because the images and, by Lemma~\ref{mv:lem:H}, the components of $\Phi_\lambda$ are polynomials.)
+Explicitly, let $v=3x^2p_x+(2-6xq)p_q$, $e=\tfrac12(1+3xq)p_x-3q^2p_q$, $p_y=-v/(3r)$,
+$p_r=e+\frac{y(2-y)(y-1)}{2r}p_y$,
+\[
+ h_0=1-\tfrac{15}4y^2+\tfrac98y^3-\tfrac{99}{32}y^2(y-2)^2,\quad J=\int_0^yh_0,\quad
+ h=r^3p_y+h_0,\quad\zeta=\frac{h^2-\lambda(r)}y .
+\]
+Then
+\begin{align*}
+ s&=\frac{\zeta^2+24h-24}{r^2},\qquad t=\frac{\zeta^3+36h\zeta+216y}{5184\,r},\\
+ \delta&=p_r+\frac1{5r}\Bigl(9yp_y+\frac{9yh_0-15J}{r^3}-\frac{\lambda\zeta}{r^3}-4st+\frac{144\,t}{r^2}\Bigr)
+ +\frac{\lambda'(r)\,\zeta}{12\,r^3}.
+\end{align*} The degree of $\Phi_\lambda$ is $4$ \cite[Proposition~C.8(c)]{Ki3}.
+
+\begin{lemma}\label{mv:lem:H}
+For every $\lambda\in1+r^5K[r]$ the map $\Phi_\lambda$ is polynomial, and every point of the hyperplane
+$H=\{r=0\}$ of the target has at most three preimages. Hence $H$ is an irreducible component of
+$J(\Phi_\lambda)$.
+\end{lemma}
+\begin{proof}
+We consider points over an algebraic closure. The determinant of $(v,e)$ with respect
+to $(p_x,p_q)$ is $-1$, so $(x,q,v,e)$ are coordinates on $\A^4$. Write $\lambda=1+r^5f(r)$ and treat
+$f$ and $f'$ as free symbols. Substitution in the formulas of \cite[C.8]{Ki3} gives
+\[
+ s,t\in K[x,q,v,f,f'],\qquad \delta-e\in K[x,q,v,f,f'],\qquad
+ s-s|_{f=f'=0},\ t-t|_{f=f'=0}\in r\,K[x,q,v,f,f'].
+\]
+We verified this by an exact computation. In particular $\Phi_\lambda$ is polynomial. Over a point
+$(0,t_0,\delta_0,s_0)$ of $H$ the preimages correspond to the points $(x,q,v)$ with $r=0$, $t=t_0$,
+$s=s_0$, because $e$ is then determined by $\delta_0$; and the values of $s,t$ on $r=0$ do not depend on
+$\lambda$. The set $r=0$ is the disjoint union of $x=0$ and $y=0$. On $x=0$,
+\[
+ t=\frac q{64},\qquad s=\frac{32805\,q^2+512\,v}{16},
+\]
+which gives one point. On $y=0$ we have $x\ne0$, $q=2/(3x)$, and with $\mu=8vx^2$
+\[
+ t=-\frac{\mu+315}{1728\,x},\qquad s=\frac{(\mu+243)(\mu+387)}{144\,x^2}.
+\]
+Eliminating $\mu$ gives $x^2(1728^2t^2-144\,s)=72^2$, so there are at most two points. The total is at most
+$3<4=\deg\Phi_\lambda$, and $\Phi_\lambda$ is \'etale because its components have
+constant Poisson brackets \cite[Proposition~C.8(a)]{Ki3}. So the last assertion follows from (J3).
+\end{proof}
+
+\begin{theorem}\label{mv:thm:B}
+Let $h$ be a Keller map of the plane over $K$ that is not an automorphism. Then $\varphi_h$ is not a
+composition of automorphisms, North elements, South elements, cyclic lifts, and endomorphisms
+$\Psi_\lambda$ with $\lambda\in1+r^5K[r]$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{mv:lem:H} and (J1), $H$ is a component of the non-proper value set of every shadow of
+$\Psi_\lambda$; the shear preserves $H$. So these endomorphisms may be admitted as factors in
+Propositions~\ref{prop:outer} and \ref{prop:intro4}, as in the proof of Corollary~\ref{k:cor:Bcyc}.
+\end{proof}
+
+\begin{proposition}\label{mv:prop:outside}
+For $n\ge5$ and $\lambda=1+r^n$ the endomorphism $\Psi_\lambda$ is not a composition of
+automorphisms, North elements, South elements and cyclic lifts. Conversely, no $\varphi_k$ of
+Theorem~\ref{c:th:main} is a composition of automorphisms, North elements, South elements and
+endomorphisms $\Psi_\lambda$ with $\lambda\in1+r^5K[r]$.
+\end{proposition}
+\begin{proof}
+Degrees of shadows multiply. They are $1$ for automorphisms, $2d\ge4$ for North elements, $n'(n'+2)\ge15$
+for South elements and $2dk\ge8$ for cyclic lifts. So a composition whose shadows have degree $4$ and
+whose factors are of these types has exactly one factor that is not an automorphism, a North element $N$
+with $d=2$. The function field extension of $\Phi_N$ is obtained from that of a dominant map of the plane
+by adjoining two independent variables: by the proof of Lemma~\ref{lem:Nboundary} it is
+$K^*(f,D_c)(p,q)\subset K^*(f,D_c)(Z,\xi)$ with $(p,q)=\pi_g(Z,\xi)$. Its normal closure is therefore the function field of a surface
+times $\PP^2$, and a smooth projective model has no non-zero regular $3$-form. Kiselev shows that the
+normal closure of the extension given by $\Phi_\lambda$ has non-zero regular $3$-forms, also after
+adjoining independent variables \cite[section ``A three-form distinguishes the unmarked division
+inclusions'']{Ki3}. He states this for $n=4m+1$. The argument uses only that the finite roots of $\lambda$ are simple and
+that $dr/c$ is regular on the smooth projective curve $c^4=\lambda(r)$. For $\lambda=1+r^n$ it is regular at the finite places,
+and at each of the $g=\gcd(4,n)$ places over $r=\infty$ it has order $(n-4)/g-1\ge0$. The computation is over $\C$; all
+varieties are defined over $\overline{\Q}$, and the number of regular three-forms does not change under extension of algebraically
+closed fields, so it holds over $K^*$. This is a contradiction, since the shadows would be equivalent under polynomial
+automorphisms.
+
+For the converse, by Theorem~\ref{c:th:indecomp} only one factor of a composition representing
+$\varphi_k$ is not an automorphism. It is not a North or South element by Theorem~\ref{c:th:all}, and it is
+not a $\Psi_\lambda$ because $6k\ne4$.
+\end{proof}
+The first part of the proof is Kiselev's ``plane obstruction'' applied to North elements. The proposition
+says nothing about other $\lambda$, for example $\lambda=1+r^3$ and $1+r^4$, for which
+$\Psi_\lambda$ is also reported to exist \cite[C.4, Remark]{Ki3}.

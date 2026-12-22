@@ -1,5 +1,5 @@
 {
-  "title": "Structure of the known counterexamples to the Dixmier conjecture for A_2: shadows, graph lifts and moduli",
+  "title": "Structure of counterexamples to the Dixmier conjecture for A_2: shadows, graph lifts and moduli",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
@@ -7,7 +7,7 @@
       "name": "Maeda, Akihiro"
     }
   ],
-  "description": "<p>Paper (47 pages) and verification scripts.</p><p>Two families of non-surjective endomorphisms of the second Weyl algebra A_2 are known in explicit form: the North family built from pairs of differential operators of Airy type (containing Kiselev's endomorphism) and the South family built from rational Legendrian curves. We study them through their shadows, the maps induced on the centre after reduction modulo primes. (1) For North elements the p-th powers of the generators are the Frobenius twists of the classical components, in a fixed normalization; for South elements the same holds for data over a number field. (2) For a Keller map h of the plane that is not an automorphism, the associated endomorphism of A_2 is not a composition of automorphisms and North and South elements. (3) Within the North family, a classical map with constant Poisson brackets exists if and only if the endomorphism exists, with the same data. (4) In the sense of Kanel-Belov and Fedorov, the graphs of the classical North maps and of the classical South maps with data over a number field have multiplicity-one lifts. (5) North elements of degree d with g'(0) != 0 and non-degenerate data are parametrized, up to automorphisms on both sides, by a rational variety of dimension d-1, finite-to-one on a dense open set for d &gt;= 3; for d = 2 under a hypothesis checked in one case. (6) Coprime orders of the reduced fibre pair exclude multiplicity-one lifts, assuming standard results on isomonodromic deformations and one identity of Kanel-Belov and Fedorov that is not written out. A leaf criterion is conjectured, with an outline for the case (3,2), and open questions are listed.</p><p>Not refereed by a human expert; written proofs, not formalized; the conditional points are listed in the introduction. Read section by section by independent AI systems; their corrections are incorporated. Developed with the assistance of Claude (Anthropic).</p>",
+  "description": "<p>Version 2. Paper (75 pages) and verification scripts. Version 1 had the title \"Structure of the known counterexamples to the Dixmier conjecture for A_2: shadows, graph lifts and moduli\".</p><p>We study two families of non-surjective endomorphisms of the second Weyl algebra A_2 over a field of characteristic zero that are given in explicit form: the North family built from pairs of differential operators of Airy type (containing Kiselev's endomorphism) and the South family built from rational Legendrian curves. The main tool is their shadows, the maps induced on the centre after reduction modulo primes. (1) For North elements the p-th powers of the generators are the Frobenius twists of the classical components, in a fixed normalization; for South elements the same holds for data over a number field. (2) For a Keller map h of the plane that is not an automorphism, the associated endomorphism of A_2 is not a composition of automorphisms and North and South elements. (3) Within the North family, a classical map with constant Poisson brackets exists if and only if the endomorphism exists, with the same data. (4) In the sense of Kanel-Belov and Fedorov, the graphs of the classical North maps and of the classical South maps with data over a number field have multiplicity-one lifts. (5) North elements and South elements are classified up to automorphisms on both sides, over every field of characteristic zero. (6) For every k &gt;= 2 we construct an endomorphism of index 6k over Q which is not a composition of automorphisms, North elements and South elements, and not a composition of two endomorphisms that are not automorphisms; this third family is classified, and (2) remains true with it and, if formulas from an unrefereed manuscript of Kiselev are used, with his family of index 4. (7) Coprime orders of the reduced fibre pair exclude multiplicity-one lifts, for symplectic maps with a component depending on positions only, under the hypotheses stated in the text.</p><p>New in version 2: the full classification of North elements, the classification of South elements, the third family, the extension of (2), and a proof of the reduction step on which (7) was conditional. An outline for the case (3,2) was removed.</p><p>Not refereed by a human expert; written proofs, not formalized; the results of others that are used, including unrefereed ones, are listed in the introduction. Read by AI systems; their corrections are incorporated. Developed with the assistance of Claude (Anthropic) and Codex (OpenAI).</p>",
   "license": "cc-by-4.0",
   "access_right": "open",
   "keywords": [
@@ -19,13 +19,52 @@
     "Keller maps"
   ],
   "related_identifiers": [
-    {"identifier": "10.5281/zenodo.25389946", "relation": "references", "scheme": "doi"},
-    {"identifier": "10.5281/zenodo.25402961", "relation": "references", "scheme": "doi"},
-    {"identifier": "10.5281/zenodo.25408765", "relation": "references", "scheme": "doi"},
-    {"identifier": "10.5281/zenodo.25416465", "relation": "references", "scheme": "doi"},
-    {"identifier": "10.5281/zenodo.24897505", "relation": "references", "scheme": "doi"},
-    {"identifier": "arXiv:2610.33919", "relation": "references", "scheme": "arxiv"},
-    {"identifier": "arXiv:2608.23777", "relation": "references", "scheme": "arxiv"}
+    {
+      "identifier": "10.5281/zenodo.25389946",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25402961",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25408765",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25416465",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24897505",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2610.33919",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2608.23777",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2310.19739",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2609.33491",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
   ],
-  "notes": "The paper is licensed under CC BY 4.0; the scripts under the MIT licence."
+  "notes": "The paper is licensed under CC BY 4.0; the scripts under the MIT licence.",
+  "version": "2.0.0"
 }

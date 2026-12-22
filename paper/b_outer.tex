@@ -119,12 +119,19 @@ enough.
 \end{proof}
 
 \begin{remark}
-In the two examples computed ($d=2,3$) the degree of $D'\to H$ is $2$, and $2d-3$ preimages
-escape to infinity over $H$. In the first example
-$b_c|_{D'}=-2Vx-\frac{35}{8x}$, $a_c|_{D'}=\frac{b_c^2}4-\frac1{4x^2}$, which is the case $m=1$.
-Here $V$ denotes the restriction to $D'$ of the symbol $\nu=x_1^2p_1-(z_0+2x_1x_2)p_2$ of the
-operator $V$; on $D'$, where $x_1x_2=-z_0$, it equals $x_1^2p_1+z_0p_2=x\kappa$, so that
-$Vx=u/x$ and $b_c|_{D'}=B(u)/x$ with $B(u)=-2u-\frac{35}8$.
+The degree of $D'\to H$ is $2$ when $g'(0)\ne0$ and $1$ when $g'(0)=0$.
+In fold coordinates write $\widehat Q(z,y)=q(z,zy)$ and
+$G_0(Z)=\widehat Q(Z,\vartheta_1(Z))-q_0$. Since
+$y_c=\vartheta_1(Z)-\lambda_0^{-1}x_1^2Z\nu$, Taylor expansion modulo $Z^2$
+and $\nu|_{D'}=x\kappa$ give
+\[
+ B(u)=x b_c|_{D'}=G_0'(0)-\lambda_0^{-1}\widehat Q_y(0,s_1)u .
+\]
+For $a_1=g'(0)\ne0$, vanishing of $\widehat Q_y(0,s_1)$ would imply
+$2a_1^2s_1=0$ by (ii), whereas $\widehat Q_y(0,0)=2a_1^2\ne0$.
+For $a_1=0$ one has $\widehat Q(0,y)=0$ identically. Apply Steps~4 and~5.
+The recognition of $H$ in Lemma~\ref{lem:Nboundary} uses only the bound
+of the lemma, independently of this refinement.
 \end{remark}
 
 \subsection{South}
@@ -201,8 +208,8 @@ $x=0$.
 \begin{proposition}\label{prop:outer}
 Let $\Psi=\alpha_0\circ F_1\circ G$ be polynomial maps of $\A^4$ over $k$, where $\alpha_0$ is a
 polynomial automorphism, $G$ is \'etale (hence dominant and quasi-finite; possibly the identity), and
-$F_1$ is either $T\circ\Phi_N$ with $T$ a shear as in Proposition~\ref{prop:shadowN}, or a map as
-in Lemma~\ref{lem:southcount}\textup{(b)}. Let $H_1$ be the hyperplane $H$ of
+$F_1$ is either $T\circ\Phi_N$ with $T$ a shear as in Proposition~\ref{prop:shadowN}, a map as in Lemma~\ref{lem:southcount}\textup{(b)}, or any \'etale polynomial map whose non-proper value set
+contains a given hyperplane $H_1$. In the first two cases let $H_1$ be the hyperplane $H$ of
 Lemma~\ref{lem:Dprime}, respectively Lemma~\ref{lem:southcount}. Then $\alpha_0(H_1)$ is an
 irreducible component of $J(\Psi)$; it is the image of a hyperplane under a polynomial
 automorphism, and in particular isomorphic to $\A^3$.
@@ -210,7 +217,7 @@ automorphism, and in particular isomorphic to $\A^3$.
 \begin{proof}
 By (J1) and (J4), $J(\Psi)=\alpha_0(J(F_1\circ G))\supset\alpha_0(J(F_1))$. In the North case
 $J(T\circ\Phi_N)=T(J(\Phi_N))\supset T(H)=H$ by Lemma~\ref{lem:Dprime}, because $T$ preserves
-the coordinate $y_1$; in the South case $J(F_1)\supset H$ by Lemma~\ref{lem:southcount}. So
+the coordinate $y_1$; in the South case $J(F_1)\supset H$ by Lemma~\ref{lem:southcount}; in the third case this is assumed. So
 $\alpha_0(H_1)\subset J(\Psi)$. The set $\alpha_0(H_1)$ is closed, irreducible, of dimension $3$,
 and $J(\Psi)\ne\A^4$ is closed.
 \end{proof}
